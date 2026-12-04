@@ -224,6 +224,8 @@ body.priv-on{padding-top:42px}body.priv-on .top{top:42px}body.priv-on .tabs{top:
 #walk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:var(--shadow)}
 #walk.hidden{display:none}#walk button{padding:8px 16px;border-radius:99px;box-shadow:none}#walk span{font-size:13px;font-weight:650;min-width:110px;text-align:center;color:var(--mute)}
 body.priv-on #walk{display:none}
+#walk button{white-space:nowrap;min-height:0!important;height:auto;width:auto;padding:8px 16px!important;font-size:13px;line-height:1.2}#walk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+@media(max-width:560px){#walk span{display:none}#walk{gap:6px;bottom:14px}}
 </style>
 <style id="ba1">
 .adbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin:14px 0 8px}.adbar i{display:block;height:100%}
@@ -251,11 +253,10 @@ body.priv-on #walk{display:none}
 <label for="sname" style="display:block;margin-top:14px">Business name (shown in the report)</label><input id="sname" type="text" placeholder="Type the seller’s business name" autocomplete="off" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px"><div class="small">Used on every page of the report and the live view. Change it any time and the report updates.</div>
 </div>
 <div>
-<label for="svcfile">Your plans and services (PDF, photos, TXT, CSV or XLSX)</label>
-<input id="svcfile" type="file" accept=".pdf,.txt,.csv,.xlsx,.xls,image/*" multiple style="margin-bottom:8px">
+
 <textarea id="svc" placeholder="Starter plan&#10;Weekly negative keyword cleanup&#10;Monthly report&#10;&#10;Growth plan&#10;Negative keywords and bid optimization&#10;Exact-match keyword harvesting&#10;Weekly report and call"></textarea>
 <div class="small">Upload a PDF or photos of your plans, or paste the text. The tool reads them and works out each plan and its features automatically. Check the text it fills in.</div>
-<div class="small" id="svcmsg" role="status">Pasted text is saved in this browser, so you only need to do this once.</div>
+
 </div>
 </div>
 <details class="adv"><summary>Settings: currency, category, margin, report days</summary><div class="opts">
@@ -391,7 +392,7 @@ function analyze(rows){
   $('kpis').innerHTML=
    kp('Total ad spend',m(T.spend))+kp('Total ad sales',m(T.sales))+kp('Current ACOS',T.sales?pct(acos):'No sales',T.sales&&acos<=tacos?'good':'bad')+kp('Healthy ACOS, '+catRange().name,pct(catRange().lo)+' to '+pct(catRange().hi))+kp('Wasted ad spend (zero orders)',m(wAllSpend)+' · '+pct(T.spend?wAllSpend/T.spend:0),'bad');
 
-  var av=!T.sales?'The ads produced no sales in this report, so ACOS cannot be calculated. Fix this first.':(acos<=tacos*0.8?'On point and healthy. There is room to scale: the recommended plan below shows how.':(acos<=tacos?'On point. It is within the healthy target, so scaling is possible while keeping profit.':(acos<=tacos*1.3?'A little above the healthy target. Fix the waste first, then scale.':'Above the healthy target. Fix first: this is where ad money is being lost.')));
+  var av=!T.sales?'The ads produced no sales in this report, so ACOS cannot be calculated. Fix this first.':(acos<=tacos*0.8?'On point and healthy. There is room to scale while keeping profit.':(acos<=tacos?'On point. It is within the healthy target, so scaling is possible while keeping profit.':(acos<=tacos*1.3?'A little above the healthy target. Fix the waste first, then scale.':'Above the healthy target. Fix first: this is where ad money is being lost.')));
   $('acosnote').innerHTML='<div class="panel" style="margin-top:12px"><b>Current ACOS: '+(T.sales?pct(acos):'none')+' against a healthy target of '+pct(tacos)+'.</b><ul class="pts"><li>'+esc(av)+'</li>'+TG.note.split(/(?<=\.)\s+/).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
   renderSnap(rows,keys,K);
   lastAdTypes=classifyAds(rows,keys,K);renderAdTypes();
@@ -423,7 +424,7 @@ function renderSvcs(R){
   if(!feats.length){$('svcrec').innerHTML=ban||'<div class="panel">Run the analysis to see the best plan.</div>';return}
   var say={
     waste:'“'+m(d.wSpend)+' went to search terms that got clicks and no orders. Stopping that needs no extra budget, only a cleanup. You will see it in your next report.”',
-    acos:'“Your ACOS is '+(T.sales?pct(d.acos):'undefined')+' and the target is '+Math.round(d.tacos*100)+'%. Adjusting bids lowers the cost of each sale without cutting the terms that already sell.”',
+    acos:'“Your ACOS is '+(T.sales?pct(d.acos):'not calculable (no sales)')+' and the target is '+Math.round(d.tacos*100)+'%. Adjusting bids lowers the cost of each sale without cutting the terms that already sell.”',
     harvest:'“You already have '+d.winners.length+' terms that convert at a profit. We give them more budget so your money follows what works.”',
     structure:'“'+d.P.badC.length+' of your campaigns waste over 30% of their spend. Fixing the structure stops them competing with each other.”',
     report:'“You get a regular report built from the same Seller Central data you shared today, so you can check progress yourself.”'
@@ -742,7 +743,7 @@ async function downloadDeck(d,btn){
 }
 function situationOld(d){
   var T=d.T,P=d.plan||d.P,sh=T.spend?d.wAllSpend/T.spend:0,ok=T.sales&&d.acos<=d.tacos,hi=sh>=0.10;
-  var w=m(d.wAllSpend),pc=pct(sh),ac=T.sales?pct(d.acos):'undefined',tg=pct(d.tacos);
+  var w=m(d.wAllSpend),pc=pct(sh),ac=T.sales?pct(d.acos):'not calculable (no sales)',tg=pct(d.tacos);
   if(ok&&hi)return {title:'Healthy ACOS, but hidden waste',read:'ACOS looks good at '+ac+', but '+pc+' of spend ('+w+') produced no orders. A few strong terms are carrying the losers and hiding the leak.',acts:['Do not cut the overall budget. The winning terms are doing the work.','Add the '+P.negs.length+' zero-order terms as negative keywords (up to '+m(P.negSave)+' back per report period).','Move the recovered money into exact match campaigns for the '+d.winners.length+' proven terms.','Expect ACOS to fall further once the waste is gone, then raise spend in steps of 10 to 20%.','Review the smaller leaks weekly and block them once they pass the click threshold.']};
   if(!ok&&hi)return {title:'Leaking budget and costly sales',read:'ACOS is '+ac+' against a healthy target of '+tg+', and '+pc+' of spend ('+w+') produced no orders. The account is losing money in two places.',acts:['Fix first and do not add budget yet.','Block the zero-order terms as negative keywords.','Lower bids on the terms that sell but cost too much.','Clean or pause the campaigns that waste over 30% of their spend.','Check the listing and price, then rebuild around the proven terms.']};
   if(ok&&!hi)return {title:'Healthy and clean: time to scale',read:'ACOS is '+ac+', within the healthy target of '+tg+', and only '+pc+' of spend produced no orders. The opportunity is growth.',acts:['Move the proven terms into exact match and raise their budget in steps of 10 to 20%.','Add new keywords close to the winners.','Test Sponsored Brands and retargeting for high-intent shoppers.','Defend brand terms and product pages.','Keep a weekly search term review so the account stays clean.']};
@@ -879,37 +880,7 @@ async function readSheet(f){
   var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
   return rows.map(function(r){return r.filter(Boolean).join(' | ')}).join('\n');
 }
-$('svcfile').addEventListener('change',async function(){
-  var files=Array.prototype.slice.call(this.files||[]);if(!files.length)return;
-  var msg=$('svcmsg');msg.textContent='Reading your plans...';
-  try{
-    var imgs=[],text='';
-    for(var i=0;i<files.length;i++){
-      var f=files[i],n=f.name.toLowerCase();
-      if(/^image\//.test(f.type)||/\.(png|jpe?g|webp|gif)$/.test(n))imgs.push(f);
-      else if(/\.pdf$/.test(n)){var r=await readPdf(f);imgs=imgs.concat(r.images);text+='\n'+r.text}
-      else if(/\.(xlsx|xls|csv)$/.test(n))text+='\n'+await readSheet(f);
-      else text+='\n'+await f.text();
-    }
-    var sample=(typeof claude!=='undefined')?await claude.use('sample'):null;
-    if(sample&&(imgs.length||text.trim())){
-      var lim=null;try{lim=await sample.limits()}catch(e){}
-      var cap=(lim&&lim.images&&lim.images.maxCount)||0,useImgs=imgs.slice(0,cap);
-      var prompt='These are the plans and services of an Amazon advertising agency, as text and/or images. Identify each plan. Keep the plan names exactly as written. For each plan list its features briefly (at most 8) and the price if shown. Return only JSON like {"plans":[{"name":"","price":"","features":[""]}]}.\n\n'+text.slice(0,20000);
-      var out=await sample.json(prompt,useImgs.length?{images:useImgs}:{});
-      var plans=(out&&out.plans)||[];
-      if(!plans.length)throw new Error('none');
-      $('svc').value=plans.map(function(p){return [p.name].concat(p.price?['Price: '+p.price]:[]).concat(p.features||[]).join('\n')}).join('\n\n');
-      $('svc').dispatchEvent(new Event('input'));
-      msg.textContent='Understood '+plans.length+' plan'+(plans.length>1?'s':'')+': '+plans.map(function(p){return p.name}).join(', ')+'. Check the text in the box.';
-    }else if(text.trim()){
-      $('svc').value=text.trim();$('svc').dispatchEvent(new Event('input'));
-      msg.textContent='Loaded the text. Check it: plan name first, then features, with a blank line between plans.';
-    }else{
-      msg.textContent='Photos need Claude on this page, which is not available here. Paste the plan text instead.';
-    }
-  }catch(e){msg.textContent='Could not read that file. Paste the plan text into the box instead.'}
-});
+
 var PLANS={
   'Autoscale':{tag:'Complete Amazon account management and growth',f:['Full Amazon PPC management','Brand Manager','Email communication and reports','Monthly strategy calls','Full Seller Central services','Creative services','Amazon SEO','CTR optimization','CVR optimization','Product launch sequences','Listing optimization','A/B testing','Account health monitoring','Buyer-seller messaging','Warehousing and sending inventory'],x:''},
   'Premium':{tag:'For enterprises and brands with custom requirements',f:['Full Amazon PPC management','Campaign Manager','Email communication and reports','Biweekly strategy calls','Essential Seller Central services','Custom campaign portfolios','White-glove Amazon PPC services','Biweekly reporting','US, Canada, UK and Australia compatibility','Vendor Central compatible'],x:'Additional marketplaces: $499 per month each.'},
@@ -928,8 +899,9 @@ function planChoice(T,d,s,sc,Mo,nC){
 function situation(d){
   var s=situationOld(d),T=d.T,cr=catRange(),sh=T.spend?d.wAllSpend/T.spend:0,ok=T.sales&&d.acos<=d.tacos,hi=sh>=0.10;
   var roas=T.spend?T.sales/T.spend:0,pot=T.sales?(T.spend-d.wAllSpend)/T.sales:0,heavy=d.wSpend,small=Math.max(0,d.wAllSpend-d.wSpend),mc=d.minC||10;
-  var rng=pct(cr.lo)+' to '+pct(cr.hi),ac=T.sales?pct(d.acos):'undefined';
-  if(ok&&hi)s.explain=['Why this ACOS is healthy: ACOS is ad spend divided by ad sales. At '+ac+', every '+cur+'1 of ad sales costs about '+Math.round(d.acos*100)+' cents in advertising (ROAS '+roas.toFixed(1)+'). The healthy range for '+cr.name+' is '+rng+', and this account sits inside it.','Why waste still exists: ACOS is an average across all search terms. '+d.winners.length+' strong terms sell at a low cost and pull the average down. At the same time '+m(d.wAllSpend)+' ('+pct(sh)+' of spend) went to clicks that produced no orders: '+m(heavy)+' on terms with '+mc+' or more clicks, and '+m(small)+' on smaller terms with fewer clicks.','What it means: with that waste removed and sales unchanged, ACOS would be about '+pct(pot)+'. The account is healthy on average, but the money behind those terms is not working.'];
+  var rng=pct(cr.lo)+' to '+pct(cr.hi),ac=T.sales?pct(d.acos):'not calculable (no sales)';
+  if(!T.sales)s.explain=['The ads produced no sales in this report, so ACOS cannot be calculated. All '+m(T.spend)+' of spend went to clicks that did not turn into orders.','What it means: until some terms start selling, every click is a cost. Check the listing, price and targeting first, then block the terms that keep clicking without selling.'];
+  else if(ok&&hi)s.explain=['Why this ACOS is healthy: ACOS is ad spend divided by ad sales. At '+ac+', every '+cur+'1 of ad sales costs about '+Math.round(d.acos*100)+' cents in advertising (ROAS '+roas.toFixed(1)+'). The healthy range for '+cr.name+' is '+rng+', and this account sits inside it.','Why waste still exists: ACOS is an average across all search terms. '+d.winners.length+' strong terms sell at a low cost and pull the average down. At the same time '+m(d.wAllSpend)+' ('+pct(sh)+' of spend) went to clicks that produced no orders: '+m(heavy)+' on terms with '+mc+' or more clicks, and '+m(small)+' on smaller terms with fewer clicks.','What it means: with that waste removed and sales unchanged, ACOS would be about '+pct(pot)+'. The account is healthy on average, but the money behind those terms is not working.'];
   else if(ok)s.explain=['Why this ACOS is healthy: at '+ac+', every '+cur+'1 of ad sales costs about '+Math.round(d.acos*100)+' cents in advertising (ROAS '+roas.toFixed(1)+'), inside the healthy range of '+rng+' for '+cr.name+'.','Waste is low: only '+pct(sh)+' of spend ('+m(d.wAllSpend)+') produced no orders, so the account is efficient and the opportunity is growth.'];
   else if(hi)s.explain=['Why ACOS is above the healthy range: at '+ac+', ads cost more than the '+rng+' range for '+cr.name+' allows.','Waste is part of the cause: '+m(d.wAllSpend)+' ('+pct(sh)+' of spend) produced no orders, '+m(heavy)+' of it on terms with '+mc+' or more clicks. With that removed and sales unchanged, ACOS would be about '+pct(pot)+'.'];
   else s.explain=['Why ACOS is above the healthy range: at '+ac+', ads cost more than the '+rng+' range for '+cr.name+' allows.','Waste is low at '+pct(sh)+', so the cause is bids that are too high or a listing that converts poorly, not wasted terms.'];
@@ -1476,7 +1448,7 @@ function renderTier(d){
   S.push('“Before I recommend anything, I want to be clear: I am not here to sell you something you do not need. I will show you what I found in your own report. You can check every number in your Seller Central, and then you decide.”');
   S.push('');
   S.push('2. SHOW WHAT YOU FOUND');
-  S.push('“Of every '+per(100)+' you spend on ads, about '+per(ws*100)+' goes to search terms that got clicks and never produced a sale. In this report that is '+m(d.wSpend)+'.'+top+' Your ACOS is '+(T.sales?pct(d.acos):'undefined')+', and a healthy target for you is about '+tz+'%.”');
+  S.push('“Of every '+per(100)+' you spend on ads, about '+per(ws*100)+' goes to search terms that got clicks and never produced a sale. In this report that is '+m(d.wSpend)+'.'+top+' Your ACOS is '+(T.sales?pct(d.acos):'not calculable (no sales)')+', and a healthy target for you is about '+tz+'%.”');
   S.push('');
   S.push('3. WHAT IT COSTS IF NOTHING CHANGES');
   S.push('“If we change nothing, next month will look the same. That is money you already chose to spend on ads, and part of it is not working for you.”');
@@ -1507,7 +1479,7 @@ function renderTier(d){
   var fixPlan=t.fixPlan;
   var scaleLabel=t.sc>=4?'Strong':(t.sc>=2?'Moderate':'Limited');
   var scalePlan=t.scalePlan;
-  var two='<div class="row" style="margin-top:12px"><div class="panel"><b>Fix track: stop the waste</b><div style="margin-top:6px">'+(t.score>=3?'Priority for this seller. ':'Low priority. ')+'Wasted spend is '+pct(ws)+' ('+m(d.wSpend)+'). Plan: <b>'+fixPlan+'</b>.</div></div><div class="panel"><b>Scale track: grow what works</b><div style="margin-top:6px">'+scaleLabel+' scaling potential. '+d.winners.length+' proven terms, ACOS '+(T.sales?pct(d.acos):'undefined')+' against a '+tz+'% target. Plan: <b>'+scalePlan+'</b>.'+(t.mode==='fix'?' Offer this once the fix is working.':'')+'</div></div></div>';
+  var two='<div class="row" style="margin-top:12px"><div class="panel"><b>Fix track: stop the waste</b><div style="margin-top:6px">'+(t.score>=3?'Priority for this seller. ':'Low priority. ')+'Wasted spend is '+pct(ws)+' ('+m(d.wSpend)+'). Plan: <b>'+fixPlan+'</b>.</div></div><div class="panel"><b>Scale track: grow what works</b><div style="margin-top:6px">'+scaleLabel+' scaling potential. '+d.winners.length+' proven terms, ACOS '+(T.sales?pct(d.acos):'not calculable (no sales)')+' against a '+tz+'% target. Plan: <b>'+scalePlan+'</b>.'+(t.mode==='fix'?' Offer this once the fix is working.':'')+'</div></div></div>';
   var inv=invest(d,t);
   var gi=[];
   if(d.winners.length){var w0=d.winners[0];gi.push('Scale what already works: '+d.winners.length+' search terms convert at a profit. The best is “'+w0.t+'” with '+w0.orders+' orders at '+pct(w0.spend/w0.sales)+' ACOS. Move them to exact match and give them more budget.')}
@@ -1531,7 +1503,7 @@ function renderTier(d){
     S.push('“I looked at your report and I have good news: your account is in good shape. I will not tell you it needs a big fix. I will show you what is working, and where the next growth can come from.”');
     S.push('');
     S.push('2. WHAT IS WORKING');
-    S.push('“Only about '+per(ws*100)+' of every '+per(100)+' you spend on ads is wasted, which is '+m(d.wSpend)+' in this report. Your ACOS is '+(T.sales?pct(d.acos):'undefined')+' against a target of about '+tz+'%.'+(d.winners.length?' You already have '+d.winners.length+' search terms that sell at a profit.':'')+'”');
+    S.push('“Only about '+per(ws*100)+' of every '+per(100)+' you spend on ads is wasted, which is '+m(d.wSpend)+' in this report. Your ACOS is '+(T.sales?pct(d.acos):'not calculable (no sales)')+' against a target of about '+tz+'%.'+(d.winners.length?' You already have '+d.winners.length+' search terms that sell at a profit.':'')+'”');
     S.push('');
     S.push('3. WHERE THE NEXT GROWTH COMES FROM');
     gi.forEach(function(x){S.push('• '+x)});
@@ -1586,7 +1558,7 @@ function renderTierOld(d){
   var say={
     Standard:'“Your account is mostly healthy. Only '+pct(t.ws)+' of spend is wasted. Standard keeps it that way with regular checks and cleanup, so small leaks never turn into big ones.”',
     AutoFix:'“'+m(d.wSpend)+' is leaking out of your ads this period, and it will keep leaking unless someone keeps fixing it. AutoFix applies the fixes regularly. You can check in your own report that the wasted share goes down.”',
-    Premium:'“Your account has several problems at once: '+pct(t.ws)+' of spend wasted, ACOS at '+(T.sales?pct(d.acos):'undefined')+' against a '+Math.round(d.tacos*100)+'% target, and '+P.badC.length+' campaigns losing money. That needs hands-on management. Premium covers all of it, and we start with a 30-day check against today’s numbers.”'
+    Premium:'“Your account has several problems at once: '+pct(t.ws)+' of spend wasted, ACOS at '+(T.sales?pct(d.acos):'not calculable (no sales)')+' against a '+Math.round(d.tacos*100)+'% target, and '+P.badC.length+' campaigns losing money. That needs hands-on management. Premium covers all of it, and we start with a 30-day check against today’s numbers.”'
   };
   var mine=parsePlans($('svc').value).filter(function(p){var n=p.name.toLowerCase().replace(/\s/g,'');return n.indexOf(t.name.toLowerCase())>-1})[0];
   var h='<div class="panel" style="border-color:var(--accent)"><b style="font-size:18px">Recommended: '+esc(t.name)+'</b>';
@@ -1656,7 +1628,7 @@ function renderRec(R){$('rec').innerHTML='';return;
   if(alt){L.push('');L.push('If they want to go further: '+alt.name+'.')}
   L.push('');
   L.push('MAKE IT PRACTICAL: A 30-DAY TEST THEY CAN CHECK THEMSELVES');
-  L.push('• Baseline today: spend '+m(T.spend)+', wasted '+m(d.wSpend)+' ('+pct(R.wShare)+'), ACOS '+(T.sales?pct(d.acos):'undefined')+'.');
+  L.push('• Baseline today: spend '+m(T.spend)+', wasted '+m(d.wSpend)+' ('+pct(R.wShare)+'), ACOS '+(T.sales?pct(d.acos):'not calculable (no sales)')+'.');
   L.push('• Target by day 30: wasted spend at or below '+m(d.wSpend/2)+' per period, which is half of today, and ACOS moving toward '+Math.round(d.tacos*100)+'%.');
   L.push('• Day 1 to 3: add the negative list and fix the worst campaigns. Day 7: first check-in with a fresh Search Term Report. Day 14: review bid changes. Day 30: compare the same report with today’s baseline.');
   L.push('• Every number comes from the seller’s own Seller Central report, so they can verify it without trusting us.');
@@ -1669,37 +1641,7 @@ function renderRec(R){$('rec').innerHTML='';return;
   var b=$('copyrec');
   b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($('recpitch').textContent);b.textContent='Copied';setTimeout(function(){b.textContent='Copy recommendation'},1500)};
 }
-$('svcfile').addEventListener('change-old',function(){
-  var f=this.files[0];if(!f)return;
-  var n=f.name.toLowerCase(),msg=$('svcmsg');msg.textContent='Reading file...';
-  function done(t){$('svc').value=t.trim();$('svc').dispatchEvent(new Event('input'));msg.textContent='Loaded. Check the text: plan name first, then its features, with a blank line between plans.'}
-  function fail(){msg.textContent='Could not read that file. Paste the plan text into the box instead.'}
-  var r=new FileReader();
-  if(/\.pdf$/.test(n)){
-    r.onload=function(e){
-      if(!window.pdfjsLib){fail();return}
-      try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(x){}
-      pdfjsLib.getDocument({data:new Uint8Array(e.target.result)}).promise.then(function(pdf){
-        var pages=[],chain=Promise.resolve();
-        for(var i=1;i<=pdf.numPages;i++){(function(i){chain=chain.then(function(){return pdf.getPage(i).then(function(pg){return pg.getTextContent()}).then(function(tc){var s='',y=null;tc.items.forEach(function(it){var yy=it.transform[5];if(y!==null&&Math.abs(yy-y)>2)s+='\n';s+=it.str+' ';y=yy});pages.push(s)})})})(i)}
-        return chain.then(function(){done(pages.join('\n'))});
-      }).catch(fail);
-    };
-    r.readAsArrayBuffer(f);
-  }else if(/\.(xlsx|xls|csv)$/.test(n)){
-    r.onload=function(e){
-      try{
-        var wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
-        var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
-        var w=0;rows.forEach(function(x){w=Math.max(w,x.length)});
-        var out=[];
-        for(var c=0;c<w;c++){var col=rows.map(function(x){return String(x[c]||'').trim()}).filter(Boolean);if(col.length)out.push(col.join('\n'))}
-        done(out.join('\n\n'));
-      }catch(x){fail()}
-    };
-    r.readAsArrayBuffer(f);
-  }else{r.onload=function(e){done(String(e.target.result))};r.readAsText(f)}
-});
+
 function makePlan(list,waste,winners,cl,T,tacos,minC){
   var asin=/^b0[0-9a-z]{8}$/;
   var negs=waste.map(function(x){return x.t});
