@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClearSpend · Amazon Ads Intelligence</title>
+<title>ClearSpend v2.1 · Amazon Ads Intelligence</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -137,11 +137,109 @@ h2{font-size:19px;margin:30px 0 12px}
 .fixn{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
 .pitch{line-height:1.85}
 </style>
+<style id="ui4">
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#070914;--surface:#0e1230;--s2:#141a3b;--ink:#eef0ff;--mute:#9aa3c7;--line:rgba(255,255,255,.09);--accent:#8b7cff;--accent2:#4cc9f0;--waste:#ff6b81;--wastebg:rgba(255,107,129,.12);--good:#34e0a1;--goodbg:rgba(52,224,161,.11);--shadow:0 0 0 1px rgba(255,255,255,.03),0 24px 60px -26px rgba(0,0,0,.85)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f4fb;--surface:#fff;--s2:#f7f8fd;--ink:#0e1330;--mute:#5e6684;--line:#e3e6f3;--accent:#5b4bff;--accent2:#9a5bff;--waste:#e0383e;--wastebg:#fff1f1;--good:#0b8f63;--goodbg:#e5f8f0;--shadow:0 1px 2px rgba(20,24,70,.05),0 14px 34px -14px rgba(70,55,210,.22)}
+:root[data-theme="dark"] body{background:radial-gradient(900px 520px at 10% -8%,rgba(139,124,255,.24),transparent 60%),radial-gradient(800px 520px at 94% -2%,rgba(76,201,240,.15),transparent 60%),var(--bg)}
+:root[data-theme="light"] body{background:radial-gradient(1100px 480px at 75% -8%,rgba(110,90,255,.13),transparent 60%),var(--bg)}
+.brand{background:linear-gradient(90deg,var(--ink) 40%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+button.icon{margin-left:8px;width:38px;height:38px;padding:0;border-radius:12px;background:var(--s2)!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none;font-size:17px;display:grid;place-items:center}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+button:hover{filter:brightness(1.1)}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:radial-gradient(620px 320px at 92% -12%,rgba(76,201,240,.38),transparent 60%),radial-gradient(700px 420px at 6% 125%,rgba(139,124,255,.5),transparent 60%),linear-gradient(135deg,#090c22,#131a4a)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(520px 280px at 85% 15%,#000,transparent);mask-image:radial-gradient(520px 280px at 85% 15%,#000,transparent)}
+.hero>*{position:relative;z-index:1}
+.hero h1 span{background:linear-gradient(90deg,#fff,#c3bcff 45%,#7fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;max-width:640px}
+.steps3>div{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.steps3 i{font-style:normal;font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8b7cff,#4cc9f0);color:#07102a;flex:none}
+.steps3 b{display:block;font-size:14px}.steps3 span{font-size:12px;opacity:.75}
+.hero.slim{padding:14px 22px;margin-bottom:12px}.hero.slim h1{font-size:19px;margin:0;max-width:none}.hero.slim p,.hero.slim .steps3,.hero.slim .pill,.hero.slim::after{display:none}
+input[type=file]{min-height:104px;padding:22px;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent);transition:border-color .2s,box-shadow .2s}
+input[type=file]:hover,input[type=file].drag{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .kpi,:root[data-theme="dark"] .fixcard{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-theme="dark"] .kpi.bad{background:var(--wastebg)}:root[data-theme="dark"] .kpi.good{background:var(--goodbg)}
+:root[data-theme="dark"] .row>div,:root[data-theme="dark"] details.adv{background:rgba(255,255,255,.03)}
+.kpi{transition:transform .2s,box-shadow .2s}.kpi:hover{transform:translateY(-2px)}
+.kpi.good{box-shadow:0 0 34px -14px var(--good)}.kpi.bad{box-shadow:0 0 34px -14px var(--waste)}
+.kpi b{letter-spacing:-.035em}
+.tabs{border-radius:18px}
+.tabs button:not(.ghost){box-shadow:0 8px 24px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
+#viewSales{counter-reset:sec}
+#viewSales>h2{counter-increment:sec}
+#viewSales>h2::before{content:counter(sec,decimal-leading-zero);width:auto;height:auto;background:none;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border:1px solid var(--line);border-radius:99px}
+#viewSales h2,#kpis,#wastebox,#share,#emailbox,#tier,#roibox{scroll-margin-top:130px}
+.fixcard{transition:transform .2s,border-color .2s}.fixcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+.cmd{display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:14px;margin:0 0 12px}
+.cmd>div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);animation:rise .55s ease both}
+:root[data-theme="dark"] .cmd>div{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
+.cmd>div:nth-child(2){animation-delay:.06s}.cmd>div:nth-child(3){animation-delay:.12s}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.cmd-title{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:6px 0 10px;line-height:1.1}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}.chips2 span{font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:var(--s2)}
+.cmd-line{margin-top:14px;font-weight:650;line-height:1.4}
+.cmd-ring{display:grid;place-items:center;text-align:center;gap:8px}
+.ring{--p:0;--rc:var(--accent);position:relative;width:132px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--p)*1%),rgba(140,140,170,.2) 0);animation:fill 1.2s ease-out both}
+.ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--surface)}
+.ring b,.ring span{position:relative;display:block;text-align:center}.ring b{font-size:34px;letter-spacing:-.04em;line-height:1}.ring span{font-size:11.5px;color:var(--mute);margin-top:2px}
+.cmd-cap{font-size:12.5px;color:var(--mute);font-weight:600}
+.cmd-split{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.dn2{position:relative;width:104px;aspect-ratio:1;border-radius:50%}.dn2::before{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--surface)}
+.lg2{display:grid;gap:7px;font-size:12px}.lg2 div{display:grid;grid-template-columns:10px 1fr auto;gap:7px;align-items:center}.lg2 i{width:10px;height:10px;border-radius:50%}.lg2 b{font-variant-numeric:tabular-nums}.lg2 span{color:var(--mute)}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin-bottom:4px;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}
+.jump button{white-space:nowrap;padding:7px 14px;font-size:13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);box-shadow:none}
+.jump button,.jump button:hover{color:var(--ink)!important}
+#kpis .kpi{animation:rise .5s ease both}#kpis .kpi:nth-child(2){animation-delay:.05s}#kpis .kpi:nth-child(3){animation-delay:.1s}#kpis .kpi:nth-child(4){animation-delay:.15s}#kpis .kpi:nth-child(5){animation-delay:.2s}
+#rptframe{box-shadow:var(--shadow)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes fill{from{--p:0}}
+@media(max-width:720px){
+.steps3{display:none}
+.cmd{grid-template-columns:1fr 1fr}.cmd>div:first-child{grid-column:1/-1}.cmd>div{padding:16px}
+.cmd-title{font-size:22px}.ring{width:104px}.ring b{font-size:28px}.cmd-split{grid-template-columns:1fr;justify-items:center}.dn2{width:84px}
+}
+@media(prefers-reduced-motion:reduce){.cmd>div,#kpis .kpi,.ring{animation:none}.kpi,.fixcard{transition:none}}
+</style>
+<style id="ui5">
+details.acc{border:1px solid var(--line);border-radius:14px;padding:2px 16px 8px;background:var(--surface);margin-top:10px}
+details.acc>summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.acc>summary::after{content:"+";color:var(--accent);font-weight:800}
+details.acc[open]>summary::after{content:"\2212"}
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pain{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--s2)}
+@media(max-width:720px){.pains{grid-template-columns:1fr}}
+</style>
+<style id="share1">
+body.share .priv,body.share .tabs,body.share #viewSales,body.share #viewSeller{display:none!important}
+#privBar{position:fixed;left:0;right:0;top:0;z-index:99;background:#d92d20;color:#fff;text-align:center;padding:9px 12px;font-size:14px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+#privBar.hidden{display:none}#privBar button{background:#fff;color:#d92d20!important;border:0;border-radius:8px;padding:5px 12px;font-weight:700;box-shadow:none}
+body.priv-on{padding-top:42px}body.priv-on .top{top:42px}body.priv-on .tabs{top:calc(env(safe-area-inset-top,0px) + 100px)}
+.tabs{grid-template-columns:1fr 1fr 1fr!important}
+#viewLive{counter-reset:sec}#viewLive>h2{counter-increment:sec}#viewLive>h2::before{content:counter(sec,decimal-leading-zero);width:auto;height:auto;background:none;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border:1px solid var(--line);border-radius:99px}#viewLive>h2:first-child{margin-top:22px}#viewLive .opts{margin-top:18px}
+#viewLive h2,#viewSales h2{scroll-margin-top:130px}
+</style>
+<style id="walk1">
+#walk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:var(--shadow)}
+#walk.hidden{display:none}#walk button{padding:8px 16px;border-radius:99px;box-shadow:none}#walk span{font-size:13px;font-weight:650;min-width:110px;text-align:center;color:var(--mute)}
+body.priv-on #walk{display:none}
+</style>
+<style id="ba1">
+.adbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin:14px 0 8px}.adbar i{display:block;height:100%}
+.adleg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}.adleg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}.badge.on{color:var(--good);border-color:var(--good)}
+.bactl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}@media(max-width:720px){.bactl{grid-template-columns:1fr}}
+.bactl label{display:block;font-size:14px;font-weight:600}.bactl label b{float:right;color:var(--accent)}.bactl input[type=range]{width:100%;margin-top:10px;accent-color:var(--accent)}
+.babar{display:grid;grid-template-columns:130px 1fr 150px;gap:10px;align-items:center;font-size:13px;margin:5px 0}.babar .bt{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.babar .bt i{display:block;height:100%;border-radius:99px}.babar em{font-style:normal;color:var(--mute);text-align:right}
+@media(max-width:720px){.babar{grid-template-columns:90px 1fr 100px}}
+</style>
 </head>
-<body>
-<header class="top"><div><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span><span class="brand">ClearSpend</span><span class="tag">Amazon Ads Intelligence</span></div></header>
+
+<body class="share"><div id="privBar" class="hidden" role="alert"><b>PRIVATE VIEW</b> Do not share this screen <button id="privOff" type="button">Back to share view (Esc)</button></div>
+<header class="top"><div><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span><span class="brand">ClearSpend</span><span class="tag">Amazon Ads Intelligence · v2.1</span><button id="zm" class="icon" type="button" aria-label="Change text size" title="Text size" style="font-weight:800;font-size:13px">A+</button><button id="themeBtn" class="icon" type="button" aria-label="Switch between dark and light theme"></button><button id="privBtn" class="icon" type="button" aria-label="Private notes" title="Private view (Alt+Shift+P)" style="opacity:.55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></header>
 <main>
-<section class="hero"><span class="pill">Amazon Ads Intelligence</span><h1>Know where every ad dollar goes.</h1><p>Upload a seller’s Search Term Report. In seconds you get the wasted spend, the plan to recommend, the investment to propose, and a meeting script ready for the call.</p><div class="chips"><span>Wasted spend detection</span><span>Plan recommendation</span><span>Investment and payback</span><span>Private: runs in your browser</span></div></section>
+<section class="hero"><span class="pill">Advertising audit</span><h1>Know where every <span>ad dollar</span> goes.</h1><p>Upload a Search Term Report to see where the ad budget goes, which searches waste money, and what to fix first.</p><div class="steps3"><div><i>1</i><div><b>Upload</b><span>Search Term Report</span></div></div><div><i>2</i><div><b>Review</b><span>Audit and plan</span></div></div><div><i>3</i><div><b>Fix</b><span>Clear next steps</span></div></div></div></section>
 
 
 <div class="panel">
@@ -150,6 +248,7 @@ h2{font-size:19px;margin:30px 0 12px}
 <label for="f">Seller’s Search Term Report</label>
 <input id="f" type="file" accept=".csv,.xlsx,.xls">
 <div class="small">Seller Central → Advertising → Reports → Sponsored Products → Search term.</div>
+<label for="sname" style="display:block;margin-top:14px">Business name (shown in the report)</label><input id="sname" type="text" placeholder="Type the seller’s business name" autocomplete="off" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px"><div class="small">Used on every page of the report and the live view. Change it any time and the report updates.</div>
 </div>
 <div>
 <label for="svcfile">Your plans and services (PDF, photos, TXT, CSV or XLSX)</label>
@@ -163,66 +262,71 @@ h2{font-size:19px;margin:30px 0 12px}
 <div><label for="cur">Currency</label><select id="cur"><option>$</option><option>£</option><option>C$</option></select></div>
 <div><label for="cat">Seller category (detected automatically)</label><select id="cat"></select></div>
 <div><label for="margin">Seller’s profit margin % (optional)</label><input id="margin" type="number" placeholder="Before ad spend" min="1" max="100"></div>
-<div><label for="minc">Waste = clicks at least</label><input id="minc" type="number" value="10" min="1"></div>
-<div><label for="sname">Store name (detected automatically)</label><input id="sname" type="text" placeholder="Detected from the report" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px"></div>
+<input id="minc" type="hidden" value="10">
 </div>
 
 
-<div class="opts"><div><label for="rdays">Report covers (days)</label><input id="rdays" type="number" min="1" placeholder="Optional"></div><div><label for="curfee">Seller’s current agency fee per month (optional)</label><input id="curfee" type="number" min="0" placeholder="USD"></div><div><label for="prepby">Prepared by (for the deck)</label><input id="prepby" type="text" placeholder="Your name and company" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px"></div></div>
-<div class="small">Plan details and prices are built in (in USD). Leave the report days blank to read them from the report.</div>
+<div class="opts"><div><label for="rdays">Report covers (days)</label><input id="rdays" type="number" min="1" placeholder="Optional"></div><div class="priv"><label for="curfee">Seller’s current agency fee per month (optional)</label><input id="curfee" type="number" min="0" placeholder="USD"></div><div class="priv"><label for="prepby">Prepared by (for the deck)</label><input id="prepby" type="text" placeholder="Your name and company" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px"></div></div>
+<div class="small">Leave the report days blank to read them from the report.</div>
 </details>
 <div class="opts"><button id="go">Run analysis</button></div>
 <div id="err" class="err" role="alert"></div>
 </div>
 
 <div id="out" class="hidden">
-<div class="tabs" role="tablist"><button id="tabSeller" class="ghost" role="tab"><b>Seller view</b><small>Share on screen</small></button><button id="tabSales" role="tab"><b>Sales view</b><small>Private</small></button></div>
+<div id="cmd"></div>
+<div class="tabs" role="tablist"><button id="tabLive" role="tab"><b>Live audit</b><small>Safe to share</small></button><button id="tabSeller" class="ghost" role="tab"><b>Report</b><small>Send later</small></button><button id="tabSales" class="ghost" role="tab"><b>Sales view</b><small>Private</small></button></div>
 <div id="viewSeller" class="hidden">
-<div class="panel"><b>Seller view: the audit report to share on screen</b><div class="small" style="margin-top:6px">This is the report the seller sees. It contains no sales notes. Present it full screen on the call, or download it to email.</div><div class="opts"><button id="present2">Present full screen</button><button id="dl2" class="ghost">Download report</button></div></div>
+<div class="panel"><b>Audit report to send after the call</b><div class="small" style="margin-top:6px">Includes the recommendation. Keep this view private. Present it only when the seller asks for it, or download it to email.</div><div class="opts"><button id="present2">Present full screen</button><button id="dl2" class="ghost">Download report</button></div></div>
 <iframe id="rptframe" title="Audit report" sandbox="allow-scripts" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:14px"></iframe>
 </div>
-<div id="viewSales">
+<div id="walk" class="hidden"><button id="wBack" type="button" aria-label="Previous section">‹ Back</button><span id="wLbl"></span><button id="wNext" type="button" aria-label="Next section">Next ›</button></div>
+<div id="viewLive">
 <h2>Performance overview</h2>
 <div class="kpis" id="kpis"></div>
 <div id="acosnote"></div>
 <div id="situation"></div>
 <h2>Account snapshot</h2>
 <div id="snap"></div>
-
+<h2>Ad types in this report</h2>
+<div id="adtypes"></div>
 <h2>Clicks with zero orders</h2>
 <div id="wastebox"></div>
 <div class="scroll"><table id="t1"></table></div>
-
 <h2>Campaigns losing the most</h2>
 <div class="scroll"><table id="t2"></table></div>
-
-<h2>What to improve</h2>
-<div id="plan"></div>
-
+<h2>Before and after the fixes</h2>
+<div id="beforeafter"></div>
 <h2>Growth, defense and listing health</h2>
 <div id="growth"></div>
-
+<h2>Fix it right now</h2>
+<div id="share"></div>
+<div class="opts"><button id="dlneg" class="ghost">Download terms to block (CSV)</button><button id="dlbid" class="ghost">Download bid changes (CSV)</button></div>
+</div>
+<div id="viewSales" class="hidden">
+<h2>Call opener</h2>
+<div class="panel" id="opener"><b>Start (first 2 minutes)</b><ul class="pts"><li>Say: “Today I will look at your real ad data with you: where money goes, what works, what to fix first. Nothing to sign up for.”</li><li>Ask: What is your main goal: more sales, lower ACOS or more profit?</li><li>Ask: What is your target ACOS and profit margin? Type the margin into Settings.</li><li>Ask: Who runs your ads today, and how is it going?</li></ul>
+<b style="display:block;margin-top:14px">Questions that set expectations</b><ul class="pts"><li>Are sales up, flat or down over the last 2 to 3 months?</li><li>Is your budget capped, or do you scale it when ads work?</li><li>Mostly automatic or manual campaigns?</li><li>What have you already tried that did not work?</li></ul>
+<b style="display:block;margin-top:14px">Say out loud</b><ul class="pts"><li>Cutting waste improves ACOS first. Sales growth follows, not instantly.</li><li>These numbers are estimates from your report, not guarantees.</li><li>Healthy ACOS ranges are starting points, not Amazon rules.</li><li>Aim for steady 10 to 15% growth, not overnight jumps.</li></ul>
+<b style="display:block;margin-top:14px">Close</b><ul class="pts"><li>Finish on “Fix it right now”, then offer to send the full report after the call.</li><li>Stop sharing before you open this view.</li></ul></div>
+<h2>Call guide</h2>
+<div id="guide"></div>
+<div id="plan" style="display:none"></div>
 <h2>If the seller already works with an agency</h2>
 <div id="agency"></div>
-
-<h2>Share-ready action plan: fix it right now</h2>
-<div id="share"></div>
-
 <h2>Follow-up email to the seller</h2>
 <div id="emailbox"></div>
-
-<h2>Full meeting talk track</h2>
-<div class="pitch" id="pitch"></div>
-<div class="opts"><button id="copy" class="ghost">Copy talk track</button></div>
-
-<h2>Best plan for this seller</h2>
-<div id="svcrec"></div>
-
+<h2>Follow-up messages: day 2, day 5, day 10</h2>
+<div id="followbox"></div>
 <h2>Plan details and investment</h2>
 <div id="tier"></div>
 <div id="rec"></div>
+<h2>Savings and payback calculator</h2>
+<div id="roibox"></div>
+<div style="display:none"><div class="pitch" id="pitch"></div><button id="copy" type="button"></button><div id="svcrec"></div></div>
 </div>
 </div>
+<div class="small" style="text-align:center;margin-top:40px">ClearSpend v2.1</div>
 </main>
 
 <script>
@@ -244,7 +348,7 @@ $('go').addEventListener('click',function(){
     try{
       var wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
       var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
-      lastRows=rows;detectCat(rows).then(function(){try{analyze(rows)}catch(e){$('err').textContent='Something went wrong reading this report. Check that it is a Sponsored Products Search Term Report.'}});
+      lastRows=rows;detectCat(rows).then(function(){try{analyze(rows)}catch(e){$('err').textContent='Something went wrong reading this report. Check that it is a Search Term Report (Sponsored Products or Sponsored Brands).'}});
     }catch(x){$('err').textContent='Could not read that file. Export the Search Term Report as CSV or XLSX and try again.'}
   };
   r.readAsArrayBuffer(file);
@@ -264,7 +368,7 @@ function analyze(rows){
     camp:findKey(keys,[function(k){return k==='campaign name'},function(k){return k.indexOf('campaign')>-1}])
   };
   var miss=[];['term','spend','clicks','orders','sales'].forEach(function(n){if(!K[n])miss.push(n)});
-  if(miss.length){$('err').textContent='Missing columns: '+miss.join(', ')+'. Make sure this is a Sponsored Products Search Term Report.';return}
+  if(miss.length){$('err').textContent='Missing columns: '+miss.join(', ')+'. Make sure this is a Search Term Report (Sponsored Products or Sponsored Brands).';return}
 
   var minC=num($('minc').value)||10, TG=targetAcos(), tacos=TG.value;
   var terms={},camps={},T={spend:0,sales:0,clicks:0,orders:0,impr:0};
@@ -290,6 +394,7 @@ function analyze(rows){
   var av=!T.sales?'The ads produced no sales in this report, so ACOS cannot be calculated. Fix this first.':(acos<=tacos*0.8?'On point and healthy. There is room to scale: the recommended plan below shows how.':(acos<=tacos?'On point. It is within the healthy target, so scaling is possible while keeping profit.':(acos<=tacos*1.3?'A little above the healthy target. Fix the waste first, then scale.':'Above the healthy target. Fix first: this is where ad money is being lost.')));
   $('acosnote').innerHTML='<div class="panel" style="margin-top:12px"><b>Current ACOS: '+(T.sales?pct(acos):'none')+' against a healthy target of '+pct(tacos)+'.</b><ul class="pts"><li>'+esc(av)+'</li>'+TG.note.split(/(?<=\.)\s+/).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
   renderSnap(rows,keys,K);
+  lastAdTypes=classifyAds(rows,keys,K);renderAdTypes();
   var sm=Math.max(0,wAllSpend-wSpend),sp=T.spend||1;
   $('wastebox').innerHTML='<div class="panel"><b>Money paid for clicks that never became orders</b><div class="kpis" style="margin-top:12px">'+kp('All spend with zero orders',m(wAllSpend)+' · '+pct(wAllSpend/sp),'bad')+kp('Heavy waste ('+minC+'+ clicks, no orders)',m(wSpend),'bad')+kp('Smaller leaks (fewer clicks, no orders)',m(sm))+'</div><div style="display:flex;height:14px;border-radius:99px;overflow:hidden;margin:16px 0 8px;background:var(--line)"><i style="width:'+(wSpend/sp*100).toFixed(1)+'%;background:var(--waste)"></i><i style="width:'+(sm/sp*100).toFixed(1)+'%;background:var(--accent2)"></i></div><div class="small">Heavy waste is the high-confidence part: many clicks and no order. Smaller leaks may still convert, so watch them before blocking.</div></div>';
   $('t1').innerHTML=tbl(['Search term','Clicks','Spend','Orders'],waste.slice(0,15).map(function(x){return [x.t,x.clicks,m(x.spend),x.orders]}),2);
@@ -303,8 +408,10 @@ function analyze(rows){
   renderSvcs(R);
   lastD={T:T,acos:acos,wSpend:wSpend,wAllSpend:wAllSpend,waste:waste,winners:winners,minC:minC,tacos:tacos,cl:cl,hasCamp:!!K.camp,plan:P,rec:R,list:list};
   lastD.tier=tierOf(lastD);renderTier(lastD);
+  renderBA(lastD);
   $('pitch').textContent=bulletize(buildPitch(lastD));
   $('out').classList.remove('hidden');
+  showTab(PRIV?curTab:'live');
   $('out').scrollIntoView({behavior:'smooth'});
 }
 function renderSvcs(R){
@@ -336,7 +443,7 @@ function renderSvcs(R){
   });
   $('svcrec').innerHTML=ban+(h||'<div class="panel">This report shows no clear need that your services address.</div>');
 }
-var reportDays=0,snapCamps=null,snapCols=null,snapCtx=null,snapInfo=null,lastGrowth=null,invRes=null;
+var reportDays=0,snapMatch=null,snapCamps=null,snapCols=null,snapCtx=null,snapInfo=null,lastGrowth=null,invRes=null;
 function parseDate(v){
   if(v===''||v==null)return null;
   if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*86400000));
@@ -352,9 +459,9 @@ function parseDate(v){
   return new Date(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate()));
 }
 function renderSnap(rows,keys,K){
-  var tgK=findKey(keys,[function(k){return k==='targeting'}]);
+  var tgK=findKey(keys,[function(k){return k==='targeting'}]),mtK=findKey(keys,[function(k){return k==='match type'}]);
   var dK=findKey(keys,[function(k){return k==='date'},function(k){return k==='start date'},function(k){return k.indexOf('date')>-1&&k.indexOf('end')<0}]);
-  var DAY=86400000,h='';snapInfo=null;snapCtx=null;snapCols=null;snapCamps=null;
+  var DAY=86400000,h='';snapInfo=null;snapCtx=null;snapCols=null;snapCamps=null;snapMatch=null;
   function sum(sub){
     var t={spend:0,sales:0,orders:0},tm={};
     sub.forEach(function(r){
@@ -371,7 +478,7 @@ function renderSnap(rows,keys,K){
   var wp=function(x){return x.spend?pct(x.w/x.spend):'-'};
   var all=sum(rows);
   if(K.camp){
-    var cm={};
+    var cm={},mg={};
     rows.forEach(function(r){
       var n=String(r[K.camp]).trim();if(!n)return;
       var c=cm[n]||(cm[n]={auto:false,man:false,spend:0,sales:0,w:0});
@@ -379,6 +486,8 @@ function renderSnap(rows,keys,K){
       if(/^(close-match|loose-match|substitutes|complements)$/.test(tg))c.auto=true;else if(tg)c.man=true;
       var s=num(r[K.spend]),cl=num(r[K.clicks]),o=num(r[K.orders]);
       c.spend+=s;c.sales+=num(r[K.sales]);if(o===0&&cl>0)c.w+=s;
+      var mt=mtK?String(r[mtK]).trim().toLowerCase():'',g2=/^(close-match|loose-match|substitutes|complements)$/.test(tg)?'Automatic':(mt==='exact'?'Exact':(mt==='phrase'?'Phrase':(mt==='broad'?'Broad':(/^(asin|category)/.test(tg)?'Product targeting':'Other')))),mm=mg[g2]||(mg[g2]={spend:0,sales:0,orders:0,w:0});
+      mm.spend+=s;mm.sales+=num(r[K.sales]);mm.orders+=o;if(o===0&&cl>0)mm.w+=s;
     });
     var by={Automatic:{n:0,spend:0,sales:0,w:0},Manual:{n:0,spend:0,sales:0,w:0},Unknown:{n:0,spend:0,sales:0,w:0}};
     Object.keys(cm).forEach(function(n){
@@ -386,7 +495,7 @@ function renderSnap(rows,keys,K){
       if(c.auto)t='Automatic';else if(c.man)t='Manual';else{var ln=n.toLowerCase();t=/auto/.test(ln)?'Automatic':(/manual|exact|phrase|broad/.test(ln)?'Manual':'Unknown')}
       var b=by[t];b.n++;b.spend+=c.spend;b.sales+=c.sales;b.w+=c.w;
     });
-    var total=Object.keys(cm).length;snapCamps=cm;snapInfo={auto:by.Automatic,man:by.Manual,total:total};
+    var total=Object.keys(cm).length;snapCamps=cm;snapMatch=mg;snapInfo={auto:by.Automatic,man:by.Manual,total:total};
     h+='<div class="kpis">'+kp('Campaigns',String(total))+kp('Automatic campaigns',String(by.Automatic.n))+kp('Manual campaigns',String(by.Manual.n))+kp('Orders so far',String(Math.round(all.orders)))+kp('Ad sales so far',m(all.sales))+'</div>';
     var types=['Automatic','Manual'];if(by.Unknown.n)types.push('Unknown');
     h+='<h3 style="margin:20px 0 10px;font-size:16px">Automatic vs manual campaigns</h3><div class="scroll"><table>'+tbl(['Type','Campaigns','Spend','Sales','ACOS','Spend with no orders'],types.map(function(k){var b=by[k];return [k,b.n,m(b.spend),m(b.sales),b.sales?pct(b.spend/b.sales):'-',b.spend?pct(b.w/b.spend):'-']}),-1)+'</table></div>';
@@ -716,10 +825,10 @@ function catRange(){var c=$('cat').value,r=CATS[c];if(!r)return {lo:0.16,hi:0.27
 function orgSales(T){var t=num($('totsales').value);return t>0?m(Math.max(0,t-T.sales)):'—'}
 function detectStore(rows){
   var keys=Object.keys(rows[0]||{}),pk=findKey(keys,[function(k){return k==='portfolio name'}]),ck=findKey(keys,[function(k){return k==='campaign name'}]);
-  function top(vals){var c={},best='',bn=0,n=0;vals.forEach(function(v){v=String(v||'').trim();if(!v||v==='-')return;n++;c[v]=(c[v]||0)+1;if(c[v]>bn){bn=c[v];best=v}});return n&&bn/n>=0.4?best:''}
+  function top(vals){var c={},best='',bn=0,n=0;vals.forEach(function(v){v=String(v||'').trim();if(!v||v==='-'||/^(no portfolio|none|n\/a|na|null|undefined|default|unassigned|not applicable)$/i.test(v))return;n++;c[v]=(c[v]||0)+1;if(c[v]>bn){bn=c[v];best=v}});return n&&bn/n>=0.4?best:''}
   var s=pk?top(rows.map(function(r){return r[pk]})):'';
   if(!s&&ck)s=top(rows.map(function(r){return String(r[ck]||'').split(/\s*[-|_:\/]\s*/)[0]}));
-  if(/^(sp|sb|sd|auto|manual|exact|phrase|broad|campaign|sponsored)\b/i.test(s))s='';
+  if(/^(sp|sb|sd|auto|manual|exact|phrase|broad|campaign|sponsored|no portfolio)\b/i.test(s))s='';
   return s;
 }
 function detectCat(rows){
@@ -736,8 +845,8 @@ function detectCat(rows){
 (function(){var s=$('cat');Object.keys(CATS).forEach(function(k){var o=document.createElement('option');o.textContent=k;s.appendChild(o)});s.value='Home & Kitchen'})();
 $('cat').addEventListener('change',function(){catManual=true;if(lastRows&&lastRows.length)analyze(lastRows)});
 $('cur').addEventListener('change',function(){if(lastRows&&lastRows.length)analyze(lastRows)});
-$('f').addEventListener('change',function(){emEdited=false;catManual=false;$('sname').dataset.manual=''});
-$('sname').addEventListener('input',function(){this.dataset.manual='1'});
+$('f').addEventListener('change',function(){emEdited=false;fuEdited={};roiEdited=false;catManual=false;$('sname').dataset.manual=''});
+var nameTmr;$('sname').addEventListener('input',function(){this.dataset.manual=this.value.trim()?'1':'';clearTimeout(nameTmr);nameTmr=setTimeout(function(){if(lastRows&&lastRows.length)analyze(lastRows)},500)});
 function renderImprove(d){
   var T=d.T,P=d.plan||d.P,si=snapInfo,cr=catRange(),wsh=T.spend?d.wAllSpend/T.spend:0,g=lastGrowth||{},rows=[];
   rows.push(['Wasted ad spend',pct(wsh)+' of spend ('+m(d.wAllSpend)+') had no orders','Cut it by about half in 30 days: add '+P.negs.length+' negative keywords and review smaller leaks weekly']);
@@ -870,7 +979,7 @@ function buildReport(d){
   var period=mn?mn.toISOString().slice(0,10)+' to '+sc.mx.toISOString().slice(0,10)+' ('+sc.span+' days)':'Single summary period';
   var B=[];
   B.push(`<div class='hd'><div class='br0'>ASTEROIDX · VERIFIED AND CERTIFIED AMAZON PARTNER</div><h1>Amazon Advertising Audit Report</h1><p>Prepared for ${esc(nm)}</p></div><div class='bd'>`);
-  B.push(t2(['Item','Detail'],[['Store',nm],['Marketplace and category',['United States','United Kingdom','Canada'][mkt()]+', '+cr.name],['Data source','Sponsored Products Search Term Report'],['Coverage',(d.list||[]).length+' search terms'+(si?', '+si.total+' campaigns':'')],['Report period',period],['Generated',dt],['Issued by',(by||'Asteroidx')+', a verified and certified Amazon partner']]));
+  B.push(t2(['Item','Detail'],[['Store',nm],['Marketplace and category',['United States','United Kingdom','Canada'][mkt()]+', '+cr.name],['Data source',adSrc()],['Coverage',(d.list||[]).length+' search terms'+(si?', '+si.total+' campaigns':'')],['Report period',period],['Generated',dt],['Issued by',(by||'Asteroidx')+', a verified and certified Amazon partner']]));
   B.push(H('Executive summary'));
   B.push(para('This audit reviews the advertising data in the Search Term Report for '+nm+'. The account scores '+sco+' out of 100 ('+lab+') on the Asteroidx rule-based health rating, which weighs wasted spend, ACOS against the healthy range, campaign leaks and conversion.'));
   B.push(`<div class='g4'>${tile('Ad spend',m(T.spend))}${tile('Ad sales',m(T.sales))}${tile('ACOS, healthy range '+p1(cr.lo)+' to '+p1(cr.hi),T.sales?p1(d.acos):'No sales',T.sales&&d.acos<=d.tacos?'good':'bad')}${tile('Spend with no orders',m(d.wAllSpend)+' ('+p1(wsh)+')','bad')}</div>`);
@@ -878,7 +987,7 @@ function buildReport(d){
   var top=F.filter(function(f){return f.sev!=='Low'});
   if(top.length)B.push(`<p><b>Key findings</b></p><ul>${top.slice(0,5).map(function(f){return `<li>${esc(f.t)}: ${esc(f.ev)}</li>`}).join('')}</ul>`);
   B.push(H('Account performance'));
-  B.push(t2(['Metric','Your number','What it means'],[['Ad spend',m(T.spend),'What you paid Amazon for ad clicks.'],['Clicks',Math.round(T.clicks).toLocaleString(),'Shoppers who clicked your ads.'],['Average cost per click',m(cpc),'What one click cost on average.'],['Orders',String(Math.round(T.orders)),'Orders that came from those clicks.'],['Conversion rate',p2(cvr),'About '+(cvr*100).toFixed(1)+' of every 100 clicks became an order.'],['Ad sales',m(T.sales),'Sales that came from your ads.'],['ACOS',T.sales?p1(d.acos):'No sales','For every '+cur+'1 of sales, you paid about '+(T.sales?Math.round(d.acos*100):'-')+' cents in ads.'],['ROAS',roas?roas.toFixed(2)+'x':'-','For every '+cur+'1 you spent, you got about '+cur+(roas?roas.toFixed(2):'0')+' in sales.'],['Cost per order',T.orders?m(T.spend/T.orders):'-','The ad cost to win one order.'],['Impressions',T.impr?Math.round(T.impr).toLocaleString():'Not in report','How many times your ads were shown.'],['Click-through rate',ctr==null?'Not in report':p2(ctr),ctr==null?'-':'About '+Math.round(ctr*1000)+' of every 1,000 views became a click.']]));
+  B.push(t2(['Metric','Your number','What it means'],[['Ad spend',m(T.spend),'What you paid Amazon for ad clicks.'],['Clicks',Math.round(T.clicks).toLocaleString(),'Shoppers who clicked your ads.'],['Average cost per click',m(cpc),'What one click cost on average. The typical range is about $0.80 to $1.50, depending on category.'],['Orders',String(Math.round(T.orders)),'Orders that came from those clicks.'],['Conversion rate',p2(cvr),'About '+(cvr*100).toFixed(1)+' of every 100 clicks became an order.'],['Ad sales',m(T.sales),'Sales that came from your ads.'],['ACOS',T.sales?p1(d.acos):'No sales','For every '+cur+'1 of sales, you paid about '+(T.sales?Math.round(d.acos*100):'-')+' cents in ads.'],['ROAS',roas?roas.toFixed(2)+'x':'-','For every '+cur+'1 you spent, you got about '+cur+(roas?roas.toFixed(2):'0')+' in sales.'],['Cost per order',T.orders?m(T.spend/T.orders):'-','The ad cost to win one order.'],['Impressions',T.impr?Math.round(T.impr).toLocaleString():'Not in report','How many times your ads were shown.'],['Click-through rate',ctr==null?'Not in report':p2(ctr),ctr==null?'-':'About '+Math.round(ctr*1000)+' of every 1,000 views became a click.']]));
   if(sc&&sc.span>1){
     var cols=[30,60,90].filter(function(N){return sc.span>=N-2}).map(function(N){var cut=sc.mx.getTime()-(N-1)*DAYMS;return {h:'Last '+N+' days',s:sumR(sc.rows.filter(function(r,i){return sc.dates[i]&&sc.dates[i].getTime()>=cut}),sc.K)}});
     if(!cols.length)cols.push({h:'Whole report ('+sc.span+' days)',s:sumR(sc.rows,sc.K)});
@@ -900,6 +1009,16 @@ function buildReport(d){
     var cmn=Object.keys(snapCamps).map(function(k){var c=snapCamps[k];return {n:k,t:c.auto?'Automatic':(c.man?'Manual':'Unknown'),sp:c.spend,sa:c.sales,w:c.w}}).sort(function(a,b){return b.sp-a.sp});
     B.push('<h3>Your campaigns</h3>'+t2(['Campaign','Type','Spend','Sales','ACOS','Spend with no orders'],cmn.slice(0,12).map(function(c){return [c.n,c.t,m(c.sp),m(c.sa),c.sa?p1(c.sp/c.sa):'-',m(c.w)+(c.sp?' ('+p1(c.w/c.sp)+')':'')]})));
   }
+  if(snapMatch){
+    var ordm=['Exact','Phrase','Broad','Automatic','Product targeting','Other'],mrows=[];
+    ordm.forEach(function(k){var x=snapMatch[k];if(x&&x.spend>0)mrows.push([k,m(x.spend),x.sales?m(x.sales):'-',x.sales?p1(x.spend/x.sales):'-',p1(x.w/x.spend)])});
+    if(mrows.length)B.push('<h3>Performance by match type</h3>'+t2(['Match type','Spend','Sales','ACOS','Spend with no orders'],mrows)+'<ul><li>Exact match is the most precise and gives the most control.</li><li>Phrase match sits in the middle.</li><li>Broad match reaches the widest and usually wastes the most.</li><li>Automatic campaigns are good for finding new keywords, then the winners should move to exact match.</li></ul>');
+  }
+  B.push(H('Conversion opportunity'));
+  var ckm=T.clicks*f30,avo=T.orders?T.sales/T.orders:0;
+  B.push('<ul><li>Conversion rate is the share of visitors who buy. If 100 people visit a listing and 5 buy, that is 5%. At 10%, the same 100 visitors bring 10 orders.</li><li>Better conversion lifts sales without extra ad spend, and it lowers ACOS.</li></ul>');
+  if(ckm&&avo)B.push(t2(['Scenario','Conversion rate','Orders a month','Sales a month'],[['Today',p2(cvr),String(Math.round(ckm*cvr)),m(ckm*cvr*avo)],['+2 points',p2(cvr+0.02),String(Math.round(ckm*(cvr+0.02))),m(ckm*(cvr+0.02)*avo)],['+5 points',p2(cvr+0.05),String(Math.round(ckm*(cvr+0.05))),m(ckm*(cvr+0.05)*avo)]])+'<p>Same ad clicks, same average order value, more orders.</p>');
+  B.push('<h3>Ways to improve conversion</h3><ul><li>Main image and gallery that show the product in use.</li><li>Title and bullets that answer the buyer\u2019s questions.</li><li>A+ content and a clear brand story.</li><li>Price against competitors, and reviews and star rating.</li><li>Fast delivery and stock on hand.</li></ul>');
   B.push(H('ACOS assessment'));
   B.push(t2(['Measure','Value'],[['Current ACOS',T.sales?p1(d.acos):'No sales'],['Healthy ACOS range for '+cr.name,p1(cr.lo)+' to '+p1(cr.hi)],['Limit used in this audit',p1(d.tacos)]]));
   sit.explain.forEach(function(x){var k=x.indexOf(':'),h=k>0?x.slice(0,k):'',r=k>0?x.slice(k+1).trim():x;B.push((h?'<p><b>'+esc(h)+'</b></p>':'')+'<ul>'+r.split(/(?<=[.])\s+/).filter(Boolean).map(function(y){return '<li>'+esc(y)+'</li>'}).join('')+'</ul>')});
@@ -908,6 +1027,11 @@ function buildReport(d){
   B.push(para('Wasted ad spend is money paid for clicks that did not produce an order. It has two parts: spend on search terms with '+d.minC+' or more clicks and no orders, which is the clearest waste, and spend on smaller terms with fewer clicks and no orders, which should be watched before they are blocked.'));
   B.push(t2(['Component','Spend','Share of ad spend'],[['Terms with '+d.minC+'+ clicks and no orders',m(heavy),p1(heavy/tot)],['Smaller terms with no orders',m(small),p1(small/tot)],['Total wasted ad spend',m(d.wAllSpend),p1(wsh)]]));
   if(d.waste.length){var wx=d.waste[0].spend;B.push('<h3>Largest wasted search terms</h3>'+d.waste.slice(0,10).map(function(x){return bar(x.t,x.spend,wx,'#B12704',m(x.spend)+' · '+x.clicks+' clicks')}).join(''))}
+  if(lastAdTypes){var AT=lastAdTypes,ATt=AT.types,ATs=(ATt.SP.spend+ATt.SB.spend+ATt.SD.spend)||1;
+    B.push(H('Ad types in this report'));
+    B.push(t2(['Ad type','Campaigns','Spend','Share of spend','Sales','ACOS'],['SP','SB','SD'].map(function(k){var a=ATt[k];return a.present?[AD_NAMES[k],String(a.n||'-'),m(a.spend),p1(a.spend/ATs),m(a.sales),a.sales?p1(a.spend/a.sales):'No sales']:[AD_NAMES[k],'Not found','-','-','-','-']})));
+    B.push(para(AT.basisTxt+(ATt.SD.present?'':' Sponsored Display has no search terms, so it does not appear in a Search Term Report. Its Targeting report in the Ads console shows how it performs.')+(ATt.SB.present?'':' No Sponsored Brands activity was found in this report.')));
+  }
   B.push(H('Findings'));
   if(!F.length)B.push(para('No major issues were found in this report.'));
   F.slice(0,6).forEach(function(f,i){B.push(`<h3>${sec}.${i+1} ${esc(f.t)}<span class='chip' style='background:${sevc[f.sev]}'>${f.sev} priority</span></h3><table class='t kv'><tr><th>What we found</th><td>${esc(f.ev)}</td></tr><tr><th>Why it matters</th><td>${esc(f.why)}</td></tr><tr><th>Estimated cost</th><td>${esc(f.cost>0?'About '+m(f.cost)+' a month, or '+m(f.cost*12)+' a year at this rate. '+f.imp:f.imp)}</td></tr><tr><th>Recommended action</th><td>${esc(f.fix)}</td></tr></table>`)});
@@ -920,6 +1044,13 @@ function buildReport(d){
   B.push('<h3>Expansion for high-intent traffic</h3><ul>'+g.ex.slice(0,4).map(function(x){return '<li><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</li>'}).join('')+'</ul>');
   B.push('<h3>Defensive measures</h3><ul>'+g.df.slice(0,4).map(function(x){return '<li><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</li>'}).join('')+'</ul>');
   B.push('<h3>Listing and conversion</h3><ul>'+g.lh.slice(0,3).map(function(x){return '<li><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</li>'}).join('')+'</ul>');
+  (function(){var br=baReport(d),c=br.c,A=br.A,chg=function(b,x,mo){var dd=x-b;if(Math.abs(dd)<0.005)return 'No change';return (dd>0?'+':'-')+(mo?m(Math.abs(dd)):String(Math.round(Math.abs(dd))))};
+    B.push(H('Expected results after the fixes'));
+    B.push(para('This is an estimate of the report period if the fixes in this audit are applied in full. Blocked terms had no orders, so their sales do not change. Lowered bids are assumed to lose about half of the bid cut in sales on those terms. The figures are estimates from this report, not guarantees.'));
+    B.push(t2(['Measure','Before','After the fixes','Change'],[['Ad spend',m(T.spend),m(A.spend),chg(T.spend,A.spend,true)],['Ad sales',m(T.sales),m(A.sales),chg(T.sales,A.sales,true)],['Orders',String(Math.round(T.orders)),String(Math.round(A.orders)),chg(T.orders,A.orders,false)],['ACOS',T.sales?p1(br.ac0):'-',A.sales?p1(br.ac1):'-',T.sales&&A.sales?((br.ac1-br.ac0)*100>=0?'+':'-')+Math.abs((br.ac1-br.ac0)*100).toFixed(1)+' pts':'-'],['ROAS',br.ro0.toFixed(2)+'x',br.ro1.toFixed(2)+'x',(br.ro1-br.ro0>=0?'+':'-')+Math.abs(br.ro1-br.ro0).toFixed(2)+'x'],['Spend with zero orders',m(d.wAllSpend),m(A.w),chg(d.wAllSpend,A.w,true)]]));
+    var rr=[];d.waste.slice(0,4).forEach(function(x){rr.push([x.t,'Blocked as a negative term',m(x.spend),m(0)])});c.cutRows.slice(0,3).forEach(function(x){rr.push([x.t,'Bid lowered '+x.bid+'%',m(x.b.spend),m(x.b.spend-x.sv)])});
+    if(rr.length){B.push('<h3>The same search terms before and after</h3>'+t2(['Search term','Change made','Spend before','Spend after'],rr))}
+  })();
   B.push(H('What to improve and when'));
   B.push(t2(['Area','Where the account is today','What to improve'],[['Wasted ad spend',p1(wsh)+' of spend ('+m(d.wAllSpend)+') had no orders','Reduce by about half in 30 days: add '+P.negs.length+' negative keywords and review smaller terms weekly'],['ACOS',(T.sales?p1(d.acos):'No sales')+' against '+p1(cr.lo)+' to '+p1(cr.hi),d.acos>d.tacos?'Lower bids on '+P.cut.length+' terms above the limit and move budget to proven terms':'Stay inside the range while raising spend in steps'],['Campaigns',P.badC.length+' campaigns spend over 30% on clicks with no orders',P.badC.length?'Clean or pause: '+P.badC.slice(0,3).map(function(x){return x.t}).join(', '):'Keep reviewing weekly'],['Proven terms',d.winners.length+' terms sell below the healthy limit',d.winners.length?'Move to exact match campaigns and raise bids in steps':'Find new terms from automatic campaigns'],['Conversion','Conversion rate '+p2(cvr),cvr<0.07?'Improve images, bullets, A+ content, reviews and price':'Keep the listing current']]));
   B.push(t2(['Period','Actions','Measure'],[['Days 1 to 7','Add negative keywords, lower the highest bids, pause the worst campaigns','Wasted ad spend falls week on week'],['Days 8 to 30','Clean weak campaigns, move proven terms to exact match','Wasted share moves from '+p1(wsh)+' toward '+p1(wsh/2)],['Days 31 to 60','Raise budgets on proven terms in steps, begin expansion','ACOS stays inside '+p1(cr.lo)+' to '+p1(cr.hi)+' as spend grows'],['Days 61 to 90','Full review against the baseline in this report','Decision on next steps']]));
@@ -935,14 +1066,35 @@ function renderSeller(d){
   $('present2').onclick=function(){openDeck(d)};
   $('dl2').onclick=function(){downloadDeck(d,this)};
 }
+var PRIV=false,curTab='live';
 function showTab(w){
+  if(!PRIV)w='live';
+  curTab=w;
+  $('viewLive').classList.toggle('hidden',w!=='live');
   $('viewSeller').classList.toggle('hidden',w!=='seller');
   $('viewSales').classList.toggle('hidden',w!=='sales');
+  $('tabLive').className=w==='live'?'':'ghost';
   $('tabSeller').className=w==='seller'?'':'ghost';
   $('tabSales').className=w==='sales'?'':'ghost';
 }
+function setPriv(on){
+  PRIV=on;
+  document.body.classList.toggle('share',!on);
+  document.body.classList.toggle('priv-on',on);
+  $('privBar').classList.toggle('hidden',!on);
+  showTab(on?'sales':'live');
+  window.scrollTo(0,0);
+}
+$('tabLive').onclick=function(){showTab('live')};
 $('tabSeller').onclick=function(){showTab('seller')};
 $('tabSales').onclick=function(){showTab('sales')};
+$('privBtn').onclick=function(){setPriv(!PRIV)};
+$('privOff').onclick=function(){setPriv(false)};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&PRIV)setPriv(false);
+  else if(e.altKey&&e.shiftKey&&(e.key==='P'||e.key==='p'||e.code==='KeyP')){e.preventDefault();setPriv(!PRIV)}
+});
+(function(){var Z=[1,1.15,1.3,1.5],zi=0;$('zm').onclick=function(){zi=(zi+1)%Z.length;document.body.style.zoom=Z[zi];this.textContent=zi?Math.round(Z[zi]*100)+'%':'A+'}})();
 var emEdited=false;
 function emailText(d,first){
   var T=d.T,tr=d.tier,cr=catRange(),pl=PLANS[tr.name],P=d.plan||d.P,g=lastGrowth||{};
@@ -1004,11 +1156,180 @@ function renderEmail(d){
   var box=$('emailbox');
   if(!$('emtext')){
     box.innerHTML='<div class="panel"><div class="opts"><div><label for="emfirst">Contact first name</label><input id="emfirst" type="text" placeholder="For example, Kelsey" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px"></div></div><label for="emtext" style="margin-top:14px">Email draft (edit it before sending)</label><textarea id="emtext" style="min-height:560px;line-height:1.55"></textarea><div class="opts"><button id="emcopy" class="ghost">Copy email</button></div><div class="small">Built from this seller\u2019s report and your standard follow-up email. Confirm that the pricing, minimum ad spend, communication terms and money-back terms apply to the recommended plan before you send it.</div></div>';
-    $('emfirst').addEventListener('input',function(){if(lastD)fillEmail(lastD,true)});
+    $('emfirst').addEventListener('input',function(){if(lastD){fillEmail(lastD,true);renderFollow(lastD)}});
     $('emtext').addEventListener('input',function(){emEdited=true});
     $('emcopy').onclick=function(){var b=$('emcopy');if(navigator.clipboard)navigator.clipboard.writeText($('emtext').value);else{$('emtext').select();document.execCommand('copy')}b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1500)};
   }
   fillEmail(d);
+}
+var roiEdited=false,roiRoas=0,fuEdited={};
+function pairsOf(d){
+  var sc=snapCtx;if(!sc||!sc.rows)return [];
+  var K=sc.K,keys=Object.keys(sc.rows[0]||{}),agK=findKey(keys,[function(k){return k==='ad group name'}]),map={};
+  sc.rows.forEach(function(r){
+    var t=String(r[K.term]).trim().toLowerCase();if(!t)return;
+    var c=K.camp?String(r[K.camp]).trim():'',g=agK?String(r[agK]).trim():'',key=c+'||'+g+'||'+t;
+    var a=map[key]||(map[key]={c:c,g:g,t:t,clicks:0,spend:0,orders:0,sales:0});
+    a.clicks+=num(r[K.clicks]);a.spend+=num(r[K.spend]);a.orders+=num(r[K.orders]);a.sales+=num(r[K.sales]);
+  });
+  return Object.keys(map).map(function(k){return map[k]});
+}
+function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function toCsv(rows){return rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')}
+function blockList(d){
+  var mc=d.minC||10;
+  var neg=pairsOf(d).filter(function(x){return x.orders===0&&x.clicks>=mc}).sort(function(a,b){return b.spend-a.spend});
+  return [['Campaign name','Ad group name','Negative keyword','Match type','Clicks','Spend','Orders','Reason']].concat(neg.map(function(x){return [x.c,x.g,x.t,'Negative exact',Math.round(x.clicks),x.spend.toFixed(2),0,'No orders after '+Math.round(x.clicks)+' clicks']}));
+}
+function bidList(d){
+  var P=d.plan||d.P;
+  return [['Search term','Current ACOS','Healthy limit','Suggested bid change','Reason']].concat(P.cut.map(function(x){return [x.t,(x.acos*100).toFixed(1)+'%',(d.tacos*100).toFixed(1)+'%','-'+x.bid+'%','Sells, but costs more than the healthy limit']}));
+}
+async function saveCsv(name,rows,btn){
+  var old=btn.textContent;
+  try{
+    var dl=typeof claude!=='undefined'?await claude.use('downloads'):null;
+    if(!dl){btn.textContent='Download is not available here';setTimeout(function(){btn.textContent=old},2400);return}
+    await dl.save({filename:name,data:toCsv(rows)});btn.textContent='Saved';
+  }catch(e){btn.textContent=(e&&e.code==='declined')?'Cancelled':'Could not save'}
+  setTimeout(function(){btn.textContent=old},2200);
+}
+function bindFiles(d){
+  var a=$('dlneg'),c=$('dlbid');if(!a||!c)return;
+  var n=Math.max(0,blockList(d).length-1),b=(d.plan||d.P).cut.length;
+  a.style.display=n?'':'none';c.style.display=b?'':'none';
+  a.textContent='Download terms to block (CSV, '+n+')';
+  c.textContent='Download bid changes (CSV, '+b+')';
+  a.onclick=function(){saveCsv('terms-to-block.csv',blockList(lastD||d),a)};
+  c.onclick=function(){saveCsv('bid-changes.csv',bidList(lastD||d),c)};
+}
+function followMsgs(d,first){
+  var T=d.T,tr=d.tier;invest(d,tr);
+  var iv=invRes||{fee:null,rec:0,days:30},store=$('sname').value.trim()||'your store',by=$('prepby').value.trim()||'[Your name]';
+  var c=(snapCols&&snapCols.length)?snapCols[snapCols.length-1]:{head:'Report period',s:{spend:T.spend,sales:T.sales,w:d.wAllSpend}};
+  var nd=/(\d+) days/.exec(c.head),wd=nd?+nd[1]:(iv.days||30),leak=c.s.w*30/wd,top=d.waste[0],hi='Hi '+(first||'there')+',';
+  var fee=iv.fee?usd(iv.fee)+' a month':'the fee we agree together';
+  var b1=[hi,'',top?'I keep coming back to one line in your report: \u201c'+top.t+'\u201d cost '+m(top.spend)+' over '+top.clicks+' clicks and did not bring a single order.':'I keep coming back to one number in your report: '+m(d.wAllSpend)+' spent on clicks that brought no orders.','','It is one search term in a long list. Across '+store+', about '+m(leak)+' a month is going the same way. The good news is that it can be switched off this week.','','If it helps, I can walk you through exactly which terms to block in 15 minutes. Would tomorrow or the day after suit you?','','Best regards,',by].join('\n');
+  var b2=[hi,'',"I did not want to leave this hanging. In case something is holding you back, these are the two things I hear most.",'','\u2022 \u201cIs it worth the fee?\u201d '+((iv.fee&&iv.rec>=iv.fee)?'We found about '+m(iv.rec)+' a month that can be recovered, against '+fee+'. ':'The money we recover goes straight back into the terms that already sell, so the value grows over time. ')+'Our money-back guarantee on the management fee is there to take the risk off you.','\u2022 \u201cIs now the right time?\u201d At the current rate, waiting costs about '+m(leak)+' a month.','','I have attached the list of terms to block, so you can start on your own, no strings attached. If you would like us to take it from there, just reply and I will set it up.','','Best regards,',by].join('\n');
+  var b3=[hi,'',"I will not keep filling your inbox, so this is my last note for now.",'','Your report is still valid: about '+m(leak)+' a month is leaving your ads, and '+d.waste.length+' search terms are the main cause. Whenever you are ready, I am glad to help, and the offer to walk through it stays open.','','If this is not the right moment, a one-word reply of \u201clater\u201d is perfectly fine, and I will check in again next month.','','Wishing '+store+' a strong finish to the year.','',by].join('\n');
+  return [{t:'Day 2 \u00b7 A fresh finding',s:store+': one line from your report I keep thinking about',b:b1},{t:'Day 5 \u00b7 Answer the hesitation',s:'Is the timing or the price holding you back?',b:b2},{t:'Day 10 \u00b7 A respectful last note',s:'Closing the loop on '+store,b:b3}];
+}
+function renderFollow(d){
+  var box=$('followbox');if(!box)return;
+  if(!$('fu1')){
+    box.innerHTML=[1,2,3].map(function(i){return '<div class="panel" style="margin-top:12px"><b id="fut'+i+'"></b><div class="small" id="fus'+i+'" style="margin:6px 0"></div><textarea id="fu'+i+'" style="min-height:240px;line-height:1.55"></textarea><div class="opts"><button id="fuc'+i+'" class="ghost">Copy message</button></div></div>'}).join('')+'<div class="small" style="margin-top:8px">Send these on day 2, day 5 and day 10 after the first email. Stop as soon as the seller replies.</div>';
+    [1,2,3].forEach(function(i){
+      $('fu'+i).addEventListener('input',function(){fuEdited[i]=true});
+      $('fuc'+i).onclick=function(){var b=$('fuc'+i),t=$('fus'+i).textContent+'\n\n'+$('fu'+i).value;if(navigator.clipboard)navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(function(){b.textContent='Copy message'},1500)};
+    });
+  }
+  var first=(($('emfirst')&&$('emfirst').value)||'').trim(),M=followMsgs(d,first);
+  [1,2,3].forEach(function(i){$('fut'+i).textContent=M[i-1].t;$('fus'+i).textContent='Subject: '+M[i-1].s;if(!fuEdited[i])$('fu'+i).value=M[i-1].b});
+}
+function calcRoi(){
+  var sp=num($('roi_spend').value),wp=num($('roi_waste').value)/100,st=num($('roi_stop').value)/100,fee=num($('roi_fee').value),mg=num($('roi_margin').value)/100;
+  var sav=sp*wp*st,net=sav-fee,out=[];
+  var sg=function(x){return x>=0?m(x):'-'+m(-x)};
+  out.push(['Waste we aim to stop each month',m(sav)]);
+  out.push(['Management fee each month',fee?usd(fee):'Enter the fee']);
+  if(fee){out.push(['Left over each month after the fee',sg(net)]);out.push(['Time to cover the fee',sav>=fee?Math.max(1,Math.round(fee/(sav/30)))+' days':'More than a month. The case rests on growth.']);out.push(['Over 12 months: savings less fees',sg(net*12)])}
+  else out.push(['Over 12 months: savings',m(sav*12)]);
+  if(roiRoas>0&&sav>0){var es=sav*roiRoas;out.push(['If the savings are reinvested in winning terms: extra sales',m(es)]);if(mg>0)out.push(['Extra profit from those sales',m(es*mg)])}
+  var mx=Math.max(sav,fee,1);
+  function bar(l,v,c){return '<div class="small" style="margin-top:10px">'+esc(l)+'</div><div style="height:12px;border-radius:99px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:'+(v/mx*100).toFixed(1)+'%;background:'+c+'"></i></div>'}
+  $('roi_out').innerHTML='<div class="scroll" style="margin-top:12px"><table>'+tbl(['Result','Amount'],out,-1)+'</table></div>'+bar('Savings each month',sav,'var(--good)')+(fee?bar('Management fee each month',fee,'var(--accent)'):'')+'<div class="small" style="margin-top:10px">These are estimates from the report, not guarantees. Change any number above and the results update. The fee is in USD.</div>';
+}
+function renderRoi(d){
+  var box=$('roibox');if(!box)return;
+  invest(d,d.tier);
+  var iv=invRes||{fee:null,M:0,days:30},T=d.T,wsh=T.spend?d.wAllSpend/T.spend:0;
+  roiRoas=T.spend?T.sales/T.spend:0;
+  if(!$('roi_spend')){
+    var f=function(id,l,h){return '<div><label for="'+id+'">'+l+'</label><input id="'+id+'" type="number" min="0" step="any" placeholder="'+(h||'')+'" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px"></div>'};
+    box.innerHTML='<div class="panel"><div class="small" style="margin-bottom:10px">Change the numbers live on the call. Start with the report values, then ask the seller what they think is realistic.</div><div class="opts">'+f('roi_spend','Monthly ad spend')+f('roi_waste','Wasted share (%)')+f('roi_stop','Share of waste we stop (%)')+f('roi_fee','Our monthly fee (USD)','Custom quote')+f('roi_margin','Profit margin (%), optional')+'</div><div id="roi_out"></div></div>';
+    ['roi_spend','roi_waste','roi_stop','roi_fee','roi_margin'].forEach(function(id){$(id).addEventListener('input',function(){roiEdited=true;calcRoi()})});
+  }
+  if(!roiEdited){
+    $('roi_spend').value=Math.round(iv.M);$('roi_waste').value=(wsh*100).toFixed(1);$('roi_stop').value=70;
+    $('roi_fee').value=iv.fee||'';$('roi_margin').value=num($('margin').value)||'';
+  }
+  calcRoi();
+}
+var cmdSig='';
+(function(){
+  var t='dark';try{t=localStorage.getItem('cs_theme')||'dark'}catch(e){}
+  function ap(x){document.documentElement.setAttribute('data-theme',x);var b=$('themeBtn');if(b)b.textContent=x==='dark'?'\u2600':'\u263E'}
+  ap(t);
+  if($('themeBtn'))$('themeBtn').addEventListener('click',function(){t=t==='dark'?'light':'dark';try{localStorage.setItem('cs_theme',t)}catch(e){}ap(t)});
+  ['dragenter','dragover'].forEach(function(ev){$('f').addEventListener(ev,function(){$('f').classList.add('drag')})});
+  ['dragleave','drop','change'].forEach(function(ev){$('f').addEventListener(ev,function(){$('f').classList.remove('drag')})});
+})();
+function healthScore(d){
+  var T=d.T,P=d.plan||d.P,si=snapInfo,wsh=T.spend?d.wAllSpend/T.spend:0,cvr=T.clicks?T.orders/T.clicks:0;
+  var sco=100-Math.min(35,wsh*120);
+  if(T.sales){if(d.acos>d.tacos)sco-=Math.min(25,(d.acos/d.tacos-1)*30)}else sco-=25;
+  if(cvr<0.07)sco-=8;
+  sco-=Math.min(12,P.badC.length*3);
+  if(si&&si.man.n===0)sco-=5;
+  return Math.max(5,Math.round(sco));
+}
+function spendSplit(d){
+  var win=0,over=0,wz=0,oth=0;
+  (d.list||[]).forEach(function(x){if(x.orders>0){if(x.sales>0&&x.spend/x.sales<=d.tacos)win+=x.spend;else over+=x.spend}else{if(x.clicks>=d.minC)wz+=x.spend;else oth+=x.spend}});
+  return [win,over,wz,oth];
+}
+function renderCmd(d){
+  var el=$('cmd');if(!el)return;
+  var h=document.querySelector('.hero');if(h)h.classList.add('slim');
+  var T=d.T,cr=catRange(),sco=healthScore(d),sc=snapCtx,si=snapInfo;
+  var lab=sco>=80?'Strong':(sco>=60?'Needs tuning':'Needs attention'),col=sco>=80?'var(--good)':(sco>=60?'#ffb547':'var(--waste)');
+  var sp=spendSplit(d),tot=(sp[0]+sp[1]+sp[2]+sp[3])||1,cols=['var(--good)','#ffb547','var(--waste)','#ff9a5c'],names=['Healthy cost','Costs too much','No orders, '+d.minC+'+ clicks','No orders, few clicks'];
+  var a=0,stops=[];sp.forEach(function(v,i){var b=a+v/tot*100;stops.push(cols[i]+' '+a.toFixed(2)+'% '+b.toFixed(2)+'%');a=b});
+  var store=($('sname').value||'').trim()||'Your store',days=(sc&&sc.span>1)?sc.span+' days':'Summary report';
+  var sig=[store,sco,cr.name,mkt(),days,d.wAllSpend.toFixed(0),sp.join(',')].join('|');
+  if(sig===cmdSig)return;cmdSig=sig;
+  var mk=['United States','United Kingdom','Canada'][mkt()];
+  var line=situation(d).title;
+  el.innerHTML='<div class="cmd"><div><div class="eyebrow">Audit complete</div><div class="cmd-title">'+esc(store)+'</div><div class="chips2"><span>'+esc(cr.name)+'</span><span>'+esc(mk)+'</span><span>'+esc(days)+'</span><span>'+(d.list||[]).length+' search terms</span>'+(si?'<span>'+si.total+' campaigns</span>':'')+'</div><div class="cmd-line">'+esc(line)+'</div></div><div class="cmd-ring"><div class="ring" style="--p:'+sco+';--rc:'+col+'"><div><b>'+sco+'</b><span>'+lab+'</span></div></div><div class="cmd-cap">Account health score</div></div><div class="cmd-split"><div class="dn2" style="background:conic-gradient('+stops.join(',')+')"></div><div class="lg2">'+sp.map(function(v,i){return '<div><i style="background:'+cols[i]+'"></i><span>'+esc(names[i])+'</span><b>'+Math.round(v/tot*100)+'%</b></div>'}).join('')+'</div></div></div><div class="jump" id="jump"></div>';
+  var J=[['Overview','kpis',0],['Ad types','adtypes',0],['Wasted spend','wastebox',0],['Before / after','beforeafter',0],['Fix steps','share',0],['Call guide','guide',1],['Email','emailbox',1],['Plan','tier',1],['ROI','roibox',1]];
+  $('jump').innerHTML=J.map(function(x){return '<button type="button" data-t="'+x[1]+'"'+(x[2]?' class="priv" data-p="1"':'')+'>'+x[0]+'</button>'}).join('');
+  Array.prototype.forEach.call($('jump').querySelectorAll('button'),function(b){b.addEventListener('click',function(){
+    showTab(b.getAttribute('data-p')?'sales':'live');
+    setTimeout(function(){var t=$(b.getAttribute('data-t'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},80);
+  })});
+}
+function salesTrend(){
+  var sc=snapCtx;if(!sc||sc.span<60)return null;
+  var D=86400000,c1=sc.mx.getTime()-29*D,c2=sc.mx.getTime()-59*D,a=0,b=0;
+  sc.rows.forEach(function(r,i){var dt=sc.dates[i];if(!dt)return;var t=dt.getTime(),s=num(r[sc.K.sales]);if(t>=c1)a+=s;else if(t>=c2)b+=s});
+  return b>0?{pct:(a-b)/b*100,a:a,b:b}:null;
+}
+function renderGuide(d){
+  var el=$('guide');if(!el)return;
+  var T=d.T,cr=catRange(),tr=salesTrend(),sh=T.spend?d.wAllSpend/T.spend:0,cpc=T.clicks?T.spend/T.clicks:0,cvr=T.clicks?T.orders/T.clicks:0,aov=T.orders?T.sales/T.orders:0;
+  invest(d,d.tier);
+  var days=(invRes&&invRes.days)||30,f30=30/days,ck=T.clicks*f30;
+  var rng=pct(cr.lo)+' to '+pct(cr.hi),ac=T.sales?pct(d.acos):'none';
+  function ul(a){return '<ul class="pts">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+  function acc(t,b,open){return '<details class="acc"'+(open?' open':'')+'><summary>'+esc(t)+'</summary>'+b+'</details>'}
+  function pain(t,mean,show,ask){return '<div class="pain"><div class="sh" style="margin-top:0">'+esc(t)+'</div>'+ul([mean])+'<div class="small" style="margin-top:6px"><b>This report:</b> '+esc(show)+'</div><div class="small" style="margin-top:4px"><b>Ask:</b> '+esc(ask)+'</div></div>'}
+  var tx=tr?'Ad sales '+(tr.pct>=0?'up ':'down ')+Math.abs(tr.pct).toFixed(0)+'% in the last 30 days, against the 30 days before.':'No trend yet. A daily report with 60 or more days shows it.';
+  var open=ul(['\u201cIf you have a great product, why is it not selling more on Amazon?\u201d','\u201cIf you have revenue today, what does the trend look like 6 to 12 months from now?\u201d','\u201cSellers on Amazon grow about 10 to 15% a year. If you are not growing, your competitors are. Where do you stand?\u201d','\u201cWhich is the biggest for you right now: growth, profit, a decline, or a Seller Central issue?\u201d'])+'<div class="small">Listen first. Then connect their answer to the numbers below. The 10 to 15% figure is a training talking point, so check it before quoting it as a statistic.</div>';
+  var pains='<div class="pains">'+pain('Growth','Selling more than last year. Sellers focus on keyword ranking and cost of goods, but conversion is often the faster lever.',tx,'What is your sales goal for the next 12 months?')+pain('Profit','What is left after ads, fees and cost of goods.','ACOS '+ac+' against a healthy '+rng+'. '+pct(sh)+' of spend had no orders. Average cost per click '+m(cpc)+'.','Do you know your profit per order after ads?')+pain('Decline','Sales falling because of seasonality, a stock-out or a new competitor.',tr&&tr.pct<0?tx+' Look for the cause.':'No decline in this data. Ask about the last 3 months anyway.','Has anything changed lately: stock, price, reviews, new competitors?')+pain('Seller Central issues','Account health warnings, suppressed listings, inventory limits or suspensions.','Not visible in a Search Term Report, so you have to ask.','Any account health warnings, suppressed listings or inventory problems?')+'</div>';
+  var spiral=ul(['Sales go down.','Profit goes down.','There is less money for PPC advertising.','Less advertising means even fewer sales, and the loop repeats.'])+'<div class="small">'+esc(tr&&tr.pct<0?'In this report, ad sales are down '+Math.abs(tr.pct).toFixed(0)+'%. That is an early warning sign.':'Ask: \u201cIf nothing changes, what will revenue look like in 6 to 12 months?\u201d')+'</div>';
+  var cv=['Example: 100 visitors at 5% conversion is 5 sales. At 10%, the same 100 visitors give 10 sales.'];
+  if(T.clicks&&aov){cv.push('This account: about '+Math.round(ck).toLocaleString()+' ad clicks a month at '+(cvr*100).toFixed(1)+'% is about '+Math.round(ck*cvr)+' orders.');cv.push('At +2 points ('+((cvr+0.02)*100).toFixed(1)+'%): about '+Math.round(ck*0.02)+' more orders, roughly '+m(ck*0.02*aov)+' more sales a month.');cv.push('At +5 points ('+((cvr+0.05)*100).toFixed(1)+'%): about '+Math.round(ck*0.05)+' more orders, roughly '+m(ck*0.05*aov)+' more sales a month.')}
+  var conv=ul(cv)+'<div class="sh">How to improve conversion</div>'+ul(['Main image and gallery that show the product in use.','Title and bullets that answer the buyer\u2019s questions.','A+ content and a clear brand story.','Price against competitors.','Reviews and star rating.','Fast delivery (Prime) and stock on hand.','Coupons or deals for a lift.','Accurate answers in Questions and Answers.']);
+  var cheat=ul(['Bidding is not the only factor. Amazon also looks at how relevant the product is to the search.','CPC (cost per click) is what each click costs. The typical average is about $0.80 to $1.50, depending on category.','This account pays '+m(cpc)+' per click'+(cpc>1.5?', above the typical range.':(cpc>0&&cpc<0.8?', below the typical range.':', inside the typical range.')),'Bid too high and profit falls. We choose which keywords to run and how much to pay for each click.'])+'<div class="sh">The three ad types</div>'+ul(['Sponsored Products: keyword-based. About 80% of seller ad revenue. The go-to for return on spend.','Sponsored Brands: return on spend plus brand awareness.','Sponsored Display: retargeting plus brand awareness.'])+'<div class="sh">Sponsored Products targeting</div>'+ul(['Automatic: good for new products and for discovering keywords.','Manual: for mature products, with much more control over keywords.','Manual match types: broad (widest, most waste), phrase (middle), exact (most control).','A Search Term Report covers Sponsored Products only.']);
+  var mt='';
+  if(snapMatch){
+    var ord=['Exact','Phrase','Broad','Automatic','Product targeting','Other'],rows=[],worst=null;
+    ord.forEach(function(k){var x=snapMatch[k];if(x&&x.spend>0){rows.push([k,m(x.spend),x.sales?m(x.sales):'-',x.sales?pct(x.spend/x.sales):'-',pct(x.w/x.spend)]);if(!worst||x.w/x.spend>worst.r)worst={k:k,r:x.w/x.spend}}});
+    if(rows.length)mt='<div class="scroll"><table>'+tbl(['Match type','Spend','Sales','ACOS','Spend, no orders'],rows,-1)+'</table></div>'+ul([worst&&worst.r>0?worst.k+' wastes the most: '+pct(worst.r)+' of its spend had no orders.':'No match type stands out for waste.','Move proven terms from broad and automatic into exact match to control the bid.']);
+  }
+  if(!mt)mt='<div class="small">This report has no match type column.</div>';
+  var push=ul(['\u201cI use AI for my ads.\u201d AI helps with tasks like reports and drafts. High-level growth strategy needs category knowledge, your margin, inventory and competitors, and a person who owns it.','\u201cI can do it myself.\u201d You can. The question is whether you have the hours every week, and this report shows what skipping it costs.','\u201cIt is too expensive.\u201d Compare the fee with the waste found in this report, and use the calculator in the Sales view.','\u201cI already have an agency.\u201d Use the agency questions below. Ask, do not attack.']);
+  el.innerHTML=acc('1. Open the call',open,true)+acc('2. Find the pain: growth, profit, decline, Seller Central',pains)+acc('3. The death spiral',spiral)+acc('4. Conversion: the fastest lever',conv)+acc('5. How Amazon ads work: a cheat sheet',cheat)+acc('6. Match types in this account',mt)+acc('7. Common pushbacks',push);
 }
 function usd(n){return '$'+Math.round(n).toLocaleString()}
 function planFee(pn,M){
@@ -1244,18 +1565,18 @@ function renderTier(d){
   h+='<div class="panel" style="margin-top:12px"><b>Why this plan fits:</b><br>'+t.reasons.map(esc).join('<br>')+'<div style="margin-top:8px"><b>Why not the others:</b> '+esc(lower[pn])+'</div></div>';
   h+='<div class="panel" style="margin-top:12px"><b>How it will help them, step by step:</b><br>'+steps.map(function(s){return '• '+esc(s)}).join('<br>')+'</div>';
   h+=inv.html;
-  h+=addons;
-  h+='<h3 style="margin:20px 0 10px;font-size:16px">Meeting script for this plan</h3><div class="pitch" id="tierpitch"></div><div class="opts"><button id="copytier" class="ghost">Copy meeting script</button></div>';
+    h+='<h3 style="margin:20px 0 10px;font-size:16px">Meeting script for this plan</h3><div class="pitch" id="tierpitch"></div><div class="opts"><button id="copytier" class="ghost">Copy meeting script</button></div>';
   h+='<p class="small">The plan is chosen from the seller’s numbers. The recovery figure is an estimate that assumes next period looks like this one. Check that what you promise matches what the plan really includes.</p>';
   $('tier').innerHTML=h;
   var f3=30/((invRes&&invRes.days)||30),leakMo=d.wAllSpend*f3;
-  S.unshift('OPENING: START WITH THEIR GOAL','“Before I show you anything: what is the one thing you want from your Amazon ads over the next 90 days, more profit, more sales, or both? I will keep that in mind for everything I show you.”','','WHAT YOU ARE ABOUT TO SEE','“This is very common on Amazon. Ads quietly show on searches that never convert, and it is hard to see without going through the search term report line by line. That is what I did for you.”','');
+  S.unshift('OPENING: ASK, THEN LISTEN','\u201cIf you have a great product, why do you think it is not selling more on Amazon?\u201d','\u201cIf your revenue stays where it is today, what does the trend look like in 6 to 12 months?\u201d','','WHAT YOU ARE ABOUT TO SEE','“This is very common on Amazon. Ads quietly show on searches that never convert, and it is hard to see without going through the search term report line by line. That is what I did for you.”','');
   if(leakMo>0){S.push('');S.push('THE COST OF STANDING STILL');S.push('“At the current rate, about '+m(leakMo)+' a month, or '+m(leakMo*12)+' a year, goes to searches that do not produce orders. That is money you are already spending. The only question is whether it keeps leaking.”')}
-  S.push('');S.push('WHY YOU CAN TRUST THE NUMBERS');S.push('“Every figure comes from your own Seller Central report. Please check any search term yourself. If I have got something wrong, tell me.”');
+  S.push('');S.push('THE RISK OF WAITING');S.push('\u201cSellers who are flat are not standing still. Competitors keep growing, and less profit means less money for advertising, which means fewer sales. That is the death spiral we want to avoid.\u201d');
+S.push('');S.push('WHY YOU CAN TRUST THE NUMBERS');S.push('“Every figure comes from your own Seller Central report. Please check any search term yourself. If I have got something wrong, tell me.”');
   S.push('');S.push('THE CLOSE: GIVE THEM A CHOICE');S.push('“There are two sensible paths. One: we start the '+pn+' plan now, fix the first leaks this week, and review together at day 30. Two: you keep this report, fix the terms yourself, and we talk again next month. Which feels right to you?”');
   inv.lines.length&&(S.push(''),S.push('9. THE NUMBERS TO SHARE'),inv.lines.forEach(function(x){S.push(x)}));
   $('tierpitch').textContent=bulletize(S.join('\n'));
-  renderGrowth(d);renderSituation(d);renderAgency(d);renderImprove(d);renderSvcs(d.rec);renderEmail(d);renderSeller(d);
+  renderGrowth(d);renderSituation(d);renderAgency(d);renderImprove(d);renderSvcs(d.rec);renderEmail(d);renderFollow(d);renderRoi(d);bindFiles(d);renderCmd(d);renderGuide(d);renderSeller(d);
   var b=$('copytier');
   b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($('tierpitch').textContent);b.textContent='Copied';setTimeout(function(){b.textContent='Copy meeting script'},1500)};
 }
@@ -1463,6 +1784,136 @@ $('copy').addEventListener('click',function(){
   function sel(){var r=document.createRange();r.selectNodeContents($('pitch'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
   setTimeout(function(){$('copy').textContent='Copy talk track'},1500);
 });
+
+(function(){
+  function hs(){return Array.prototype.slice.call(document.querySelectorAll('#viewLive>h2'))}
+  function cur(){var H=hs(),k=0;H.forEach(function(h,i){if(h.getBoundingClientRect().top<160)k=i});return k}
+  function go(d){var H=hs();if(!H.length)return;var k=Math.max(0,Math.min(H.length-1,cur()+d));H[k].scrollIntoView({behavior:'smooth',block:'start'})}
+  function lbl(){var H=hs();if(!H.length)return;var k=cur();$('wLbl').textContent=(k+1)+' of '+H.length+': '+H[k].textContent.replace(/^\d+\s*/,'').slice(0,22)}
+  $('wNext').onclick=function(){go(1)};$('wBack').onclick=function(){go(-1)};
+  window.addEventListener('scroll',function(){if(!$('walk').classList.contains('hidden'))lbl()},{passive:true});
+  setInterval(function(){var on=!PRIV&&!$('out').classList.contains('hidden');$('walk').classList.toggle('hidden',!on);if(on)lbl()},400);
+  document.addEventListener('keydown',function(e){var t=(e.target.tagName||'').toLowerCase();if(PRIV||t==='input'||t==='select'||t==='textarea'||$('out').classList.contains('hidden'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+})();
+
+var lastAdTypes=null;
+var AD_NAMES={SP:'Sponsored Products',SB:'Sponsored Brands',SD:'Sponsored Display'};
+var AD_DESC={SP:'Product ads in search results and on product pages',SB:'Banner and video ads at the top of search results',SD:'Display and retargeting ads on and off Amazon'};
+var AD_COL={SP:'#7c6bff',SB:'#4cc9f0',SD:'#f5a524'};
+function classifyAds(rows,keys,K){
+  var low=keys.map(function(k){return k.toLowerCase()});
+  var atK=findKey(keys,[function(k){return /^(ad ?type|ad product|product|entity|record type|campaign type|program type|ad program)$/.test(k)}]);
+  var tgK=findKey(keys,[function(k){return k==='targeting'}]);
+  var hasView=low.some(function(k){return /viewable impressions|vcpm|detail page view|\bdpv\b/.test(k)});
+  var hasNTB=low.some(function(k){return /new-to-brand|branded search|\bntb\b/.test(k)});
+  var w14=low.some(function(k){return /^14 day/.test(k)}),w7=low.some(function(k){return /^7 day/.test(k)});
+  var fileDef=hasView?'SD':(w7?'SP':((w14||hasNTB)?'SB':'SP'));
+  var fileWhy=hasView?'the viewable-impression columns (Sponsored Display)':(w7?'the 7-day attribution columns (Sponsored Products)':((w14||hasNTB)?'the 14-day attribution columns (Sponsored Brands)':'the standard Search Term Report format (Sponsored Products)'));
+  function mk(){return {camps:{},terms:{},spend:0,sales:0,orders:0,clicks:0}}
+  var T={SP:mk(),SB:mk(),SD:mk()},basis={col:0,name:0,tg:0,file:0};
+  function ty(r){
+    if(atK){var v=String(r[atK]).toLowerCase();
+      if(/sponsored\s*products?|^sp$/.test(v))return ['SP','col'];
+      if(/sponsored\s*brands?|^sb$|video/.test(v))return ['SB','col'];
+      if(/sponsored\s*display|^sd$/.test(v))return ['SD','col']}
+    var n=K.camp?String(r[K.camp]).toLowerCase():'';
+    if(n){
+      if(/(^|[^a-z])sp([^a-z]|$)|sponsored\s*products?/.test(n))return ['SP','name'];
+      if(/(^|[^a-z])sbv?([^a-z]|$)|sponsored\s*brands?|headline|brand\s*(ad|video|store)|video|store\s*spotlight/.test(n))return ['SB','name'];
+      if(/(^|[^a-z])sd([^a-z]|$)|sponsored\s*display|display|audience|remarketing|retarget/.test(n))return ['SD','name']}
+    var tg=tgK?String(r[tgK]).toLowerCase():'';
+    if(/remarketing|audience|views|purchases/.test(tg))return ['SD','tg'];
+    return [fileDef,'file'];
+  }
+  rows.forEach(function(r){
+    var t=String(r[K.term]).trim().toLowerCase();if(!t)return;
+    var c=ty(r),a=T[c[0]];basis[c[1]]++;
+    var s=num(r[K.spend]),cl=num(r[K.clicks]),o=num(r[K.orders]),sl=num(r[K.sales]);
+    a.spend+=s;a.sales+=sl;a.orders+=o;a.clicks+=cl;
+    if(K.camp){var cn=String(r[K.camp]).trim();if(cn)a.camps[cn]=1}
+    var x=a.terms[t]||(a.terms[t]={c:0,o:0,s:0});x.c+=cl;x.o+=o;x.s+=s;
+  });
+  var dom='file',best=-1;Object.keys(basis).forEach(function(k){if(basis[k]>best){best=basis[k];dom=k}});
+  Object.keys(T).forEach(function(k){var w=0,a=T[k];Object.keys(a.terms).forEach(function(t){var x=a.terms[t];if(x.o===0&&x.c>0)w+=x.s});a.w=w;a.n=Object.keys(a.camps).length;a.present=a.spend>0||a.clicks>0||Object.keys(a.terms).length>0});
+  var basisTxt=dom==='col'?'The ad type comes from the report’s ad type column.':(dom==='name'?'The ad type is read from the campaign names (for example SP, SB, SD).':(dom==='tg'?'The ad type is read from the targeting values.':'No ad type is written in this report, so it is inferred from '+fileWhy+'. Confirm it with the seller.'));
+  return {types:T,basisTxt:basisTxt,dom:dom,present:['SP','SB','SD'].filter(function(k){return T[k].present})};
+}
+function adSrc(){var A=lastAdTypes;if(!A||!A.present.length)return 'Search Term Report';var n=A.present.map(function(k){return AD_NAMES[k]});return 'Search Term Report ('+(n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0])+')'}
+function renderAdTypes(){
+  var A=lastAdTypes;if(!A)return;
+  var T=A.types,tot=0;['SP','SB','SD'].forEach(function(k){tot+=T[k].spend});tot=tot||1;
+  var seg=['SP','SB','SD'].filter(function(k){return T[k].spend>0}).map(function(k){return '<i style="width:'+(T[k].spend/tot*100).toFixed(1)+'%;background:'+AD_COL[k]+'" title="'+AD_NAMES[k]+'"></i>'}).join('');
+  var leg=['SP','SB','SD'].map(function(k){return '<span style="--c:'+AD_COL[k]+'">'+AD_NAMES[k]+(T[k].present?' '+pct(T[k].spend/tot):' · not in this report')+'</span>'}).join('');
+  var rows=['SP','SB','SD'].map(function(k){var a=T[k];
+    if(!a.present)return [AD_NAMES[k],'Not found','-','-','-','-','-'];
+    return [AD_NAMES[k],a.n||'-',m(a.spend),pct(a.spend/tot),m(a.sales),a.sales?pct(a.spend/a.sales):'No sales',m(a.w)]});
+  var pts=[];
+  A.present.forEach(function(k){pts.push('<li><b>'+AD_NAMES[k]+':</b> '+esc(AD_DESC[k])+'. It has '+pct(T[k].spend/tot)+' of the spend in this report.</li>')});
+  if(A.present.length===1&&A.present[0]==='SP')pts.push('<li>All the spend here is in Sponsored Products. That is a sound base, but check whether Brand and Display ads also run, because they are not in this report.</li>');
+  if(!T.SB.present)pts.push('<li>No Sponsored Brands found. These are the banner and video ads at the top of search results, useful for protecting brand searches. Include them in the export to see them here.</li>');
+  if(!T.SD.present)pts.push('<li>Sponsored Display does not appear in a Search Term Report because it has no search terms. Open its Targeting report in the Ads console to check it.</li>');
+  if(T.SP.present&&T.SB.present&&T.SP.sales&&T.SB.sales){var ds=T.SB.spend/T.SB.sales-T.SP.spend/T.SP.sales;pts.push('<li>Sponsored Brands ACOS is '+Math.abs(ds*100).toFixed(1)+' points '+(ds>0?'higher':'lower')+' than Sponsored Products. Brand ads are often judged on reach as well as sales.</li>')}
+  $('adtypes').innerHTML='<div class="panel"><b>Which ad types the seller runs</b><div class="adbar">'+seg+'</div><div class="adleg">'+leg+'</div><div class="scroll"><table>'+tbl(['Ad type','Campaigns','Spend','Share of spend','Sales','ACOS','Zero-order spend'],rows,-1)+'</table></div><ul class="pts">'+pts.join('')+'</ul><div class="small">'+esc(A.basisTxt)+'</div></div>';
+}
+function baCalc(d,a,r){
+  var T=d.T,P=d.plan,L=d.list||[],byT={};
+  L.forEach(function(x){byT[x.t]=x});
+  var negSave=P.negSave*a,cutSave=0,salesLoss=0,ordLoss=0,cutRows=[];
+  P.cut.forEach(function(x){
+    var tr=byT[x.t]||{sales:0,orders:0,spend:0},f=Math.min(1,x.bid/100*0.5);
+    var sv=x.save*a,sl=tr.sales*f*a,ol=tr.orders*f*a;
+    cutSave+=sv;salesLoss+=sl;ordLoss+=ol;cutRows.push({t:x.t,bid:x.bid,b:tr,sv:sv,sl:sl,ol:ol});
+  });
+  var spend1=T.spend-negSave-cutSave,sales1=T.sales-salesLoss,ord1=T.orders-ordLoss,saved=T.spend-spend1;
+  var W=d.winners.slice(0,8),wsp=0,wsl=0,wor=0;
+  W.forEach(function(x){wsp+=x.spend;wsl+=x.sales;wor+=x.orders});
+  var wacos=wsl?wsp/wsl:0,canR=wacos>0&&wsp>0,eff=0.6,move=canR?saved*r:0;
+  var xs=canR?move/wacos*eff:0,xo=(canR&&wsl)?xs*(wor/wsl):0;
+  spend1+=move;sales1+=xs;ord1+=xo;
+  return {a:a,r:r,saved:saved,move:move,canR:canR,wacos:wacos,eff:eff,cutRows:cutRows,W:W,wsp:wsp,negSave:negSave,
+    after:{spend:spend1,sales:sales1,orders:ord1,w:Math.max(0,d.wAllSpend-negSave)}};
+}
+function fmtO(x){return Math.abs(x-Math.round(x))<0.05?String(Math.round(x)):x.toFixed(1)}
+function renderBA(d){
+  var el=$('beforeafter');if(!el)return;
+  var T=d.T,noR=!baCalc(d,1,0).canR;
+  el.innerHTML='<div class="panel"><b>What the fixes change in this report period</b><div class="small" style="margin-top:6px">Move the sliders to see the result. The numbers are estimates from this report, not guarantees.</div>'
+   +'<div class="bactl"><label>Share of the fixes done <b id="ba_av">100%</b><input type="range" id="ba_a" min="0" max="100" step="10" value="100"></label>'
+   +'<label>'+(noR?'Move saved budget to winning terms <b>none yet</b><input type="range" disabled value="0"><span class="small">No search term has proven results yet.</span>':'Move saved budget to winning terms <b id="ba_rv">0%</b><input type="range" id="ba_r" min="0" max="100" step="10" value="0">')+'</label></div>'
+   +'<div class="kpis" id="ba_kpis"></div><div class="scroll"><table id="ba_tbl"></table></div><div id="ba_bars" style="margin-top:12px"></div><div class="small" id="ba_note" style="margin-top:8px"></div></div>'
+   +'<div class="panel" style="margin-top:14px"><b>How the Search Term Report looks after the fixes</b><div class="small" style="margin-top:6px">Each row shows the same search term before and after. Blocked terms stop costing money, bids are lowered where ACOS is too high, and proven winners stay on.</div><div class="scroll"><table id="ba_str"></table></div></div>';
+  function paint(){
+    var a=num($('ba_a').value)/100,r=$('ba_r')?num($('ba_r').value)/100:0;
+    $('ba_av').textContent=Math.round(a*100)+'%';if($('ba_rv'))$('ba_rv').textContent=Math.round(r*100)+'%';
+    var c=baCalc(d,a,r),A=c.after,ac0=T.sales?T.spend/T.sales:0,ac1=A.sales?A.spend/A.sales:0;
+    var ro0=T.spend?T.sales/T.spend:0,ro1=A.spend?A.sales/A.spend:0;
+    function chg(b,x,money){var dd=x-b;if(Math.abs(dd)<0.005)return 'No change';return (dd>0?'+':'-')+(money?m(Math.abs(dd)):fmtO(Math.abs(dd)))+(b?' ('+(dd>0?'+':'-')+Math.abs(dd/b*100).toFixed(0)+'%)':'')}
+    $('ba_kpis').innerHTML=kp('Estimated spend saved',m(c.saved)+(T.spend?' · '+pct(c.saved/T.spend):''),c.saved>0?'good':'')+kp('ACOS, before to after',(T.sales?pct(ac0):'-')+' to '+(A.sales?pct(ac1):'-'),A.sales&&ac1<ac0?'good':'')+kp('Spend with zero orders, after',m(A.w),A.w<d.wAllSpend?'good':'bad');
+    $('ba_tbl').innerHTML=tbl(['Measure','Before','After the fixes','Change'],[
+      ['Ad spend',m(T.spend),m(A.spend),chg(T.spend,A.spend,true)],
+      ['Ad sales',m(T.sales),m(A.sales),chg(T.sales,A.sales,true)],
+      ['Orders',fmtO(T.orders),fmtO(A.orders),chg(T.orders,A.orders,false)],
+      ['ACOS',T.sales?pct(ac0):'-',A.sales?pct(ac1):'-',T.sales&&A.sales?((ac1-ac0)*100>=0?'+':'-')+Math.abs((ac1-ac0)*100).toFixed(1)+' pts':'-'],
+      ['ROAS',ro0.toFixed(2)+'x',ro1.toFixed(2)+'x',(ro1-ro0>=0?'+':'-')+Math.abs(ro1-ro0).toFixed(2)+'x'],
+      ['Spend with zero orders',m(d.wAllSpend),m(A.w),chg(d.wAllSpend,A.w,true)]],-1);
+    function bar(l,b,x,money,col){var mx=Math.max(b,x)||1;var f=function(v){return money?m(v):pct(v)};
+      return '<div class="babar"><span>'+l+' before</span><div class="bt"><i style="width:'+Math.max(1,b/mx*100).toFixed(1)+'%;background:#8b93b8"></i></div><em>'+f(b)+'</em></div><div class="babar"><span>'+l+' after</span><div class="bt"><i style="width:'+Math.max(1,x/mx*100).toFixed(1)+'%;background:'+col+'"></i></div><em>'+f(x)+'</em></div>'}
+    $('ba_bars').innerHTML=bar('Ad spend',T.spend,A.spend,true,'var(--good)')+bar('ACOS',ac0,ac1,false,'var(--good)')+bar('Zero-order spend',d.wAllSpend,A.w,true,'var(--good)');
+    var days=num($('rdays').value)||reportDays||30;
+    $('ba_note').textContent='How this is estimated: blocked terms had no orders, so their sales do not change. Lowered bids are assumed to lose about half the bid cut in sales on those terms. Moved budget earns about 60% of the winners’ current return.'+(days!==30&&c.saved>0?' At this pace the saving is about '+m(c.saved*30/days)+' per 30 days.':'');
+    var rows=[];
+    d.waste.slice(0,5).forEach(function(x){rows.push([x.t,'Blocked as a negative term',m(x.spend)+' to '+m(x.spend*(1-a)),'0 to 0','- to -'])});
+    c.cutRows.slice(0,4).forEach(function(x){var b=x.b,s1=b.spend-x.sv,sl1=b.sales-x.sl,o1=b.orders-x.ol;rows.push([x.t,'Bid lowered '+x.bid+'%',m(b.spend)+' to '+m(s1),fmtO(b.orders)+' to '+fmtO(o1),(b.sales?pct(b.spend/b.sales):'-')+' to '+(sl1?pct(s1/sl1):'-')])});
+    c.W.slice(0,3).forEach(function(x){var add=c.wsp?c.move*x.spend/c.wsp:0,xs=x.spend/x.sales?add/(x.spend/x.sales)*c.eff:0,xo=x.sales?xs*(x.orders/x.sales):0;rows.push([x.t,add>0?'Winner: kept and given more budget':'Winner: kept as is',m(x.spend)+' to '+m(x.spend+add),fmtO(x.orders)+' to '+fmtO(x.orders+xo),pct(x.spend/x.sales)+' to '+pct((x.spend+add)/(x.sales+xs))])});
+    $('ba_str').innerHTML=tbl(['Search term','What changes','Spend','Orders','ACOS'],rows,-1);
+  }
+  $('ba_a').oninput=paint;if($('ba_r'))$('ba_r').oninput=paint;
+  paint();
+}
+function baReport(d){
+  var c=baCalc(d,1,0),A=c.after,T=d.T,ac0=T.sales?T.spend/T.sales:0,ac1=A.sales?A.spend/A.sales:0;
+  return {c:c,A:A,ac0:ac0,ac1:ac1,ro0:T.spend?T.sales/T.spend:0,ro1:A.spend?A.sales/A.spend:0};
+}
 })();
 </script>
 </body>
