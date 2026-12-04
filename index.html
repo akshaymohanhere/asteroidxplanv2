@@ -236,6 +236,30 @@ body.priv-on #walk{display:none}
 .babar{display:grid;grid-template-columns:130px 1fr 150px;gap:10px;align-items:center;font-size:13px;margin:5px 0}.babar .bt{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.babar .bt i{display:block;height:100%;border-radius:99px}.babar em{font-style:normal;color:var(--mute);text-align:right}
 @media(max-width:720px){.babar{grid-template-columns:90px 1fr 100px}}
 </style>
+<style id="dm1">
+.demo-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;border-color:var(--accent)}.demo-cta button{padding:12px 22px;font-size:15px}
+#demo{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}#demo.hidden{display:none}
+body.priv-on #demo{top:42px}
+.dm-top{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);font-weight:650;font-size:14px;color:var(--mute)}.dm-top #dmDots{flex:1;display:flex;gap:6px;justify-content:center}.dm-top #dmDots i{width:34px;height:5px;border-radius:99px;background:var(--line)}.dm-top #dmDots i.on{background:var(--accent)}
+.dm-top button{padding:7px 14px;font-size:13px;background:transparent!important;color:var(--mute)!important;border:1px solid var(--line);box-shadow:none}
+.dm-body{flex:1;overflow:auto;padding:26px clamp(18px,5vw,64px) 24px;max-width:1180px;width:100%;margin:0 auto}
+.dm-body h1{font-size:clamp(26px,3.4vw,42px);line-height:1.12;margin:0 0 18px}
+.dm-big{font-size:clamp(22px,2.9vw,34px);font-weight:700;line-height:1.25;margin:22px 0 6px}.dm-big b{color:var(--waste)}
+.dm-sub{color:var(--mute);font-size:clamp(15px,1.5vw,19px);line-height:1.5;margin:6px 0 14px}
+.dm-body .kpi b{font-size:clamp(22px,2.4vw,32px)}
+.dm-nav{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-top:1px solid var(--line)}.dm-nav button{padding:12px 28px;font-size:15px}
+.dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.dm-card{border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:14px;padding:16px 18px;background:var(--surface)}.dm-card h3{margin:0 0 6px;font-size:clamp(17px,1.7vw,21px)}.dm-card p{margin:6px 0 0;font-size:clamp(14px,1.35vw,17px);line-height:1.5}.dm-card .mean{color:var(--mute)}
+.sev{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:99px;color:#fff;background:var(--c);margin-bottom:8px}
+table.dmt{width:100%;border-collapse:collapse;font-size:clamp(14px,1.4vw,18px)}table.dmt th{text-align:left;color:var(--mute);font-size:12.5px;font-weight:650;padding:8px 10px;border-bottom:1px solid var(--line)}table.dmt td{padding:10px;border-bottom:1px solid var(--line)}table.dmt td.n,table.dmt th.n{text-align:right;font-variant-numeric:tabular-nums}table.dmt td.st,table.dmt th.st{text-align:left!important}
+table.dmt tr.fixed{background:var(--goodbg);transition:background .6s}table.dmt s{color:var(--mute);margin-right:6px}table.dmt .g{color:var(--good);font-weight:700}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}.chip.r{color:var(--waste)}.chip.a{color:#f5a524}.chip.k{color:var(--good)}
+.dm-bigbtn{padding:14px 30px;font-size:17px;margin:4px 0 16px}
+.dm-ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.dm-ba{grid-template-columns:1fr}}
+.dm-ba .col{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--surface)}.dm-ba .col.after{border-color:var(--good);background:var(--goodbg)}.dm-ba h3{margin:0 0 10px;font-size:17px}
+.dm-ba .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.5vw,19px)}.dm-ba .row:last-child{border:0}.dm-ba .row b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){table.dmt tr.fixed{transition:none}}
+</style>
 </head>
 
 <body class="share"><div id="privBar" class="hidden" role="alert"><b>PRIVATE VIEW</b> Do not share this screen <button id="privOff" type="button">Back to share view (Esc)</button></div>
@@ -281,8 +305,10 @@ body.priv-on #walk{display:none}
 <div class="panel"><b>Audit report to send after the call</b><div class="small" style="margin-top:6px">Includes the recommendation. Keep this view private. Present it only when the seller asks for it, or download it to email.</div><div class="opts"><button id="present2">Present full screen</button><button id="dl2" class="ghost">Download report</button></div></div>
 <iframe id="rptframe" title="Audit report" sandbox="allow-scripts" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:14px"></iframe>
 </div>
+<div id="demo" class="hidden" role="dialog" aria-label="Live demo"><div class="dm-top"><span id="dmStep"></span><span id="dmDots"></span><button id="dmClose" type="button">Close (Esc)</button></div><div class="dm-body" id="dmBody"></div><div class="dm-nav"><button id="dmBack" type="button" class="ghost">‹ Back</button><button id="dmNext" type="button">Next ›</button></div></div>
 <div id="walk" class="hidden"><button id="wBack" type="button" aria-label="Previous section">‹ Back</button><span id="wLbl"></span><button id="wNext" type="button" aria-label="Next section">Next ›</button></div>
 <div id="viewLive">
+<div class="panel demo-cta" id="demoCta"><div><b>Live demo</b><div class="small">Walk through the account today, the problems found, and what it looks like once everything is fixed.</div></div><button id="demoGo" type="button">Start live demo</button></div>
 <h2>Performance overview</h2>
 <div class="kpis" id="kpis"></div>
 <div id="acosnote"></div>
@@ -846,7 +872,7 @@ function detectCat(rows){
 (function(){var s=$('cat');Object.keys(CATS).forEach(function(k){var o=document.createElement('option');o.textContent=k;s.appendChild(o)});s.value='Home & Kitchen'})();
 $('cat').addEventListener('change',function(){catManual=true;if(lastRows&&lastRows.length)analyze(lastRows)});
 $('cur').addEventListener('change',function(){if(lastRows&&lastRows.length)analyze(lastRows)});
-$('f').addEventListener('change',function(){emEdited=false;fuEdited={};roiEdited=false;catManual=false;$('sname').dataset.manual=''});
+$('f').addEventListener('change',function(){emEdited=false;fuEdited={};roiEdited=false;catManual=false;if(lastRows&&lastRows.length)$('sname').dataset.manual=''});
 var nameTmr;$('sname').addEventListener('input',function(){this.dataset.manual=this.value.trim()?'1':'';clearTimeout(nameTmr);nameTmr=setTimeout(function(){if(lastRows&&lastRows.length)analyze(lastRows)},500)});
 function renderImprove(d){
   var T=d.T,P=d.plan||d.P,si=snapInfo,cr=catRange(),wsh=T.spend?d.wAllSpend/T.spend:0,g=lastGrowth||{},rows=[];
@@ -1063,6 +1089,7 @@ $('tabSales').onclick=function(){showTab('sales')};
 $('privBtn').onclick=function(){setPriv(!PRIV)};
 $('privOff').onclick=function(){setPriv(false)};
 document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&demoOpen()){dmClose();return}
   if(e.key==='Escape'&&PRIV)setPriv(false);
   else if(e.altKey&&e.shiftKey&&(e.key==='P'||e.key==='p'||e.code==='KeyP')){e.preventDefault();setPriv(!PRIV)}
 });
@@ -1263,7 +1290,7 @@ function renderCmd(d){
   var mk=['United States','United Kingdom','Canada'][mkt()];
   var line=situation(d).title;
   el.innerHTML='<div class="cmd"><div><div class="eyebrow">Audit complete</div><div class="cmd-title">'+esc(store)+'</div><div class="chips2"><span>'+esc(cr.name)+'</span><span>'+esc(mk)+'</span><span>'+esc(days)+'</span><span>'+(d.list||[]).length+' search terms</span>'+(si?'<span>'+si.total+' campaigns</span>':'')+'</div><div class="cmd-line">'+esc(line)+'</div></div><div class="cmd-ring"><div class="ring" style="--p:'+sco+';--rc:'+col+'"><div><b>'+sco+'</b><span>'+lab+'</span></div></div><div class="cmd-cap">Account health score</div></div><div class="cmd-split"><div class="dn2" style="background:conic-gradient('+stops.join(',')+')"></div><div class="lg2">'+sp.map(function(v,i){return '<div><i style="background:'+cols[i]+'"></i><span>'+esc(names[i])+'</span><b>'+Math.round(v/tot*100)+'%</b></div>'}).join('')+'</div></div></div><div class="jump" id="jump"></div>';
-  var J=[['Overview','kpis',0],['Ad types','adtypes',0],['Wasted spend','wastebox',0],['Before / after','beforeafter',0],['Fix steps','share',0],['Call guide','guide',1],['Email','emailbox',1],['Plan','tier',1],['ROI','roibox',1]];
+  var J=[['Live demo','demoCta',0],['Overview','kpis',0],['Ad types','adtypes',0],['Wasted spend','wastebox',0],['Before / after','beforeafter',0],['Fix steps','share',0],['Call guide','guide',1],['Email','emailbox',1],['Plan','tier',1],['ROI','roibox',1]];
   $('jump').innerHTML=J.map(function(x){return '<button type="button" data-t="'+x[1]+'"'+(x[2]?' class="priv" data-p="1"':'')+'>'+x[0]+'</button>'}).join('');
   Array.prototype.forEach.call($('jump').querySelectorAll('button'),function(b){b.addEventListener('click',function(){
     showTab(b.getAttribute('data-p')?'sales':'live');
@@ -1735,7 +1762,7 @@ $('copy').addEventListener('click',function(){
   $('wNext').onclick=function(){go(1)};$('wBack').onclick=function(){go(-1)};
   window.addEventListener('scroll',function(){if(!$('walk').classList.contains('hidden'))lbl()},{passive:true});
   setInterval(function(){var on=!PRIV&&!$('out').classList.contains('hidden');$('walk').classList.toggle('hidden',!on);if(on)lbl()},400);
-  document.addEventListener('keydown',function(e){var t=(e.target.tagName||'').toLowerCase();if(PRIV||t==='input'||t==='select'||t==='textarea'||$('out').classList.contains('hidden'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+  document.addEventListener('keydown',function(e){var t=(e.target.tagName||'').toLowerCase();if(demoOpen()||PRIV||t==='input'||t==='select'||t==='textarea'||$('out').classList.contains('hidden'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
 })();
 
 var lastAdTypes=null;
@@ -1856,6 +1883,95 @@ function baReport(d){
   var c=baCalc(d,1,0),A=c.after,T=d.T,ac0=T.sales?T.spend/T.sales:0,ac1=A.sales?A.spend/A.sales:0;
   return {c:c,A:A,ac0:ac0,ac1:ac1,ro0:T.spend?T.sales/T.spend:0,ro1:A.spend?A.sales/A.spend:0};
 }
+
+var dm={step:0,timers:[],raf:null,played:false};
+function demoOpen(){var e=$('demo');return !!e&&!e.classList.contains('hidden')}
+function dmStop(){dm.timers.forEach(clearTimeout);dm.timers=[];if(dm.raf)cancelAnimationFrame(dm.raf);dm.raf=null}
+function dmClose(){dmStop();$('demo').classList.add('hidden');document.body.style.overflow=''}
+function dmOpen(){if(!lastD)return;dm.step=0;$('demo').classList.remove('hidden');document.body.style.overflow='hidden';dmShow()}
+function dmShow(){
+  var N=4;dmStop();var d=lastD;
+  $('dmStep').textContent=($('sname').value.trim()?$('sname').value.trim()+'  ·  ':'')+'Step '+(dm.step+1)+' of '+N;
+  $('dmDots').innerHTML=[0,1,2,3].map(function(i){return '<i class="'+(i<=dm.step?'on':'')+'"></i>'}).join('');
+  $('dmBack').style.visibility=dm.step?'visible':'hidden';
+  $('dmNext').textContent=dm.step===N-1?'Finish':'Next ›';
+  $('dmBody').innerHTML=[dm1,dm2,dm3,dm4][dm.step](d);
+  if(dm.step===2)dmBind(d);
+  $('dmBody').scrollTop=0;
+}
+function dm1(d){
+  var T=d.T,sh=T.spend?d.wAllSpend/T.spend:0,cr=catRange(),nm=$('sname').value.trim();
+  var cents=T.sales?Math.round(d.acos*100):0;
+  return '<h1>'+(nm?esc(nm)+': w':'W')+'here the ad money goes today</h1>'
+   +'<div class="kpis">'+kp('Ad spend',m(T.spend))+kp('Ad sales',m(T.sales))+kp('ACOS',T.sales?pct(d.acos):'No sales',T.sales&&d.acos<=d.tacos?'good':'bad')+kp('Orders',fmtO(T.orders))+'</div>'
+   +'<div class="dm-big">Out of every '+cur+'100 spent on ads, about <b>'+cur+Math.round(sh*100)+'</b> bought no orders.</div>'
+   +'<div class="adbar"><i style="width:'+((1-sh)*100).toFixed(1)+'%;background:var(--good)"></i><i style="width:'+(sh*100).toFixed(1)+'%;background:var(--waste)"></i></div>'
+   +'<div class="adleg"><span style="--c:var(--good)">Spend with orders: '+m(T.spend-d.wAllSpend)+'</span><span style="--c:var(--waste)">Spend with no orders: '+m(d.wAllSpend)+'</span></div>'
+   +'<p class="dm-sub">'+(T.sales?'ACOS is ad spend divided by ad sales. At '+pct(d.acos)+', every '+cur+'1 of sales costs about '+cents+' cents in ads. The healthy range for '+esc(cr.name)+' is '+pct(cr.lo)+' to '+pct(cr.hi)+'.':'The ads produced no sales in this report, so ACOS cannot be calculated.')+'</p>';
+}
+function dm2(d){
+  var T=d.T,P=d.plan,cr=catRange(),si=snapInfo,L=[];
+  if(d.wAllSpend>0)L.push({sev:'High',c:'var(--waste)',t:'Money spent on clicks that never ordered',b:m(d.wAllSpend)+' ('+pct(T.spend?d.wAllSpend/T.spend:0)+' of spend) produced no orders. '+d.waste.length+' search terms had '+d.minC+' or more clicks and no sale, costing '+m(d.wSpend)+'.',w:'This money bought nothing. It can be stopped without losing sales.'});
+  if(!T.sales)L.push({sev:'High',c:'var(--waste)',t:'No sales from the ads',b:'The report shows spend but no sales.',w:'Check the listing, price and targeting first, then block terms that keep clicking without selling.'});
+  else if(d.acos>d.tacos)L.push({sev:d.acos>d.tacos*1.3?'High':'Medium',c:d.acos>d.tacos*1.3?'var(--waste)':'#f5a524',t:'ACOS is above the healthy level',b:'ACOS is '+pct(d.acos)+' against a healthy limit of '+pct(d.tacos)+' for '+cr.name+'.',w:'Each sale costs more in ads than it should, so profit per order is squeezed.'});
+  else L.push({sev:'OK',c:'var(--good)',t:'ACOS is within the healthy level',b:'ACOS is '+pct(d.acos)+' against a healthy limit of '+pct(d.tacos)+'.',w:'The base is sound. The next step is to stop the leaks and then grow.'});
+  if(P.cut.length)L.push({sev:'Medium',c:'#f5a524',t:'Terms that sell, but cost too much',b:P.cut.length+' search terms make sales at an ACOS well above the limit. Lowering their bids would save about '+m(P.cutSave)+'.',w:'These are not bad terms. They are simply bid too high for what they return.'});
+  if(P.badC.length)L.push({sev:'Medium',c:'#f5a524',t:'Campaigns losing the most',b:P.badC.length+' campaign'+(P.badC.length>1?'s waste':' wastes')+' more than 30% of their spend, for example '+esc(P.badC.slice(0,2).map(function(x){return x.t}).join(' and '))+'.',w:'A few campaigns are responsible for most of the leak, so the fix can be focused.'});
+  if(si&&si.man&&si.man.n===0&&si.total>0)L.push({sev:'Medium',c:'#f5a524',t:'No manual campaigns',b:'All campaigns here run on automatic targeting.',w:'Without exact and phrase campaigns, winning terms cannot be given their own budget and bid.'});
+  if(d.winners.length)L.push({sev:'OK',c:'var(--good)',t:'Proven winners exist',b:d.winners.length+' search terms already sell below the healthy ACOS.',w:'These deserve protection and, once the leaks are closed, more budget.'});
+  return '<h1>The problems found in this report</h1><p class="dm-sub">Each card is a finding from the Search Term Report, explained in plain words.</p><div class="dm-grid">'+L.map(function(x){return '<div class="dm-card" style="--c:'+x.c+'"><span class="sev">'+x.sev+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.b)+'</p><p class="mean">What it means: '+esc(x.w)+'</p></div>'}).join('')+'</div>';
+}
+var dmRows=[];
+function dm3(d){
+  var c=baCalc(d,1,0);dmRows=[];
+  d.waste.slice(0,6).forEach(function(x){dmRows.push({k:'b',t:x.t,clicks:x.clicks,s0:x.spend,s1:0,o0:0,o1:0})});
+  c.cutRows.slice(0,4).forEach(function(x){dmRows.push({k:'c',t:x.t,clicks:'',s0:x.b.spend,s1:x.b.spend-x.sv,o0:x.b.orders,o1:x.b.orders-x.ol,bid:x.bid})});
+  c.W.slice(0,3).forEach(function(x){dmRows.push({k:'k',t:x.t,clicks:'',s0:x.spend,s1:x.spend,o0:x.orders,o1:x.orders})});
+  var before={b:['Wasting money','r'],c:['Costs too much','a'],k:['Working','k']};
+  var T=d.T;
+  return '<h1>If everything is fixed, this is what happens</h1>'
+   +'<div class="kpis"><div class="kpi"><b id="dm_spend">'+m(T.spend)+'</b><span>Ad spend</span></div><div class="kpi bad"><b id="dm_w">'+m(d.wAllSpend)+'</b><span>Spend with no orders</span></div><div class="kpi"><b id="dm_acos">'+(T.sales?pct(d.acos):'-')+'</b><span>ACOS</span></div><div class="kpi good"><b id="dm_saved">'+m(0)+'</b><span>Spend saved</span></div></div>'
+   +'<div style="margin:16px 0 10px"><button id="dmFix" type="button" class="dm-bigbtn">Fix everything</button> <span class="dm-sub" id="dm_msg">Real search terms from this report. Press the button to apply the fixes.</span></div>'
+   +'<div class="scroll"><table class="dmt"><tr><th>Search term</th><th class="n">Spend</th><th class="n">Orders</th><th class="st">Status</th></tr>'
+   +dmRows.map(function(r,i){var b=before[r.k];return '<tr id="dmr'+i+'"><td>'+esc(r.t)+'</td><td class="n" id="dms'+i+'">'+m(r.s0)+'</td><td class="n" id="dmo'+i+'">'+fmtO(r.o0)+'</td><td class="st" id="dmc'+i+'"><span class="chip '+b[1]+'">'+b[0]+'</span></td></tr>'}).join('')+'</table></div>'
+   +'<p class="dm-sub" id="dm_done" style="margin-top:14px"></p>';
+}
+function dmRowApply(i){
+  var r=dmRows[i];if(!r)return;var tr=$('dmr'+i);if(!tr)return;tr.className='fixed';
+  if(r.k==='b'){$('dms'+i).innerHTML='<s>'+m(r.s0)+'</s><span class="g">'+m(0)+'</span>';$('dmc'+i).innerHTML='<span class="chip k">Blocked</span>'}
+  else if(r.k==='c'){$('dms'+i).innerHTML='<s>'+m(r.s0)+'</s><span class="g">'+m(r.s1)+'</span>';$('dmo'+i).innerHTML=fmtO(r.o0)+' to '+fmtO(r.o1);$('dmc'+i).innerHTML='<span class="chip k">Bid lowered '+r.bid+'%</span>'}
+  else{$('dmc'+i).innerHTML='<span class="chip k">Kept and protected</span>'}
+}
+function dmBind(d){
+  var btn=$('dmFix');if(!btn)return;
+  btn.onclick=function(){
+    dmStop();dmRows.forEach(function(r,i){var tr=$('dmr'+i);tr.className='';$('dms'+i).textContent=m(r.s0);$('dmo'+i).textContent=fmtO(r.o0);var b={b:['Wasting money','r'],c:['Costs too much','a'],k:['Working','k']}[r.k];$('dmc'+i).innerHTML='<span class="chip '+b[1]+'">'+b[0]+'</span>'});
+    $('dm_done').textContent='';btn.textContent='Applying…';btn.disabled=true;
+    var T=d.T,c=baCalc(d,1,0),A=c.after,D=Math.max(2600,dmRows.length*550+900),t0=null;
+    function setv(p){var e=1-Math.pow(1-p,3),sp=T.spend+(A.spend-T.spend)*e,sl=T.sales+(A.sales-T.sales)*e,w=d.wAllSpend+(A.w-d.wAllSpend)*e;
+      $('dm_spend').textContent=m(sp);$('dm_w').textContent=m(w);$('dm_acos').textContent=sl?pct(sp/sl):'-';$('dm_saved').textContent=m(T.spend-sp)}
+    function fin(){setv(1);btn.disabled=false;btn.textContent='Replay';dm.played=true;$('dm_msg').textContent='Done. Press Replay to run it again.';$('dm_done').textContent='The same fixes applied to every term in the report: ad spend '+m(T.spend)+' to '+m(A.spend)+', ACOS '+(T.sales?pct(d.acos):'-')+' to '+(A.sales?pct(A.spend/A.sales):'-')+', spend with no orders '+m(d.wAllSpend)+' to '+m(A.w)+'. Estimates, not guarantees.'}
+    dm.raf=requestAnimationFrame(function f(now){if(t0===null)t0=now;var p=Math.min(1,(now-t0)/D);setv(p);if(p<1)dm.raf=requestAnimationFrame(f);else fin()});
+    dmRows.forEach(function(r,i){dm.timers.push(setTimeout(function(){dmRowApply(i)},400+i*550))});
+  };
+}
+function dm4(d){
+  var T=d.T,c=baCalc(d,1,0),A=c.after,P=d.plan,ac0=T.sales?T.spend/T.sales:0,ac1=A.sales?A.spend/A.sales:0,nm=$('sname').value.trim();
+  var rv=baCalc(d,1,0.5);
+  function row(l,v){return '<div class="row"><span>'+l+'</span><b>'+v+'</b></div>'}
+  var up=(rv.canR&&rv.after.sales>A.sales)?'<p class="dm-sub">The money saved can also be moved to the terms that already sell. Moving half of it could lift ad sales to about '+m(rv.after.sales)+' at an ACOS near '+pct(rv.after.spend/rv.after.sales)+'. This is an estimate.</p>':'';
+  return '<h1>'+(nm?esc(nm)+': a':'A')+'fter the fixes</h1>'
+   +'<div class="dm-ba"><div class="col"><h3>Today</h3>'+row('Ad spend',m(T.spend))+row('Ad sales',m(T.sales))+row('Orders',fmtO(T.orders))+row('ACOS',T.sales?pct(ac0):'-')+row('Spend with no orders',m(d.wAllSpend))+'</div>'
+   +'<div class="col after"><h3>After the fixes</h3>'+row('Ad spend',m(A.spend))+row('Ad sales',m(A.sales))+row('Orders',fmtO(A.orders))+row('ACOS',A.sales?pct(ac1):'-')+row('Spend with no orders',m(A.w))+'</div></div>'
+   +'<div class="dm-big" style="margin-top:20px">About <b style="color:var(--good)">'+m(c.saved)+'</b> of ad spend saved in this report period.</div>'+up
+   +'<h3 style="margin:18px 0 8px;font-size:19px">What gets done</h3><ul class="pts" style="font-size:clamp(15px,1.5vw,19px)"><li>Block '+P.negs.length+' search terms that cost money and never order.</li>'+(P.cut.length?'<li>Lower bids on '+P.cut.length+' terms that sell but cost too much.</li>':'')+(d.winners.length?'<li>Move '+d.winners.length+' proven winners to exact match so they keep their budget.</li>':'')+'<li>Review the Search Term Report every week so the waste does not come back.</li></ul>'
+   +'<p class="dm-sub">Estimates from this report, not guarantees. Blocked terms had no orders, so their sales do not change. Lowered bids are assumed to lose about half the bid cut in sales on those terms.</p>';
+}
+$('demoGo').onclick=dmOpen;$('dmClose').onclick=dmClose;
+$('dmBack').onclick=function(){if(dm.step>0){dm.step--;dmShow()}};
+$('dmNext').onclick=function(){if(dm.step<3){dm.step++;dmShow()}else dmClose()};
+document.addEventListener('keydown',function(e){if(!demoOpen())return;var t=(e.target.tagName||'').toLowerCase();if(t==='input'||t==='textarea')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();$('dmNext').click()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();$('dmBack').click()}});
 })();
 </script>
 </body>
