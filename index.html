@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClearSpend v2.1 · Amazon Ads Intelligence</title>
+<title>Spendlight · Amazon Ads Audit</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
@@ -93,7 +94,7 @@ tr:last-child td{border-bottom:0}tbody tr:hover td,tr:hover>td{background:var(--
 .pitch{border-radius:18px;padding:24px 26px;line-height:1.75;border-left:4px solid var(--accent);box-shadow:var(--shadow)}
 .small{font-size:13px}
 @media(max-width:720px){.hero{padding:32px 22px}.tag{display:none}main{padding-top:16px}}
-button.ghost{color:var(--accent)!important}button:not(.ghost){color:#fff!important}.tabs{display:flex;gap:10px;margin:0 0 18px}.panel>.row{grid-template-columns:1fr}.panel>.row>div:nth-child(2){display:none}
+button.ghost{color:var(--accent)!important}button:not(.ghost){color:var(--btnink,#fff)!important}.tabs{display:flex;gap:10px;margin:0 0 18px}.panel>.row{grid-template-columns:1fr}.panel>.row>div:nth-child(2){display:none}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 <style id="ui2">
@@ -272,12 +273,76 @@ table.dmt tr.fixed{background:var(--goodbg);transition:background .6s}table.dmt 
 .fgtbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}.fgtbl th{text-align:left;color:var(--mute);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}.fgtbl td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .dm-fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 </style>
+<style id="skin3">
+:root{--disp:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0a10;--surface:#15131d;--s2:#1c1926;--ink:#f8f4ec;--mute:#aca4b9;--line:rgba(255,255,255,.09);--accent:#ffb84d;--accent2:#ff7a59;--btn1:#ffc857;--btn2:#ff7a45;--btnink:#1c1205;--waste:#ff6178;--wastebg:rgba(255,97,120,.12);--good:#3ee6a6;--goodbg:rgba(62,230,166,.11);--shadow:0 0 0 1px rgba(255,255,255,.035),0 28px 64px -28px rgba(0,0,0,.9)}
+:root[data-theme="light"]{color-scheme:light;--bg:#faf6ee;--surface:#fff;--s2:#f6f0e4;--ink:#1d1710;--mute:#6e6454;--line:#e9e0cf;--accent:#c2410c;--accent2:#ea580c;--btn1:#ffc857;--btn2:#ff8a4c;--btnink:#2a1706;--waste:#d92d3f;--wastebg:#fff0f0;--good:#0b8f63;--goodbg:#e4f7ee;--shadow:0 1px 2px rgba(60,40,10,.05),0 18px 40px -20px rgba(180,90,20,.28)}
+body{font-family:"DM Sans","Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+:root[data-theme="dark"] body{background:radial-gradient(900px 560px at 6% -10%,rgba(255,170,64,.17),transparent 62%),radial-gradient(760px 520px at 100% 0%,rgba(255,97,120,.12),transparent 60%),var(--bg)}
+:root[data-theme="light"] body{background:radial-gradient(1000px 520px at 8% -12%,rgba(255,190,90,.34),transparent 62%),radial-gradient(800px 480px at 100% 0%,rgba(255,120,90,.14),transparent 60%),var(--bg)}
+::selection{background:var(--btn1);color:#1c1205}
+h1,h2,h3,.cmd-title,.kpi b,.ring b,.dm-big,.dm-body h1{font-family:var(--disp)}
+.top{background:color-mix(in srgb,var(--surface) 78%,transparent)}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--btn1),var(--btn2));box-shadow:0 10px 24px -8px rgba(255,130,50,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.brand{background:none;-webkit-text-fill-color:currentColor;color:var(--ink);font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.035em}
+.brand b{font-weight:800;background:linear-gradient(90deg,var(--btn1),var(--btn2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--btn1);box-shadow:0 0 10px var(--btn1)}
+.hero{border-radius:28px;padding:48px 46px 42px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(520px 360px at 92% -12%,rgba(255,196,90,.5),transparent 62%),radial-gradient(540px 380px at 62% 125%,rgba(255,97,120,.26),transparent 62%),linear-gradient(135deg,#120f1a,#1d1630 68%,#2a1a30);box-shadow:var(--shadow)}
+.hero::after{background:conic-gradient(from 196deg at 86% -14%,transparent 0deg,rgba(255,206,120,.26) 15deg,rgba(255,206,120,.05) 30deg,transparent 40deg),conic-gradient(from 214deg at 86% -14%,transparent 0deg,rgba(255,150,90,.16) 8deg,transparent 22deg);-webkit-mask-image:none;mask-image:none}
+.hero .pill{background:rgba(255,200,87,.14);border-color:rgba(255,200,87,.4);color:#ffe2a6;letter-spacing:.02em}
+.hero h1{font-family:var(--disp);font-size:clamp(32px,5vw,56px);line-height:1.03;letter-spacing:-.04em;font-weight:800;max-width:15ch;margin:20px 0 16px;color:#fff}
+.hero h1 span{background:linear-gradient(90deg,#ffe29a,#ffb457 50%,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:rgba(255,255,255,.78)}
+.steps3>div{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13);backdrop-filter:blur(6px)}
+.steps3 i{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#1c1205}
+.hero.slim{padding:14px 24px;border-radius:20px}
+.hero.slim h1{font-size:20px;letter-spacing:-.03em}
+h2{font-size:25px;letter-spacing:-.035em;font-weight:800}
+h2::before{background:linear-gradient(var(--btn1),var(--btn2))}
+#viewLive>h2::before,#viewSales>h2::before{background:color-mix(in srgb,var(--btn1) 14%,transparent);border-color:color-mix(in srgb,var(--btn1) 45%,transparent)}
+.panel{border-radius:22px}
+button{background:linear-gradient(135deg,var(--btn1),var(--btn2));border-radius:14px;font-family:var(--disp);letter-spacing:-.01em;box-shadow:0 12px 28px -12px rgba(255,120,50,.75),inset 0 1px 0 rgba(255,255,255,.4)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--btn1)}
+button.ghost{background:var(--surface);color:var(--ink)!important;border:1px solid var(--line);box-shadow:none}
+button.ghost:hover{border-color:var(--btn2)}
+button.icon{box-shadow:none}
+#go{font-size:17px;padding:16px 38px;border-radius:16px}
+input[type=file]{border:1.5px dashed color-mix(in srgb,var(--btn2) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--btn1) 10%,transparent),transparent);border-radius:16px}
+input[type=file]:hover,input[type=file].drag{border-color:var(--btn1);box-shadow:0 0 0 5px color-mix(in srgb,var(--btn1) 20%,transparent)}
+input[type=file]::file-selector-button{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#1c1205;border-radius:10px;font-family:var(--disp)}
+input:focus,textarea:focus,select:focus{border-color:var(--btn2)}
+details.adv>summary::before{color:var(--accent)}
+.kpi::before{background:linear-gradient(90deg,var(--btn1),var(--btn2))}
+.kpi.bad::before{background:var(--waste)}.kpi.good::before{background:var(--good)}
+.kpi{border-radius:18px}
+th{text-transform:uppercase;letter-spacing:.07em;font-size:11.5px}
+.eyebrow{color:var(--accent)}
+.sh{color:var(--accent)}
+.fixn{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#1c1205;font-family:var(--disp)}
+.fixcard:hover,.pain:hover{border-color:var(--btn2)}
+.pitch{border-left-color:var(--btn2)}
+.cmd>div{border-radius:24px}
+.cmd-title{font-size:30px;letter-spacing:-.04em}
+.tabs{border-radius:20px}
+.tabs button{border-radius:14px}
+.tabs button:not(.ghost){box-shadow:0 8px 24px -10px rgba(255,120,50,.7)}
+.demo-cta{border-color:color-mix(in srgb,var(--btn2) 55%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--btn1) 14%,var(--surface)),var(--surface) 70%)}
+:root[data-theme="dark"] .demo-cta{background:linear-gradient(120deg,rgba(255,200,87,.13),rgba(255,255,255,.02) 70%)}
+.dm-top #dmDots i.on{background:linear-gradient(90deg,var(--btn1),var(--btn2))}
+.bactl label b{color:var(--accent)}.bactl input[type=range]{accent-color:var(--btn2)}
+.fgtop{border-color:color-mix(in srgb,var(--btn2) 60%,var(--line))}
+.fgbar i{background:linear-gradient(90deg,var(--good),var(--btn1))}
+.foot{text-align:center;margin-top:44px;color:var(--mute);font-size:13px}.foot b{font-family:var(--disp);color:var(--ink)}
+.fgcard,.fixcard{grid-template-columns:34px minmax(0,1fr)}.fgmain,.fixcard>div{min-width:0;overflow-wrap:anywhere}.fgd,.fgmain .scroll{max-width:100%;overflow-x:auto}.fgtbl{display:block;overflow-x:auto}
+@media(max-width:720px){.tag{display:none}.hero{padding:26px 20px;border-radius:22px}.hero h1{font-size:31px;max-width:13ch}.cmd-title{font-size:24px}h2{font-size:21px}#go{width:100%}}
+</style>
 </head>
 
 <body class="share"><div id="privBar" class="hidden" role="alert"><b>PRIVATE VIEW</b> Do not share this screen <button id="privOff" type="button">Back to share view (Esc)</button></div>
-<header class="top"><div><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span><span class="brand">ClearSpend</span><span class="tag">Amazon Ads Intelligence · v2.1</span><button id="zm" class="icon" type="button" aria-label="Change text size" title="Text size" style="font-weight:800;font-size:13px">A+</button><button id="themeBtn" class="icon" type="button" aria-label="Switch between dark and light theme"></button><button id="privBtn" class="icon" type="button" aria-label="Private notes" title="Private view (Alt+Shift+P)" style="opacity:.55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></header>
+<header class="top"><div><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1c1205" aria-hidden="true"><path d="M12 2.5l2.4 6.6 6.6 2.4-6.6 2.4L12 20.5l-2.4-6.6L3 11.5l6.6-2.4z"/><circle cx="19" cy="5" r="1.7"/></svg></span><span class="brand">Spend<b>light</b></span><span class="tag">Amazon Ads Audit</span><button id="zm" class="icon" type="button" aria-label="Change text size" title="Text size" style="font-weight:800;font-size:13px">A+</button><button id="themeBtn" class="icon" type="button" aria-label="Switch between dark and light theme"></button><button id="privBtn" class="icon" type="button" aria-label="Private notes" title="Private view (Alt+Shift+P)" style="opacity:.55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></header>
 <main>
-<section class="hero"><span class="pill">Advertising audit</span><h1>Know where every <span>ad dollar</span> goes.</h1><p>Upload a Search Term Report to see where the ad budget goes, which searches waste money, and what to fix first.</p><div class="steps3"><div><i>1</i><div><b>Upload</b><span>Search Term Report</span></div></div><div><i>2</i><div><b>Review</b><span>Audit and plan</span></div></div><div><i>3</i><div><b>Fix</b><span>Clear next steps</span></div></div></div></section>
+<section class="hero"><span class="pill">Amazon ads audit</span><h1>Put a spotlight on every <span>ad dollar.</span></h1><p>Upload a Search Term Report to see where the ad budget goes, which searches waste money, and what to fix first.</p><div class="steps3"><div><i>1</i><div><b>Upload</b><span>Search Term Report</span></div></div><div><i>2</i><div><b>Review</b><span>Audit and plan</span></div></div><div><i>3</i><div><b>Fix</b><span>Clear next steps</span></div></div></div></section>
 
 
 <div class="panel">
@@ -365,7 +430,7 @@ table.dmt tr.fixed{background:var(--goodbg);transition:background .6s}table.dmt 
 <div style="display:none"><div class="pitch" id="pitch"></div><button id="copy" type="button"></button><div id="svcrec"></div></div>
 </div>
 </div>
-<div class="small" style="text-align:center;margin-top:40px">ClearSpend v2.1</div>
+<div class="foot"><b>Spendlight</b> · Shine a light on every ad dollar · v3.0</div>
 </main>
 
 <script>
@@ -1781,7 +1846,7 @@ $('copy').addEventListener('click',function(){
 var lastAdTypes=null;
 var AD_NAMES={SP:'Sponsored Products',SB:'Sponsored Brands',SD:'Sponsored Display'};
 var AD_DESC={SP:'Product ads in search results and on product pages',SB:'Banner and video ads at the top of search results',SD:'Display and retargeting ads on and off Amazon'};
-var AD_COL={SP:'#7c6bff',SB:'#4cc9f0',SD:'#f5a524'};
+var AD_COL={SP:'#ff8a3d',SB:'#38bdf8',SD:'#a78bfa'};
 function classifyAds(rows,keys,K){
   var low=keys.map(function(k){return k.toLowerCase()});
   var atK=findKey(keys,[function(k){return /^(ad ?type|ad product|product|entity|record type|campaign type|program type|ad program)$/.test(k)}]);
@@ -1879,7 +1944,7 @@ function renderBA(d){
       ['ROAS',ro0.toFixed(2)+'x',ro1.toFixed(2)+'x',(ro1-ro0>=0?'+':'-')+Math.abs(ro1-ro0).toFixed(2)+'x'],
       ['Spend with zero orders',m(d.wAllSpend),m(A.w),chg(d.wAllSpend,A.w,true)]],-1);
     function bar(l,b,x,money,col){var mx=Math.max(b,x)||1;var f=function(v){return money?m(v):pct(v)};
-      return '<div class="babar"><span>'+l+' before</span><div class="bt"><i style="width:'+Math.max(1,b/mx*100).toFixed(1)+'%;background:#8b93b8"></i></div><em>'+f(b)+'</em></div><div class="babar"><span>'+l+' after</span><div class="bt"><i style="width:'+Math.max(1,x/mx*100).toFixed(1)+'%;background:'+col+'"></i></div><em>'+f(x)+'</em></div>'}
+      return '<div class="babar"><span>'+l+' before</span><div class="bt"><i style="width:'+Math.max(1,b/mx*100).toFixed(1)+'%;background:var(--mute);opacity:.75"></i></div><em>'+f(b)+'</em></div><div class="babar"><span>'+l+' after</span><div class="bt"><i style="width:'+Math.max(1,x/mx*100).toFixed(1)+'%;background:'+col+'"></i></div><em>'+f(x)+'</em></div>'}
     $('ba_bars').innerHTML=bar('Ad spend',T.spend,A.spend,true,'var(--good)')+bar('ACOS',ac0,ac1,false,'var(--good)')+bar('Zero-order spend',d.wAllSpend,A.w,true,'var(--good)');
     var days=num($('rdays').value)||reportDays||30;
     $('ba_note').textContent='How this is estimated: blocked terms had no orders, so their sales do not change. Lowered bids are assumed to lose about half the bid cut in sales on those terms. Moved budget earns about 60% of the winners’ current return.'+(days!==30&&c.saved>0?' At this pace the saving is about '+m(c.saved*30/days)+' per 30 days.':'');
