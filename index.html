@@ -346,10 +346,41 @@ th{text-transform:uppercase;letter-spacing:.07em;font-size:11.5px}
 input[type=file].mini{min-height:0;padding:10px 12px;border-width:1px}
 @media(max-width:720px){.brandrow{grid-template-columns:1fr}}
 </style>
+<style id="ws1">
+button.wsb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-size:13px;border-radius:12px;margin-left:8px}
+.wssave{margin:12px 0}.wsrow2{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wsctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wsctl select{width:auto}#wsSaved{margin-top:8px}#wsSaved button{padding:6px 12px;font-size:12.5px;margin-left:8px}
+#ws{position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column}#ws.hidden{display:none}body.priv-on #ws{top:42px}
+.ws-top{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ws-title{font-family:var(--disp);font-size:20px;font-weight:800;letter-spacing:-.03em}
+.ws-nav{display:flex;gap:6px;flex:1}.ws-nav button{padding:8px 18px;font-size:13px;border-radius:99px}
+.ws-top>button.ghost{padding:8px 14px;font-size:13px}
+.ws-body{flex:1;overflow:auto;padding:22px clamp(16px,4vw,48px) 70px;max-width:1280px;width:100%;margin:0 auto}
+.wshead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0}.wshead h2{margin:0}.wshead h2::before{display:none}
+.wshead input[type=search]{max-width:300px;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.wsmsg{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px;margin:16px 0;line-height:1.6}
+tr.wsrow{cursor:pointer}tr.wsrow:hover td{background:var(--s2)}
+.wskpis{margin:6px 0 4px}
+.wsboard{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;margin-top:16px;padding-bottom:8px}
+.wscol{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:120px}
+.wscolh{display:flex;justify-content:space-between;gap:8px;margin:4px 4px 10px}.wscolh span{color:var(--mute);font-size:12.5px}
+.wscard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}.wscard:hover{border-color:var(--btn2)}
+.wscard select,.wsstage select{width:auto;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}.wscard select{margin-top:8px;font-size:13px}
+.wsstage{display:flex;gap:8px;align-items:center}.wsstage label{margin:0}
+.wsprog{margin:16px 0}.wspg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}.wspg>div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--s2)}.wspg span{display:block;color:var(--mute);font-size:12.5px}.wspg b{display:block;font-size:17px;margin:2px 0}.wspg em{font-style:normal;color:var(--accent);font-weight:700}
+.wsauds{display:grid;gap:10px}.wsaud{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px}.wsaudh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.wsaudm{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--mute);font-size:13px}.wsaudm b{color:var(--ink);font-weight:700}.wsact{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wsact button{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.wsconf{font-size:13px}.wsconf button{padding:6px 12px;font-size:12.5px;margin-left:6px}
+#wsNotes{width:100%;min-height:110px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.wsdanger{margin-top:26px}
+.wsrbar{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.wsframe{width:100%;height:calc(100vh - 200px);border:1px solid var(--line);border-radius:14px;background:#fff}
+.wslink{width:100%;margin-top:6px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+#rv{display:none}body.viewer>*:not(#rv):not(script){display:none!important}body.viewer #rv{display:block;position:fixed;inset:0;background:var(--bg);z-index:200}#rv iframe{width:100%;height:100%;border:0;background:#fff}.rvmsg{max-width:520px;margin:20vh auto;padding:24px;text-align:center;color:var(--mute)}
+@media(max-width:720px){#privBar{flex-wrap:nowrap;padding:6px 10px;font-size:12.5px;gap:8px}#privBar .pbx{display:none}#privBar button{padding:4px 10px;font-size:12px;white-space:nowrap}button.wsb span{display:none}.ws-top .esc{display:none}button.wsb{padding:0;width:38px;height:38px;justify-content:center;margin-left:4px}.ws-top{padding:10px 14px;gap:8px}.ws-title{font-size:17px}.ws-nav{flex:0 1 auto;gap:4px}.ws-nav button{padding:7px 12px;font-size:12.5px}.ws-top>button.ghost{margin-left:auto;padding:7px 12px;font-size:12.5px}.wsboard{grid-template-columns:repeat(5,230px)}.ws-body{padding:16px 14px 60px}tr.wsrow td:nth-child(3),tr.wsrow td:nth-child(4),tr.wsrow td:nth-child(6),#wsList th:nth-child(3),#wsList th:nth-child(4),#wsList th:nth-child(6){display:none}}
+</style>
 </head>
 
-<body class="share"><div id="privBar" class="hidden" role="alert"><b>PRIVATE VIEW</b> Do not share this screen <button id="privOff" type="button">Back to share view (Esc)</button></div>
-<header class="top"><div><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1c1205" aria-hidden="true"><path d="M12 2.5l2.4 6.6 6.6 2.4-6.6 2.4L12 20.5l-2.4-6.6L3 11.5l6.6-2.4z"/><circle cx="19" cy="5" r="1.7"/></svg></span><span class="brand">Spend<b>light</b></span><span class="tag" id="byTag">by AsteroidX</span><button id="zm" class="icon" type="button" aria-label="Change text size" title="Text size" style="font-weight:800;font-size:13px">A+</button><button id="themeBtn" class="icon" type="button" aria-label="Switch between dark and light theme"></button><button id="privBtn" class="icon" type="button" aria-label="Private notes" title="Private view (Alt+Shift+P)" style="opacity:.55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></header>
+<body class="share"><div id="privBar" class="hidden" role="alert"><b>PRIVATE VIEW</b> <span class="pbx">Do not share this screen</span> <button id="privOff" type="button">Back to share view (Esc)</button></div>
+<header class="top"><div><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1c1205" aria-hidden="true"><path d="M12 2.5l2.4 6.6 6.6 2.4-6.6 2.4L12 20.5l-2.4-6.6L3 11.5l6.6-2.4z"/><circle cx="19" cy="5" r="1.7"/></svg></span><span class="brand">Spend<b>light</b></span><span class="tag" id="byTag">by AsteroidX</span><button id="zm" class="icon" type="button" aria-label="Change text size" title="Text size" style="font-weight:800;font-size:13px">A+</button><button id="themeBtn" class="icon" type="button" aria-label="Switch between dark and light theme"></button><button id="wsBtn" class="ghost priv wsb" type="button" title="Clients, pipeline and saved audits"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Workspace</span></button><button id="privBtn" class="icon" type="button" aria-label="Private notes" title="Private view (Alt+Shift+P)" style="opacity:.55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></header>
 <main>
 <section class="hero"><span class="pill">Amazon ads audit</span><h1>Put a spotlight on every <span>ad dollar.</span></h1><p>Upload a Search Term Report to see where the ad budget goes, which searches waste money, and what to fix first.</p><div class="steps3"><div><i>1</i><div><b>Upload</b><span>Search Term Report</span></div></div><div><i>2</i><div><b>Review</b><span>Audit and plan</span></div></div><div><i>3</i><div><b>Fix</b><span>Clear next steps</span></div></div></div></section>
 
@@ -390,6 +421,7 @@ input[type=file].mini{min-height:0;padding:10px 12px;border-width:1px}
 <div id="out" class="hidden">
 <div id="cmd"></div>
 <div class="tabs" role="tablist"><button id="tabLive" role="tab"><b>Live audit</b><small>Safe to share</small></button><button id="tabSeller" class="ghost" role="tab"><b>Report</b><small>Send later</small></button><button id="tabSales" class="ghost" role="tab"><b>Sales view</b><small>Private</small></button></div>
+<div id="wsSave" class="panel priv wssave"><div class="wsrow2"><div><b>Save to your workspace</b> <span class="small">· client: <b id="wsName"></b></span><div class="small" id="wsSaveNote"></div></div><div class="wsctl"><select id="wsStage" aria-label="Stage"><option value="audited">Audited</option><option value="call">Call booked</option><option value="proposal">Proposal sent</option><option value="won">Won</option><option value="lost">Lost</option></select><button id="wsSaveBtn" type="button" disabled>Save audit</button></div></div><div class="small" id="wsSaved" role="status"></div></div>
 <div id="viewSeller" class="hidden">
 <div class="panel"><b>Audit report to send after the call</b><div class="small" style="margin-top:6px">Includes the recommendation. Keep this view private. Present it only when the seller asks for it, or download it to email.</div><div class="opts"><button id="present2">Present full screen</button><button id="dl2" class="ghost">Download report</button></div></div>
 <iframe id="rptframe" title="Audit report" sandbox="allow-scripts" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:14px"></iframe>
@@ -444,6 +476,9 @@ input[type=file].mini{min-height:0;padding:10px 12px;border-width:1px}
 </div>
 <div class="foot"><b>Spendlight</b> · Shine a light on every ad dollar · v3.0</div>
 </main>
+<datalist id="wsDl"></datalist>
+<div id="ws" class="priv hidden" role="dialog" aria-label="Workspace"><div class="ws-top"><span class="ws-title">Workspace</span><div class="ws-nav"><button type="button" data-v="clients" class="on">Clients</button><button type="button" data-v="pipeline" class="ghost">Pipeline</button></div><span id="wsStatus" class="small"></span><button id="wsClose" type="button" class="ghost">Close<span class="esc"> (Esc)</span></button></div><div class="ws-body" id="wsBody"></div></div>
+<div id="rv" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -522,6 +557,7 @@ function analyze(rows){
   var R=recommend({T:T,acos:acos,wSpend:wSpend,waste:waste,winners:winners,tacos:tacos,P:P});
   renderRec(R);
   renderSvcs(R);
+  curAuditId=null;
   lastD={T:T,acos:acos,wSpend:wSpend,wAllSpend:wAllSpend,waste:waste,winners:winners,minC:minC,tacos:tacos,cl:cl,hasCamp:!!K.camp,plan:P,rec:R,list:list};
   lastD.tier=tierOf(lastD);renderTier(lastD);
   renderBA(lastD);
@@ -1057,6 +1093,7 @@ function brandCss(css){
   css=css.split('#232F3E').join(c1).split('#FF9900').join(c2);
   return css+'.pg{box-shadow:0 8px 40px rgba(15,17,17,.12)}'
    +'.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 40px;border-bottom:1px solid #E3E6E6;background:#fff}'
+   +'@media screen and (min-width:761px){.top{padding-right:150px}}'
    +'.lgi{display:block;max-width:240px;width:auto;height:auto}.lgd{display:inline-flex;align-items:center;gap:10px}.lgd b{letter-spacing:.16em;font-weight:800}.lgd b i{font-style:normal}'
    +'.vf{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#565959;text-align:right}'
    +'.ck{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:'+c2+';color:'+i2+';font-size:12px;flex:none}'
@@ -1105,6 +1142,287 @@ function brandMsg(t){var m=$('brandmsg');if(m)m.textContent=t}
   $('brandreset').addEventListener('click',function(){BRAND.logo='';BRAND.c1=BRAND_DEF.c1;BRAND.c2=BRAND_DEF.c2;try{$('brandlogo').value=''}catch(e){}brandChanged();brandMsg('Back to the default mark and colours.')});
   refreshBrandUI();
 })();
+
+/* ===== Workspace: clients, saved audits, progress, pipeline, shared report links ===== */
+var ART_URL='https://claude.ai/artifact/FDX7mya4owVCroRPufPWwj';
+var WS={initDone:false,db:null,uid:null,clients:[],audits:[],loaded:false,slow:false,err:'',view:'clients',cid:null,rep:null,q:'',pk:'',confirm:'',dirty:false,lastKey:'',unsubs:[]};
+var STAGES=[['audited','Audited'],['call','Call booked'],['proposal','Proposal sent'],['won','Won'],['lost','Lost']];
+var curAuditId=null,RPT_M=null,wsP=null;
+function h36(t){var h=5381;t=String(t);for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function ckey(n){var k=String(n||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);return k||('c'+h36(n))}
+function wsSig(m){return [m.spend.toFixed(2),m.sales.toFixed(2),m.clicks,m.orders].join('|')}
+function fmM(n,c){n=Math.round(n||0);return (c||'$')+n.toLocaleString('en-US')}
+function fmP(x){return (x==null||isNaN(x))?'-':(x*100).toFixed(1)+'%'}
+function fmD(iso){try{return new Date(iso).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}catch(e){return ''}}
+function stageName(k){for(var i=0;i<STAGES.length;i++)if(STAGES[i][0]===k)return STAGES[i][1];return 'Audited'}
+function wsCol(n){return WS.db.collection('data/users/'+WS.uid+'/ws/'+n)}
+function wsInit(){
+  if(wsP)return wsP;
+  wsP=(async function(){
+    try{
+      if(typeof claude==='undefined'||!claude.use)return false;
+      var db=await claude.use('db'),us=await claude.use('user');
+      if(!db||!us)return false;
+      var id=await us.id();if(!id)return false;
+      WS.db=db;WS.uid=id;wsSubscribe();return true;
+    }catch(e){return false}
+  })();
+  wsP.then(function(){WS.initDone=true;wsRender();wsSaveBar()});
+  return wsP;
+}
+function wsSubscribe(){
+  var t=setTimeout(function(){WS.slow=true;wsRender()},10000),n=0;
+  function got(){n++;clearTimeout(t);WS.slow=false}
+  function bad(e){clearTimeout(t);WS.err=(e&&e.code)||'unavailable';wsRender()}
+  WS.unsubs.push(wsCol('clients').onSnapshot(function(sn){got();WS.clients=sn.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});WS.loaded=true;wsDlFill();wsRender();wsSaveBar()},bad));
+  WS.unsubs.push(wsCol('audits').orderBy('at','desc').limit(1000).onSnapshot(function(sn){
+    got();WS.audits=sn.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});wsRender();wsSaveBar();
+    var pk=wsPrevKey();if(pk!==WS.pk){WS.pk=pk;if(lastD)renderSeller(lastD)}
+  },bad));
+}
+function wsDlFill(){var d=$('wsDl');if(!d)return;d.innerHTML='';WS.clients.slice().sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''))}).forEach(function(c){var o=document.createElement('option');o.value=c.name||'';d.appendChild(o)})}
+function wsPrev(nm,m){
+  if(!WS.audits.length||!m)return null;
+  var cid=ckey(nm),sig=wsSig(m),best=null;
+  WS.audits.forEach(function(a){if(a.cid!==cid||a.sig===sig||a.id===curAuditId)return;if(!best||a.at>best.at)best=a});
+  return best;
+}
+function wsPrevKey(){var nm=$('sname').value.trim();if(!lastD||!RPT_M||!nm)return '';var p=wsPrev(nm,RPT_M);return p?p.id:''}
+function wsDerive(){var L={},C={};WS.audits.forEach(function(a){(C[a.cid]=C[a.cid]||[]).push(a);if(!L[a.cid]||a.at>L[a.cid].at)L[a.cid]=a});return {L:L,C:C}}
+function wsTokenize(h){h=h.split(LOGO_DEF).join('@@L@@');if(BRAND.logo)h=h.split(BRAND.logo).join('@@L@@');return h}
+function wsRestore(h){return String(h||'').split('@@L@@').join(BRAND.logo||LOGO_DEF)}
+function wsRandTok(){var a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<12;i++)a[i]=Math.floor(Math.random()*256)}var s='';for(var j=0;j<a.length;j++)s+=(a[j]%36).toString(36);return 'r'+s+h36(String(Date.now()))}
+
+/* save bar (private view, under the tabs) */
+function wsSaveBar(){
+  var p=$('wsSave');if(!p)return;
+  var nm=$('sname').value.trim(),b=$('wsSaveBtn'),note=$('wsSaveNote'),key=ckey(nm);
+  $('wsName').textContent=nm||'(type the business name above)';
+  var ready=!!(nm&&lastD&&RPT_M);b.disabled=!ready;
+  var c=null;WS.clients.forEach(function(x){if(x.id===key)c=x});
+  var cnt=WS.audits.filter(function(a){return a.cid===key}).length;
+  if(WS.lastKey!==key){WS.lastKey=key;$('wsStage').value=c?(c.stage||'audited'):'audited'}
+  if(!WS.db&&WS.initDone)note.textContent='The workspace is not available in this view. Open Spendlight in Claude and sign in to save audits.';
+  else if(c)note.textContent='Existing client with '+cnt+' saved audit'+(cnt===1?'':'s')+'. The report shows progress against the latest other audit.';
+  else note.textContent='New client. Saving keeps the numbers and the report so you can reopen them, track progress and send them later.';
+}
+async function wsSaveAudit(){
+  var b=$('wsSaveBtn'),out=$('wsSaved');
+  var nm=$('sname').value.trim();
+  if(!nm||!lastD){out.textContent='Run an analysis and enter the business name first.';return}
+  b.disabled=true;out.textContent='Saving...';
+  try{
+    var ok=await wsInit();
+    if(!ok){out.textContent='The workspace is not available in this view. Open Spendlight in Claude and sign in.';return}
+    var html=buildReport(lastD),m=RPT_M;
+    if(!m){out.textContent='Could not read the audit numbers.';return}
+    html=wsTokenize(html);
+    if(html.length>235000){out.textContent='This report is too large to save.';return}
+    var cid=ckey(nm),sig=wsSig(m),aid='a'+h36(cid+'|'+sig),now=new Date().toISOString(),stage=$('wsStage').value||'audited';
+    var ex=await wsCol('audits').doc(aid).get(),pub=ex.exists?((ex.data()||{}).pub||''):'';
+    await wsCol('reports').doc(aid).set({html:html,at:now});
+    await wsCol('audits').doc(aid).set({cid:cid,name:nm,at:now,sig:sig,m:m,pub:pub});
+    var cref=wsCol('clients').doc(cid),cs=await cref.get();
+    if(cs.exists)await cref.update({name:nm,stage:stage,mkt:m.mkt,cat:m.cat,cur:m.cur,updated:now});
+    else await cref.set({name:nm,stage:stage,notes:'',mkt:m.mkt,cat:m.cat,cur:m.cur,created:now,updated:now});
+    curAuditId=aid;
+    out.innerHTML='Saved. <button type="button" class="ghost" id="wsOpenAfter">Open workspace</button>';
+    var oa=$('wsOpenAfter');if(oa)oa.onclick=function(){WS.view='client';WS.cid=cid;wsOpen()};
+  }catch(e){
+    out.textContent=(e&&e.code==='quota_exceeded')?'The workspace storage is full. Delete old audits and try again.':'Could not save. Try again in a moment.';
+  }finally{b.disabled=!($('sname').value.trim()&&lastD)}
+}
+
+/* overlay */
+function wsIsOpen(){var w=$('ws');return !!w&&!w.classList.contains('hidden')}
+function wsOpen(){
+  $('ws').classList.remove('hidden');document.body.style.overflow='hidden';
+  wsRender();
+  wsInit().then(function(ok){if(!ok&&wsIsOpen())wsRender()});
+}
+function wsClose(){$('ws').classList.add('hidden');document.body.style.overflow=''}
+function wsFlash(btn,t){if(!btn)return;var o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent=t;setTimeout(function(){btn.textContent=o},1800)}
+function wsRender(){
+  if(!wsIsOpen())return;
+  var body=$('wsBody'),ae=document.activeElement;
+  if(ae&&body.contains(ae)&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')){WS.dirty=true;return}
+  WS.dirty=false;
+  var navs=document.querySelectorAll('#ws .ws-nav button');
+  for(var i=0;i<navs.length;i++){var v=navs[i].getAttribute('data-v');navs[i].className=(v===WS.view||(v==='clients'&&(WS.view==='client'||WS.view==='report')))?'on':'ghost'}
+  $('wsStatus').textContent=WS.db?(WS.slow?'Still loading...':(WS.err?'Connection problem':'')):'';
+  if(!WS.initDone){body.innerHTML='<div class="wsmsg">Loading...</div>';return}
+  if(!WS.db){body.innerHTML='<div class="wsmsg"><b>The workspace is not available in this view.</b><br>It stores audits in Claude, so open Spendlight inside Claude and sign in. Audits you run here still work, they just cannot be saved.</div>';return}
+  if(!WS.loaded){body.innerHTML='<div class="wsmsg">'+(WS.err?'The workspace could not be reached ('+esc(WS.err)+'). Close and reopen it to try again.':'Loading your clients...')+'</div>';return}
+  var D=wsDerive();
+  if(WS.view==='pipeline')body.innerHTML=wsVPipe(D);
+  else if(WS.view==='client'&&WS.cid)body.innerHTML=wsVClient(D);
+  else if(WS.view==='report')body.innerHTML=wsVReport();
+  else{WS.view='clients';body.innerHTML=wsVClients(D)}
+}
+function wsStageSel(id,cur){return '<select data-act="stage" data-id="'+esc(id)+'" aria-label="Stage">'+STAGES.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===cur?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select>'}
+function wsVClients(D){
+  var h='<div class="wshead"><h2>Clients</h2><input id="wsQ" type="search" placeholder="Search clients" value="'+esc(WS.q)+'" aria-label="Search clients"></div>';
+  h+='<div id="wsList">'+wsListHtml(D)+'</div>';return h;
+}
+function wsListHtml(D){
+  var q=WS.q.toLowerCase(),rows=WS.clients.filter(function(c){return !q||String(c.name||'').toLowerCase().indexOf(q)>-1}).sort(function(a,b){return String(b.updated||'').localeCompare(String(a.updated||''))});
+  if(!WS.clients.length)return '<div class="wsmsg"><b>No clients yet.</b><br>Run an audit, switch to the Private view and press Save audit.</div>';
+  if(!rows.length)return '<div class="wsmsg">No client matches that search.</div>';
+  return '<div class="scroll"><table><thead><tr><th>Client</th><th>Stage</th><th>Last audit</th><th>Score</th><th>Wasted spend</th><th>Audits</th></tr></thead><tbody>'+rows.map(function(c){
+    var l=D.L[c.id],n=(D.C[c.id]||[]).length,mm=l&&l.m;
+    return '<tr class="wsrow" data-act="client" data-id="'+esc(c.id)+'" tabindex="0"><td><b>'+esc(c.name)+'</b></td><td>'+esc(stageName(c.stage))+'</td><td>'+(l?esc(fmD(l.at)):'-')+'</td><td>'+(mm?esc(String(mm.score)):'-')+'</td><td>'+(mm?esc(fmM(mm.waste,mm.cur)+' ('+fmP(mm.wsh)+')'):'-')+'</td><td>'+n+'</td></tr>';
+  }).join('')+'</tbody></table></div>';
+}
+function wsVPipe(D){
+  var latest=function(c){var l=D.L[c.id];return l&&l.m?l.m:null};
+  var open=0,won=0,w=0,l=0,waste=0;
+  WS.clients.forEach(function(c){var m=latest(c),f=m?m.fee:0;if(m)waste+=m.waste;if(c.stage==='won'){won+=f;w++}else if(c.stage==='lost')l++;else open+=f});
+  var rate=(w+l)?Math.round(w/(w+l)*100)+'%':'-';
+  var cs=WS.clients.length?'':'<div class="wsmsg"><b>Nothing in the pipeline yet.</b><br>Saved audits appear here, grouped by stage.</div>';
+  var h='<div class="wshead"><h2>Pipeline</h2></div><div class="kpis wskpis"><div class="kpi"><b>'+WS.clients.length+'</b><span>Clients</span></div><div class="kpi"><b>'+esc(fmM(open))+'</b><span>Open fee value per month</span></div><div class="kpi good"><b>'+esc(fmM(won))+'</b><span>Won fee per month</span></div><div class="kpi"><b>'+rate+'</b><span>Win rate (won of won and lost)</span></div><div class="kpi bad"><b>'+esc(fmM(waste))+'</b><span>Wasted spend found, latest audits</span></div></div>'+cs;
+  h+='<div class="wsboard">'+STAGES.map(function(s){
+    var cl=WS.clients.filter(function(c){return (c.stage||'audited')===s[0]}),sum=0;
+    cl.forEach(function(c){var m=latest(c);if(m)sum+=m.fee});
+    return '<div class="wscol"><div class="wscolh"><b>'+s[1]+'</b><span>'+cl.length+(sum?' · '+esc(fmM(sum)):'')+'</span></div>'+cl.map(function(c){
+      var m=latest(c);
+      return '<div class="wscard" data-act="client" data-id="'+esc(c.id)+'" tabindex="0"><b>'+esc(c.name)+'</b><div class="small">'+(m?('Waste found '+esc(fmM(m.waste,m.cur))+(m.fee?' · fee '+esc(fmM(m.fee,m.cur))+'/mo':' · custom quote')):'No audit')+'</div>'+wsStageSel(c.id,c.stage||'audited')+'</div>';
+    }).join('')+'</div>';
+  }).join('')+'</div>';
+  return h;
+}
+function wsDelta(a,b,kind){
+  if(a==null||b==null)return '-';
+  var d=b-a;
+  if(kind==='money')return (d>=0?'+':'-')+fmM(Math.abs(d),WS.cu);
+  if(kind==='pct'){var p=d*100;return (p>=0?'+':'')+p.toFixed(1)+' pts'}
+  return (d>=0?'+':'')+Math.round(d);
+}
+function wsVClient(D){
+  var c=null;WS.clients.forEach(function(x){if(x.id===WS.cid)c=x});
+  if(!c)return '<button type="button" class="ghost" data-act="back">‹ All clients</button><div class="wsmsg">That client no longer exists.</div>';
+  var A=(D.C[c.id]||[]).slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
+  var cu=(A[0]&&A[0].m&&A[0].m.cur)||'$';WS.cu=cu;
+  var h='<button type="button" class="ghost" data-act="back">‹ All clients</button>';
+  h+='<div class="wshead"><h2>'+esc(c.name)+'</h2><div class="wsstage"><label>Stage</label>'+wsStageSel(c.id,c.stage||'audited')+'</div></div>';
+  h+='<div class="chips2">'+(c.cat?'<span>'+esc(c.cat)+'</span>':'')+'<span>'+esc(['United States','United Kingdom','Canada'][c.mkt]||'')+'</span><span>'+A.length+' audit'+(A.length===1?'':'s')+'</span></div>';
+  if(A.length>=2){
+    var f=A[A.length-1].m,l=A[0].m;
+    h+='<div class="panel wsprog"><b>Progress since the first audit ('+esc(fmD(A[A.length-1].at))+')</b><div class="wspg">'
+      +'<div><span>Wasted share of spend</span><b>'+esc(fmP(f.wsh))+' to '+esc(fmP(l.wsh))+'</b><em>'+esc(wsDelta(f.wsh,l.wsh,'pct'))+'</em></div>'
+      +'<div><span>ACOS</span><b>'+esc(fmP(f.acos))+' to '+esc(fmP(l.acos))+'</b><em>'+(f.acos!=null&&l.acos!=null?esc(wsDelta(f.acos,l.acos,'pct')):'-')+'</em></div>'
+      +'<div><span>Health score</span><b>'+esc(String(f.score))+' to '+esc(String(l.score))+'</b><em>'+esc(wsDelta(f.score,l.score))+'</em></div>'
+      +'<div><span>Wasted spend</span><b>'+esc(fmM(f.waste,cu))+' to '+esc(fmM(l.waste,cu))+'</b><em>'+esc(wsDelta(f.waste,l.waste,'money'))+'</em></div></div><div class="small">Spend levels can differ between report periods, so the wasted share is the fairer comparison.</div></div>';
+  }
+  h+='<h3>Saved audits</h3>';
+  if(!A.length)h+='<div class="wsmsg">No audits saved for this client yet.</div>';
+  else h+='<div class="wsauds">'+A.map(function(a){
+    var m=a.m||{},conf=WS.confirm==='audit:'+a.id;
+    var pubTxt=a.pub?'<button type="button" class="ghost" data-act="copy" data-id="'+esc(a.id)+'">Copy link</button><button type="button" class="ghost" data-act="unpub" data-id="'+esc(a.id)+'">Unpublish</button>':'<button type="button" class="ghost" data-act="pub" data-id="'+esc(a.id)+'">Publish link</button>';
+    var del=conf?'<span class="wsconf">Delete this audit? <button type="button" data-act="delaudityes" data-id="'+esc(a.id)+'">Yes, delete</button><button type="button" class="ghost" data-act="cancel">Cancel</button></span>':'<button type="button" class="ghost" data-act="delaudit" data-id="'+esc(a.id)+'">Delete</button>';
+    return '<div class="wsaud"><div class="wsaudh"><b>'+esc(fmD(a.at))+'</b>'+(a.pub?'<span class="badge on">Published</span>':'')+'</div><div class="wsaudm"><span>Ad spend <b>'+esc(fmM(m.spend,m.cur))+'</b></span><span>Ad sales <b>'+esc(fmM(m.sales,m.cur))+'</b></span><span>ACOS <b>'+esc(fmP(m.acos))+'</b></span><span>Wasted <b>'+esc(fmM(m.waste,m.cur))+' ('+esc(fmP(m.wsh))+')</b></span><span>Score <b>'+esc(String(m.score))+'</b></span></div><div class="wsact"><button type="button" data-act="open" data-id="'+esc(a.id)+'">Open report</button><button type="button" class="ghost" data-act="dl" data-id="'+esc(a.id)+'">Download</button>'+pubTxt+del+'</div></div>';
+  }).join('')+'</div><div class="small">Download the report and email it to the seller. Publish link makes a copy that people who can open this artifact can view after signing in to Claude. Unpublish removes it.</div>';
+  h+='<h3>Notes</h3><textarea id="wsNotes" data-id="'+esc(c.id)+'" placeholder="Call notes, objections, next step">'+esc(c.notes||'')+'</textarea>';
+  var cd=WS.confirm==='client:'+c.id;
+  h+='<div class="wsdanger">'+(cd?'<span class="wsconf">Delete this client and all their saved audits? <button type="button" data-act="delclientyes" data-id="'+esc(c.id)+'">Yes, delete</button><button type="button" class="ghost" data-act="cancel">Cancel</button></span>':'<button type="button" class="ghost" data-act="delclient" data-id="'+esc(c.id)+'">Delete client</button>')+'</div>';
+  return h;
+}
+function wsVReport(){
+  var r=WS.rep;if(!r)return '';
+  return '<div class="wsrbar"><button type="button" class="ghost" data-act="backclient">‹ Back to client</button><b>'+esc(r.name||'Report')+'</b></div>'+(r.loading?'<div class="wsmsg">Loading the report...</div>':(r.html?'<iframe id="wsFrame" title="Saved report" sandbox="allow-scripts" class="wsframe"></iframe>':'<div class="wsmsg">The report could not be loaded.</div>'));
+}
+async function wsGetReport(aid){
+  var sn=await wsCol('reports').doc(aid).get();
+  return sn.exists?wsRestore((sn.data()||{}).html):'';
+}
+async function wsAct(act,id,el){
+  try{
+    if(act==='client'){WS.view='client';WS.cid=id;WS.confirm='';wsRender();return}
+    if(act==='back'){WS.view='clients';WS.cid=null;WS.confirm='';wsRender();return}
+    if(act==='backclient'){WS.view='client';WS.rep=null;wsRender();return}
+    if(act==='cancel'){WS.confirm='';wsRender();return}
+    if(act==='delaudit'){WS.confirm='audit:'+id;wsRender();return}
+    if(act==='delclient'){WS.confirm='client:'+id;wsRender();return}
+    var a=WS.audits.filter(function(x){return x.id===id})[0];
+    if(act==='open'&&a){WS.view='report';WS.rep={aid:id,name:a.name+' · '+fmD(a.at),loading:true};wsRender();var h=await wsGetReport(id);WS.rep={aid:id,name:a.name+' · '+fmD(a.at),html:h};wsRender();var fr=$('wsFrame');if(fr)fr.srcdoc=h;return}
+    if(act==='dl'&&a){var h2=await wsGetReport(id);await wsDownload(h2,a.name,el);return}
+    if(act==='pub'&&a){
+      el.disabled=true;el.textContent='Publishing...';
+      var full=await wsGetReport(id);if(full.length>230000)full=full.split(BRAND.logo||'@@none@@').join(LOGO_DEF);
+      var tok=wsRandTok();
+      await WS.db.doc('published/'+tok).set({html:full,nm:a.name,at:new Date().toISOString(),aid:id});
+      await wsCol('audits').doc(id).update({pub:tok});return}
+    if(act==='unpub'&&a){el.disabled=true;if(a.pub)await WS.db.doc('published/'+a.pub).delete();await wsCol('audits').doc(id).update({pub:''});return}
+    if(act==='copy'&&a&&a.pub){
+      var link=ART_URL+'#report-'+a.pub;
+      try{await navigator.clipboard.writeText(link);wsFlash(el,'Copied')}catch(e){wsShowLink(el,link)}
+      return}
+    if(act==='delaudityes'&&a){
+      if(a.pub)await WS.db.doc('published/'+a.pub).delete();
+      await wsCol('reports').doc(id).delete();await wsCol('audits').doc(id).delete();WS.confirm='';
+      var rest=WS.audits.filter(function(x){return x.cid===a.cid&&x.id!==id});
+      if(!rest.length){/* keep the client, with no audits */}
+      wsRender();return}
+    if(act==='delclientyes'){
+      var mine=WS.audits.filter(function(x){return x.cid===id});
+      for(var i=0;i<mine.length;i++){if(mine[i].pub)await WS.db.doc('published/'+mine[i].pub).delete();await wsCol('reports').doc(mine[i].id).delete();await wsCol('audits').doc(mine[i].id).delete()}
+      await wsCol('clients').doc(id).delete();WS.confirm='';WS.view='clients';WS.cid=null;wsRender();return}
+  }catch(e){wsFlash(el,'Failed, try again');if(el)el.disabled=false}
+}
+function wsShowLink(el,link){var s=document.createElement('input');s.type='text';s.readOnly=true;s.value=link;s.className='wslink';s.setAttribute('aria-label','Report link');el.parentNode.appendChild(s);s.focus();s.select()}
+async function wsDownload(html,name,btn){
+  try{
+    var dl=typeof claude!=='undefined'?await claude.use('downloads'):null;
+    if(!dl){wsFlash(btn,'Not available here');return}
+    await dl.save({filename:'AsteroidX-Advertising-Audit-'+(fileSafe(name)||'Report')+'.html',data:html});wsFlash(btn,'Saved');
+  }catch(e){wsFlash(btn,(e&&e.code==='declined')?'Cancelled':'Could not save')}
+}
+(function(){
+  var ws=$('ws');if(!ws)return;
+  $('wsBtn').onclick=wsOpen;$('wsClose').onclick=wsClose;
+  var navs=ws.querySelectorAll('.ws-nav button');
+  for(var i=0;i<navs.length;i++)navs[i].onclick=function(){WS.view=this.getAttribute('data-v');WS.cid=null;WS.confirm='';wsRender()};
+  $('wsBody').addEventListener('click',function(e){
+    var t=e.target;if(t.tagName==='SELECT'||t.tagName==='OPTION'||t.tagName==='INPUT'||t.tagName==='TEXTAREA')return;
+    var el=t.closest?t.closest('[data-act]'):null;if(!el)return;
+    e.stopPropagation();wsAct(el.getAttribute('data-act'),el.getAttribute('data-id'),el);
+  });
+  $('wsBody').addEventListener('keydown',function(e){if((e.key==='Enter')&&e.target.getAttribute&&e.target.getAttribute('data-act')==='client')wsAct('client',e.target.getAttribute('data-id'),e.target)});
+  $('wsBody').addEventListener('change',async function(e){
+    var t=e.target;if(t.getAttribute&&t.getAttribute('data-act')==='stage'){
+      try{await wsCol('clients').doc(t.getAttribute('data-id')).update({stage:t.value,updated:new Date().toISOString()})}catch(x){wsFlash(null,'')}
+    }
+  });
+  var qT;$('wsBody').addEventListener('input',function(e){
+    var t=e.target;
+    if(t.id==='wsQ'){WS.q=t.value;var l=$('wsList');if(l)l.innerHTML=wsListHtml(wsDerive())}
+    if(t.id==='wsNotes'){clearTimeout(qT);var id=t.getAttribute('data-id'),v=t.value;qT=setTimeout(function(){wsCol('clients').doc(id).update({notes:v.slice(0,4000)}).catch(function(){})},700)}
+  });
+  $('wsBody').addEventListener('focusout',function(){setTimeout(function(){if(WS.dirty)wsRender()},50)});
+  $('wsSaveBtn').onclick=wsSaveAudit;
+  $('sname').addEventListener('input',wsSaveBar);
+})();
+
+/* shared report viewer: #report-<token> */
+function wsViewer(){
+  var mt=/^#report-([a-z0-9]{8,40})$/.exec(location.hash||''),rv=$('rv');
+  if(!mt||!rv){document.body.classList.remove('viewer');return false}
+  document.body.classList.add('viewer');
+  rv.innerHTML='<div class="rvmsg">Loading report...</div>';
+  (async function(){
+    try{
+      var db=typeof claude!=='undefined'&&claude.use?await claude.use('db'):null;
+      if(!db){rv.innerHTML='<div class="rvmsg">This report opens inside Claude for people who have access. Sign in to Claude and open the link again.</div>';return}
+      var sn=await db.doc('published/'+mt[1]).get();
+      if(!sn.exists){rv.innerHTML='<div class="rvmsg">This report is no longer available. Ask the sender for a new link.</div>';return}
+      var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.title='Audit report';f.srcdoc=String((sn.data()||{}).html||'');
+      rv.innerHTML='';rv.appendChild(f);
+    }catch(e){rv.innerHTML='<div class="rvmsg">The report could not be loaded. Try again in a moment.</div>'}
+  })();
+  return true;
+}
+window.addEventListener('hashchange',wsViewer);
+if(!wsViewer())wsInit();
+
 function buildReport(d){
   var T=d.T,P=d.plan||d.P,tr=d.tier,g=lastGrowth||{ex:[],df:[],lh:[]},si=snapInfo,sc=snapCtx,cr=catRange();
   invest(d,tr);
@@ -1123,6 +1441,8 @@ function buildReport(d){
   sco=Math.max(5,Math.round(sco));
   var lab=sco>=80?'Strong':(sco>=60?'Needs tuning':'Needs attention'),lcol=sco>=80?'#067D62':(sco>=60?'#C45500':'#B12704');
   var sevc={High:'#B12704',Medium:'#C45500',Low:'#067D62'};
+  var r2=function(x){return Math.round((x||0)*100)/100};
+  RPT_M={spend:r2(T.spend),sales:r2(T.sales),acos:T.sales?d.acos:null,orders:T.orders||0,clicks:T.clicks||0,waste:r2(d.wAllSpend),heavy:r2(d.wSpend),wsh:wsh,score:sco,lab:lab,terms:(d.list||[]).length,camps:si?si.total:0,days:(sc&&sc.span>1)?sc.span:0,plan:(tr&&tr.name)||'',fee:iv.fee||0,rec:r2(iv.rec),cur:cur,mkt:mkt(),cat:cr.name,top:(d.waste||[]).slice(0,8).map(function(x){return {t:String(x.t).slice(0,80),s:r2(x.spend),c:x.clicks}})};
   function t2(h,rows){return `<table class='t'><thead><tr>${h.map(function(x){return `<th>${esc(x)}</th>`}).join('')}</tr></thead><tbody>${rows.map(function(r){return `<tr>${r.map(function(c){return `<td>${esc(c)}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`}
   function tile(l,v,c){return `<div class='k ${c||''}'><b>${esc(v)}</b><span>${esc(l)}</span></div>`}
   function bar(l,v,mx,col,txt){return `<div class='br'><div>${esc(l)}</div><div class='bt'><i style='width:${Math.max(1,v/(mx||1)*100).toFixed(1)}%;background:${col}'></i></div><div class='bv'>${esc(txt)}</div></div>`}
@@ -1208,6 +1528,15 @@ function buildReport(d){
   B.push(H('What to improve and when'));
   B.push(t2(['Area','Where the account is today','What to improve'],[['Wasted ad spend',p1(wsh)+' of spend ('+m(d.wAllSpend)+') had no orders','Reduce by about half in 30 days: add '+P.negs.length+' negative keywords and review smaller terms weekly'],['ACOS',(T.sales?p1(d.acos):'No sales')+' against '+p1(cr.lo)+' to '+p1(cr.hi),d.acos>d.tacos?'Lower bids on '+P.cut.length+' terms above the limit and move budget to proven terms':'Stay inside the range while raising spend in steps'],['Campaigns',P.badC.length+' campaigns spend over 30% on clicks with no orders',P.badC.length?'Clean or pause: '+P.badC.slice(0,3).map(function(x){return x.t}).join(', '):'Keep reviewing weekly'],['Proven terms',d.winners.length+' terms sell below the healthy limit',d.winners.length?'Move to exact match campaigns and raise bids in steps':'Find new terms from automatic campaigns'],['Conversion','Conversion rate '+p2(cvr),cvr<0.07?'Improve images, bullets, A+ content, reviews and price':'Keep the listing current']]));
   B.push(t2(['Period','Actions','Measure'],[['Days 1 to 7','Add negative keywords, lower the highest bids, pause the worst campaigns','Wasted ad spend falls week on week'],['Days 8 to 30','Clean weak campaigns, move proven terms to exact match','Wasted share moves from '+p1(wsh)+' toward '+p1(wsh/2)],['Days 31 to 60','Raise budgets on proven terms in steps, begin expansion','ACOS stays inside '+p1(cr.lo)+' to '+p1(cr.hi)+' as spend grows'],['Days 61 to 90','Full review against the baseline in this report','Decision on next steps']]));
+  var pvA=wsPrev(nm,RPT_M);
+  if(pvA&&pvA.m){
+    var pm=pvA.m,cm=RPT_M,pcx=function(x){return x==null?'No sales':p1(x)};
+    var chg=function(a,b,k){if(a==null||b==null)return '-';var dd=b-a;if(k==='m')return (dd>=0?'+':'-')+m(Math.abs(dd));if(k==='p')return (dd>=0?'+':'')+(dd*100).toFixed(1)+' pts';return (dd>=0?'+':'')+Math.round(dd)};
+    var dw=cm.wsh-pm.wsh;
+    B.push(H('Progress since the last audit'));
+    B.push(t2(['Measure','Last audit ('+fmD(pvA.at)+')','This audit','Change'],[['Ad spend',m(pm.spend),m(cm.spend),chg(pm.spend,cm.spend,'m')],['Ad sales',m(pm.sales),m(cm.sales),chg(pm.sales,cm.sales,'m')],['ACOS',pcx(pm.acos),pcx(cm.acos),chg(pm.acos,cm.acos,'p')],['Spend with no orders',m(pm.waste),m(cm.waste),chg(pm.waste,cm.waste,'m')],['Wasted share of ad spend',pcx(pm.wsh),pcx(cm.wsh),chg(pm.wsh,cm.wsh,'p')],['Health score',pm.score+' of 100',cm.score+' of 100',chg(pm.score,cm.score)]]));
+    B.push(para(dw<-0.005?'Wasted ad spend fell from '+p1(pm.wsh)+' to '+p1(cm.wsh)+' of ad spend since the last audit.':(dw>0.005?'Wasted ad spend rose from '+p1(pm.wsh)+' to '+p1(cm.wsh)+' of ad spend since the last audit, so the next review focuses on closing the new leaks.':'Wasted ad spend is steady at about '+p1(cm.wsh)+' of ad spend since the last audit.')));
+  }
   B.push(H('Measurement and reporting'));
   B.push(t2(['Measure','Today','Day 30 target','Day 90 target'],[['Wasted share of ad spend',p1(wsh),p1(wsh/2),'Below '+p1(wsh/2)],['ACOS',T.sales?p1(d.acos):'No sales','Toward '+p1(d.tacos),'Inside '+p1(cr.lo)+' to '+p1(cr.hi)],['Conversion rate',p2(cvr),'Track','Improving']]));
   B.push(para('Every figure comes from the seller\u2019s own Seller Central data and can be checked there. We report against the same measures at every review.'));
@@ -1217,6 +1546,7 @@ function buildReport(d){
 }
 function renderSeller(d){
   try{$('rptframe').srcdoc=buildReport(d)}catch(e){$('rptframe').srcdoc='<p style="font-family:Arial;padding:20px">The report could not be built.</p>'}
+  try{wsSaveBar()}catch(e){}
   $('present2').onclick=function(){openDeck(d)};
   $('dl2').onclick=function(){downloadDeck(d,this)};
 }
@@ -1232,7 +1562,9 @@ function showTab(w){
   $('tabSales').className=w==='sales'?'':'ghost';
 }
 function setPriv(on){
+  if(document.body.classList.contains('viewer'))return;
   PRIV=on;
+  if(on)$('sname').setAttribute('list','wsDl');else $('sname').removeAttribute('list');
   document.body.classList.toggle('share',!on);
   document.body.classList.toggle('priv-on',on);
   $('privBar').classList.toggle('hidden',!on);
@@ -1245,6 +1577,7 @@ $('tabSales').onclick=function(){showTab('sales')};
 $('privBtn').onclick=function(){setPriv(!PRIV)};
 $('privOff').onclick=function(){setPriv(false)};
 document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&wsIsOpen()){wsClose();return}
   if(e.key==='Escape'&&demoOpen()){dmClose();return}
   if(e.key==='Escape'&&PRIV)setPriv(false);
   else if(e.altKey&&e.shiftKey&&(e.key==='P'||e.key==='p'||e.code==='KeyP')){e.preventDefault();setPriv(!PRIV)}
