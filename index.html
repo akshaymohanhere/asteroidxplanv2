@@ -260,6 +260,18 @@ table.dmt tr.fixed{background:var(--goodbg);transition:background .6s}table.dmt 
 .dm-ba .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.5vw,19px)}.dm-ba .row:last-child{border:0}.dm-ba .row b{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){table.dmt tr.fixed{transition:none}}
 </style>
+<style id="fg1">
+.fgtop{border:1px solid var(--accent);border-radius:16px;padding:16px 18px;background:var(--surface)}.fgtop .row1{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.fgbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 8px}.fgbar i{display:block;height:100%;width:0;background:var(--good);transition:width .4s}
+.fgcard{display:grid;grid-template-columns:34px 1fr;gap:12px;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;background:var(--surface)}.fgcard.done{opacity:.62;border-color:var(--good)}
+.fgchk input{position:absolute;opacity:0;width:0;height:0}.fgchk span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);cursor:pointer;color:transparent;font-weight:800;transition:all .2s}.fgchk input:checked+span{background:var(--good);border-color:var(--good);color:#fff}.fgchk input:focus-visible+span{outline:2px solid var(--accent)}.fgchk{position:relative;display:block}
+.fgh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.fgh b{font-size:clamp(16px,1.6vw,19px)}.fgchips{display:flex;gap:6px;flex-wrap:wrap}.fgchips .chip{font-size:11.5px;padding:2px 9px}.chip.now{color:var(--waste)}.chip.wk{color:#f5a524}.chip.on{color:var(--accent)}.chip.n{color:var(--mute)}
+.fgwhy{margin:8px 0 6px;color:var(--mute);font-size:14.5px;line-height:1.5}
+.fgsteps{margin:8px 0 6px;padding-left:20px;font-size:14.5px;line-height:1.6}.fgsteps li{margin:3px 0}.fgsteps code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+.fgok{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--goodbg);font-size:14px}
+.fgd{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:8px 12px;background:var(--bg)}.fgd summary{cursor:pointer;font-weight:650;font-size:14px}.fgd textarea{width:100%;min-height:90px;margin-top:8px;font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}.fgd .opts{margin-top:8px}
+.fgtbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}.fgtbl th{text-align:left;color:var(--mute);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}.fgtbl td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.dm-fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+</style>
 </head>
 
 <body class="share"><div id="privBar" class="hidden" role="alert"><b>PRIVATE VIEW</b> Do not share this screen <button id="privOff" type="button">Back to share view (Esc)</button></div>
@@ -326,7 +338,7 @@ table.dmt tr.fixed{background:var(--goodbg);transition:background .6s}table.dmt 
 <div id="beforeafter"></div>
 <h2>Growth, defense and listing health</h2>
 <div id="growth"></div>
-<h2>Fix it right now</h2>
+<h2>Fix it step by step</h2>
 <div id="share"></div>
 <div class="opts"><button id="dlneg" class="ghost">Download terms to block (CSV)</button><button id="dlbid" class="ghost">Download bid changes (CSV)</button></div>
 </div>
@@ -617,9 +629,10 @@ function renderGrowth(d){
   if(snapInfo&&snapInfo.man.n===0)fx.push(['Add manual campaigns','You run only automatic campaigns. Add manual phrase and exact campaigns for your best terms.','Campaign Manager > Create campaign > Manual targeting.','You control which searches you pay for.']);
   if(cvrS==='Low'||ctrS==='Low')fx.push(['Fix the listing','Check the main image, title, bullets, A+ content, price and reviews. Fix the biggest gap first.','Seller Central > Inventory > Manage All Inventory > Edit listing.','More clicks become orders, so every ad click is worth more.']);
   fx.push(['Set a weekly check','Every week, download the Search Term Report, add negatives for terms with clicks and no orders, and adjust bids.','Advertising > Reports > Sponsored Products > Search term.','The waste does not come back.']);
-  var fixHtml='<div class="panel"><b>How to fix what is going wrong right now</b><div class="small" style="margin-top:6px">Follow these steps in order. Each step says what to do, where to do it, and the result to expect.</div>'+fx.map(function(x,i){return '<div class="fixcard"><div class="fixn">'+(i+1)+'</div><div><b>'+esc(x[0])+'</b><ul class="pts"><li><b>What to do:</b> '+esc(x[1])+'</li><li><b>Where:</b> '+esc(x[2])+'</li><li><b>Result:</b> '+esc(x[3])+'</li></ul></div></div>'}).join('')+'</div>';
+  var fixHtml=fgHtml(d,{cvrS:cvrS,ctrS:ctrS});
   $('share').innerHTML='<div class="panel" style="border-color:var(--accent)"><b>Presentation, ready to send</b><div class="small" style="margin-top:6px">A 10 to 14 slide audit report built from this report, with charts, what is going wrong, key insights, a 90-day plan and the recommendation. Present it full screen on a call, or download it and email it to the seller. Open the downloaded file in a browser and press Save as PDF for a PDF copy.</div><div class="opts"><button id="present">Present full screen</button><button id="dldeck" class="ghost">Download deck</button></div></div>'+fixHtml+'';
   lastGrowth={ex:ex,df:df,lh:lh,cvr:cvr,ctr:ctr,cvrS:cvrS,ctrS:ctrS,usp:uspV,uspS:uspS};
+  fgBind();
   $('present').parentNode.parentNode.style.display='none';
 }
 function buildDeck(d){
@@ -1890,12 +1903,12 @@ function dmStop(){dm.timers.forEach(clearTimeout);dm.timers=[];if(dm.raf)cancelA
 function dmClose(){dmStop();$('demo').classList.add('hidden');document.body.style.overflow=''}
 function dmOpen(){if(!lastD)return;dm.step=0;$('demo').classList.remove('hidden');document.body.style.overflow='hidden';dmShow()}
 function dmShow(){
-  var N=4;dmStop();var d=lastD;
+  var N=5;dmStop();var d=lastD;
   $('dmStep').textContent=($('sname').value.trim()?$('sname').value.trim()+'  ·  ':'')+'Step '+(dm.step+1)+' of '+N;
-  $('dmDots').innerHTML=[0,1,2,3].map(function(i){return '<i class="'+(i<=dm.step?'on':'')+'"></i>'}).join('');
+  $('dmDots').innerHTML=[0,1,2,3,4].map(function(i){return '<i class="'+(i<=dm.step?'on':'')+'"></i>'}).join('');
   $('dmBack').style.visibility=dm.step?'visible':'hidden';
   $('dmNext').textContent=dm.step===N-1?'Finish':'Next ›';
-  $('dmBody').innerHTML=[dm1,dm2,dm3,dm4][dm.step](d);
+  $('dmBody').innerHTML=[dm1,dm2,dm3,dm4,dm5][dm.step](d);
   if(dm.step===2)dmBind(d);
   $('dmBody').scrollTop=0;
 }
@@ -1969,9 +1982,110 @@ function dm4(d){
 }
 $('demoGo').onclick=dmOpen;$('dmClose').onclick=dmClose;
 $('dmBack').onclick=function(){if(dm.step>0){dm.step--;dmShow()}};
-$('dmNext').onclick=function(){if(dm.step<3){dm.step++;dmShow()}else dmClose()};
+$('dmNext').onclick=function(){if(dm.step<4){dm.step++;dmShow()}else dmClose()};
 document.addEventListener('keydown',function(e){if(!demoOpen())return;var t=(e.target.tagName||'').toLowerCase();if(t==='input'||t==='textarea')return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();$('dmNext').click()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();$('dmBack').click()}});
+
+var fgDoneN={};
+function fgTermCamps(){
+  var rows=lastRows||[],o={};if(!rows.length)return o;
+  var keys=Object.keys(rows[0]);
+  var tk=findKey(keys,[function(k){return k==='customer search term'},function(k){return k.indexOf('search term')>-1}]),ck=findKey(keys,[function(k){return k==='campaign name'},function(k){return k.indexOf('campaign')>-1}]),sk=findKey(keys,[function(k){return k==='spend'},function(k){return k.indexOf('spend')>-1}]);
+  if(!tk||!ck)return o;
+  rows.forEach(function(r){var t=String(r[tk]).trim().toLowerCase(),c=String(r[ck]).trim();if(!t||!c)return;var a=o[t]||(o[t]={});a[c]=(a[c]||0)+(sk?num(r[sk]):0)});
+  return o;
+}
+function fgTop(map,t){var a=map[t];if(!a)return '';var b='',v=-1;Object.keys(a).forEach(function(c){if(a[c]>v){v=a[c];b=c}});return b}
+function fgBuild(d,ctx){
+  var P=d.plan,T=d.T,map=fgTermCamps(),asin=/^b0[0-9a-z]{8}$/,F=[],si=snapInfo;
+  var days=(snapCtx&&snapCtx.span>1?snapCtx.span:0)||num($('rdays').value)||30;
+  function li(a){return a}
+  // 1 negatives
+  if(P.negs.length){
+    var groups={},prod=[];
+    d.waste.forEach(function(x){
+      if(asin.test(x.t)){prod.push(x.t);return}
+      var cs=map[x.t]?Object.keys(map[x.t]):[];
+      if(!cs.length)cs=['All campaigns'];
+      cs.forEach(function(c){(groups[c]=groups[c]||[]).push(x.t)});
+    });
+    var names=Object.keys(groups).sort(function(a,b){return groups[b].length-groups[a].length});
+    var html='<div class="small" style="margin-top:6px"><b>Your lists, ready to paste.</b> Open each campaign below and paste its list.</div>';
+    names.slice(0,8).forEach(function(c,k){html+='<details class="fgd"'+(k===0?' open':'')+'><summary>'+esc(c)+' · '+groups[c].length+(groups[c].length===1?' term':' terms')+'</summary><textarea readonly>'+esc(groups[c].join('\n'))+'</textarea><div class="opts"><button type="button" class="ghost fgcopy">Copy this list</button></div></details>'});
+    if(names.length>8)html+='<div class="small">'+(names.length-8)+' more campaigns have smaller lists. The CSV download below has everything.</div>';
+    if(prod.length)html+='<details class="fgd"><summary>Product pages (ASINs) · '+prod.length+'</summary><textarea readonly>'+esc(prod.join('\n'))+'</textarea><div class="opts"><button type="button" class="ghost fgcopy">Copy this list</button></div><div class="small">Add these under Negative product targeting, not Negative keywords.</div></details>';
+    F.push({t:'Stop the wasted spend',when:'Do today',cls:'now',mins:10+3*Math.min(names.length,8),save:P.negSave,
+      why:P.negs.length+' search terms had '+d.minC+' or more clicks and no orders. Blocking them stops the leak and does not remove any sales.',
+      steps:['Go to <code>advertising.amazon.com</code> and open <code>Campaign manager</code>.','Click the campaign named in the list below.','Open the <code>Negative keywords</code> tab and click <code>Add negative keywords</code>.','Choose <code>Negative exact</code>, paste that campaign’s list, then save.','Repeat for each campaign. For product pages (ASINs) use the <code>Negative product targeting</code> tab instead.','Faster option: open the campaign’s <code>Search terms</code> tab, tick the term, and choose <code>Add as negative keyword</code>.'],
+      html:html,check:'In 7 days, open a new Search Term Report. The blocked terms should show no new spend.'});
+  }
+  // 2 bids
+  if(P.cut.length){
+    var rowsH='<table class="fgtbl"><tr><th>Search term</th><th>Campaign</th><th>ACOS now</th><th>Lower bid by</th></tr>'+P.cut.slice(0,8).map(function(x){return '<tr><td>'+esc(x.t)+'</td><td>'+esc(fgTop(map,x.t)||'-')+'</td><td>'+pct(x.acos)+'</td><td><b>'+x.bid+'%</b></td></tr>'}).join('')+'</table>';
+    F.push({t:'Lower bids on terms that cost too much',when:'Do today',cls:'now',mins:5+2*Math.min(P.cut.length,8),save:P.cutSave,
+      why:P.cut.length+' terms do sell, but at an ACOS well above the '+pct(d.tacos)+' limit. A lower bid keeps them selling at a fair cost.',
+      steps:['Open <code>Campaign manager</code> and click the campaign shown in the table.','Open the <code>Targeting</code> tab and search for the keyword that triggered the term.','Click the bid and lower it by the percentage shown.','In automatic campaigns the bid is set per target group (close match, loose match, substitutes, complements). Lower the group that produced the term.'],
+      html:rowsH,check:'After 7 to 14 days, the ACOS of these terms should move toward '+pct(d.tacos)+'.'});
+  }
+  // 3 campaigns
+  if(P.badC.length){
+    var ch='<table class="fgtbl"><tr><th>Campaign</th><th>Spend</th><th>Wasted</th><th>Share</th></tr>'+P.badC.slice(0,6).map(function(x){return '<tr><td>'+esc(x.t)+'</td><td>'+m(x.spend)+'</td><td>'+m(x.wasted)+'</td><td>'+pct(x.wasted/x.spend)+'</td></tr>'}).join('')+'</table>';
+    F.push({t:'Clean up the campaigns that leak the most',when:'This week',cls:'wk',mins:10+5*Math.min(P.badC.length,4),save:0,
+      why:'These campaigns waste more than 30% of their spend, so fixing them first gives the fastest result.',
+      steps:['Open <code>Campaign manager</code> and click the campaign.','Add the negative terms from step 1 if you have not already.','Lower the <code>Daily budget</code> by about 30% until the waste share falls.','If a campaign has had no orders for 30 days, set its status to <code>Paused</code>.','In manual campaigns, move <code>Broad</code> keywords that waste money to <code>Phrase</code> or <code>Exact</code>.'],
+      html:ch,check:'The wasted share of each campaign should fall week by week.'});
+  }
+  // 4 winners
+  if(d.winners.length){
+    var W=d.winners.slice(0,10),wsp=0,wcl=0;W.forEach(function(x){wsp+=x.spend;wcl+=x.clicks});
+    var db=Math.max(1,Math.round(wsp/days*1.2)),cpc=wcl?wsp/wcl:0;
+    var wl=W.map(function(x){return x.t}).join('\n');
+    F.push({t:'Give the winning terms their own exact campaign',when:'This week',cls:'wk',mins:25,save:0,
+      why:d.winners.length+' terms already sell below the healthy ACOS. A separate exact campaign protects their budget and lets the bid be set deliberately.',
+      steps:['In <code>Campaign manager</code> click <code>Create campaign</code> and choose <code>Sponsored Products</code>.','Choose <code>Manual targeting</code>, then <code>Keyword targeting</code>.','Set the daily budget to about <b>'+cur+db+'</b> and paste the winning terms as <code>Exact</code> keywords.','Start each bid near the current average cost per click, about <b>'+m(cpc)+'</b>.','Add the same terms as <code>Negative exact</code> in the old campaigns so they stop competing with each other.'],
+      html:'<details class="fgd" open><summary>Winning terms · '+W.length+'</summary><textarea readonly>'+esc(wl)+'</textarea><div class="opts"><button type="button" class="ghost fgcopy">Copy this list</button></div></details>',
+      check:'The new campaign should show orders within 1 to 2 weeks at an ACOS under '+pct(d.tacos)+'.'});
+  }
+  if(si&&si.man&&si.man.n===0&&si.total>0)F.push({t:'Add manual campaigns',when:'This week',cls:'wk',mins:20,save:0,
+    why:'Every campaign here is automatic. Manual campaigns let you choose which searches to pay for and set each bid.',
+    steps:['Open <code>Campaign manager</code> and click <code>Create campaign</code>.','Choose <code>Sponsored Products</code> and <code>Manual targeting</code>.','Add keywords from your best search terms as <code>Phrase</code> and <code>Exact</code>.','Keep the automatic campaign running to discover new terms, and move new winners across.'],
+    html:'',check:'Within 2 weeks the manual campaign should be collecting orders on the terms you chose.'});
+  if(ctx&&(ctx.cvrS==='Low'||ctx.ctrS==='Low'))F.push({t:'Improve the listing so clicks turn into orders',when:'This week',cls:'wk',mins:60,save:0,
+    why:'Conversion or click-through is low. Better listings make every ad click worth more.',
+    steps:['Open <code>Seller Central</code>, then <code>Inventory</code>, then <code>Manage All Inventory</code>.','Edit the listing of the main product.','Check the main image, the title, the five bullets, A+ content, the price against competitors, and the reviews.','Fix the biggest gap first and change one thing at a time.'],
+    html:'',check:'Conversion rate should rise over the next 2 to 4 weeks.'});
+  F.push({t:'Set a weekly check so the waste does not return',when:'Ongoing',cls:'on',mins:15,save:0,
+    why:'New wasteful search terms appear every week. A short routine keeps the account clean.',
+    steps:['Every week open <code>Advertising</code>, then <code>Reports</code>, then <code>Sponsored Products</code>, then <code>Search term</code>.','Block terms with '+d.minC+' or more clicks and no orders.','Lower bids where ACOS is above '+pct(d.tacos)+'.','Move new winners to the exact campaign.','Write down the wasted-spend share. It should fall each week.'],
+    html:'',check:'The share of spend with no orders should trend down every week.'});
+  return F;
+}
+function fgHtml(d,ctx){
+  var F=fgBuild(d,ctx),mins=0,sav=0;F.forEach(function(f){mins+=f.mins;sav+=f.save||0});
+  var h='<div class="fgtop"><div class="row1"><b style="font-size:19px">Your fix guide</b><span id="fgCount" class="small">0 of '+F.length+' done</span></div><div class="fgbar"><i id="fgFill"></i></div><div class="small">About '+mins+' minutes in total'+(sav>0?', and it can save about '+m(sav)+' per report period':'')+'. Follow the steps in order and tick each one when it is done. Menu names in the Ads console can differ slightly by account.</div></div>';
+  h+=F.map(function(f,i){
+    var chips='<span class="chip '+f.cls+'">'+f.when+'</span><span class="chip n">about '+f.mins+' min</span>'+(f.save>0?'<span class="chip k">saves about '+m(f.save)+'</span>':'');
+    return '<div class="fgcard" id="fg'+i+'"><label class="fgchk"><input type="checkbox" data-i="'+i+'" aria-label="Mark step '+(i+1)+' done"><span>✓</span></label><div class="fgmain"><div class="fgh"><b>'+(i+1)+'. '+esc(f.t)+'</b><span class="fgchips">'+chips+'</span></div><p class="fgwhy">'+esc(f.why)+'</p><ol class="fgsteps">'+f.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(f.html||'')+'<p class="fgok"><b>Check it worked:</b> '+esc(f.check)+'</p></div></div>';
+  }).join('');
+  fgDoneN={};
+  return h;
+}
+function fgBind(){
+  var root=$('share');if(!root)return;
+  var boxes=root.querySelectorAll('.fgcard input[type=checkbox]');
+  function upd(){var n=0;boxes.forEach(function(b){var c=b.closest('.fgcard');c.classList.toggle('done',b.checked);if(b.checked)n++});var cnt=$('fgCount'),f=$('fgFill');if(cnt)cnt.textContent=n+' of '+boxes.length+' done';if(f)f.style.width=(boxes.length?n/boxes.length*100:0)+'%'}
+  boxes.forEach(function(b){b.onchange=upd});
+  root.querySelectorAll('.fgcopy').forEach(function(btn){btn.onclick=function(){
+    var ta=btn.closest('.fgd').querySelector('textarea');ta.select();var ok=false;
+    try{if(navigator.clipboard){navigator.clipboard.writeText(ta.value).catch(function(){});ok=true}else ok=document.execCommand('copy')}catch(e){try{ok=document.execCommand('copy')}catch(x){}}
+    btn.textContent=ok?'Copied':'Selected, press Ctrl+C';setTimeout(function(){btn.textContent='Copy this list'},1800)}});
+}
+function dm5(d){
+  var F=fgBuild(d,lastGrowth||{}),mins=0;F.forEach(function(f){mins+=f.mins});
+  return '<h1>How to fix it, step by step</h1><p class="dm-sub">'+F.length+' small jobs, in order. About '+mins+' minutes in total. Each one has exact steps, the lists to paste and a way to check it worked.</p><div class="dm-fg">'
+   +F.map(function(f,i){return '<div class="dm-card" style="--c:'+(f.cls==='now'?'var(--waste)':(f.cls==='wk'?'#f5a524':'var(--accent)'))+'"><span class="sev">'+esc(f.when)+'</span><h3>'+(i+1)+'. '+esc(f.t)+'</h3><p>'+esc(f.why)+'</p><p class="mean">About '+f.mins+' minutes'+(f.save>0?' · saves about '+m(f.save):'')+'</p></div>'}).join('')+'</div>'
+   +'<p class="dm-sub" style="margin-top:14px">The full guide with the exact lists to paste and click-by-click steps is in the Fix it step by step section.</p>';
+}
 })();
 </script>
 </body>
