@@ -9,13 +9,11 @@ SellerLens checks an Amazon seller from two sides, from one simple Home page:
 - **Seller report:** the listing report and the Ads (STR) report, ready to send.
 - **Growth report:** organic growth from the listing and ads growth from the STR, in one plan.
 
-Extra tools (keywords from Amazon's search suggestions, competitor comparison by link, rank tracker, images, A+ and more) are under **More tools** in the menu.
+Extra tools (keywords from Amazon's search suggestions, competitor comparison by link, listing blueprint and rank tracker) are under **More tools** in the menu.
 
-The page is encrypted (AES-256-GCM, key derived from the password with PBKDF2-SHA256) and opens in your browser. Nothing is sent anywhere. Your products, drafts and settings stay in your own browser.
+The page is encrypted (AES-256-GCM, key derived from the password with PBKDF2-SHA256) and opens in your browser. Your products, drafts, settings and the last Search Term Report you uploaded stay in your own browser.
 
 - `index.html` is the whole locked tool.
-- `SETUP.md` explains the optional paid data setup (and the old Clipper bookmark, which still works).
-- `worker/worker.js` is the optional Cloudflare Worker for paid data.
 
 ## Change the password
 
