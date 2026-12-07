@@ -1,25 +1,25 @@
-# Use real Amazon products in ListGlow
+# Use real Amazon products in SellerLens
 
 There are two ways. The first is free.
 
-## Free: ListGlow Clipper
+## Free: SellerLens Clipper
 
-A one-tap bookmark that reads the Amazon page you're looking at and sends the details to ListGlow. There are no accounts, keys or costs, and no server fetches Amazon. Everything runs in your own browser tab.
+A one-tap bookmark that reads the Amazon page you're looking at and sends the details to SellerLens. There are no accounts, keys or costs, and no server fetches Amazon. Everything runs in your own browser tab.
 
 **Updated December 2026:** the Clipper now also reads reviews, the Buy Box seller and number of sellers, and can check search ranks. If you saved it before, drag it to your bookmarks again (or copy the code again on a phone) to replace the old one.
 
 ### Install (one time)
-- **Computer:** open ListGlow → **Setup** and drag the **ListGlow Clipper** button to your bookmarks bar.
+- **Computer:** open SellerLens → **Setup** and drag the **SellerLens Clipper** button to your bookmarks bar.
 - **Phone:**
-  1. In ListGlow → **Setup**, tap **Copy the Clipper code**.
-  2. Bookmark any page, then edit that bookmark: name it `ListGlow` and paste the code as its address.
-  3. On Amazon, in your browser and not the Amazon app, type `ListGlow` in the address bar and tap the bookmark (Chrome), or open Bookmarks and tap it (Safari).
+  1. In SellerLens → **Setup**, tap **Copy the Clipper code**.
+  2. Bookmark any page, then edit that bookmark: name it `SellerLens` and paste the code as its address.
+  3. On Amazon, in your browser and not the Amazon app, type `SellerLens` in the address bar and tap the bookmark (Chrome), or open Bookmarks and tap it (Safari).
 
 ### Use it
-1. **Quickest:** paste the product's Amazon link into **Add product** and tap **Get product details**. Share links from the Amazon app (a.co, amzn.to) work too. ListGlow reads the page through free public page readers (allorigins, Jina Reader, codetabs) and adds the product. Amazon sometimes blocks these readers; then ListGlow shows **Open on Amazon** so you can use the Clipper instead. A read from the link gets the reviews shown on the product page only; the Clipper reads more.
-2. **Clipper:** on the product page, tap the Clipper. ListGlow opens with the real title, bullets, images, price, rating, reviews, details, variations, A+ status, videos, Buy Box seller, number of sellers and "bought in past month". It also reads the reviews on the page plus two pages of critical and one page of positive reviews (you need to be signed in to Amazon for those) and shows them in **Review Insights**.
-   Each time you clip the same product again, ListGlow compares it with the last time and shows what changed on **Overview** and in the change log on **Organic Rank Tracker**: title, price, images, Buy Box seller, number of sellers, rating and Best Sellers Rank.
-3. Search your main keyword on Amazon and tap the Clipper on the results page. ListGlow adds the top 5 organic competitors and your organic position.
+1. **Quickest:** paste the product's Amazon link into **Add product** and tap **Get product details**. Share links from the Amazon app (a.co, amzn.to) work too. SellerLens reads the page through free public page readers (allorigins, Jina Reader, codetabs) and adds the product. Amazon sometimes blocks these readers; then SellerLens shows **Open on Amazon** so you can use the Clipper instead. A read from the link gets the reviews shown on the product page only; the Clipper reads more.
+2. **Clipper:** on the product page, tap the Clipper. SellerLens opens with the real title, bullets, images, price, rating, reviews, details, variations, A+ status, videos, Buy Box seller, number of sellers and "bought in past month". It also reads the reviews on the page plus two pages of critical and one page of positive reviews (you need to be signed in to Amazon for those) and shows them in **Review Insights**.
+   Each time you clip the same product again, SellerLens compares it with the last time and shows what changed on **Overview** and in the change log on **Organic Rank Tracker**: title, price, images, Buy Box seller, number of sellers, rating and Best Sellers Rank.
+3. Search your main keyword on Amazon and tap the Clipper on the results page. SellerLens adds the top 5 organic competitors and your organic position.
 4. On a competitor's product page, tap the Clipper and choose **Add as a competitor**.
 5. **Rank checks:** in **Organic Rank Tracker**, pick up to 6 keywords and tap **Check ranks on Amazon**. Amazon opens in a new tab; tap the Clipper there. It searches each keyword (pages 1 and 2) and records the product's organic and sponsored position. Each check adds a point to the history.
 6. **More reviews:** open the product's reviews page on Amazon and tap the Clipper there to add more reviews to Review Insights.
@@ -35,10 +35,10 @@ A one-tap bookmark that reads the Amazon page you're looking at and sends the de
 
 This fetches product data straight from an ASIN, with real search volumes and ranks, for about 2 cents per analysis. Set it up only if you want that.
 
-ListGlow's website (GitHub Pages) can't call Amazon data services directly, because that would expose your paid API login to every visitor. A small free server, a Cloudflare Worker, sits in between and keeps your login secret.
+SellerLens's website (GitHub Pages) can't call Amazon data services directly, because that would expose your paid API login to every visitor. A small free server, a Cloudflare Worker, sits in between and keeps your login secret.
 
 ```
-ListGlow site (GitHub Pages)  →  your Cloudflare Worker  →  DataForSEO  →  Amazon data
+SellerLens site (GitHub Pages)  →  your Cloudflare Worker  →  DataForSEO  →  Amazon data
 ```
 
 It takes about 15 minutes. A laptop is easier than a phone for steps 2–3.
@@ -90,7 +90,7 @@ The address and key are saved in that browser only. Do this once on each device.
 ## What's live and what's estimated
 
 - **From Amazon via DataForSEO:** title, brand, bullets, images, price, rating, review count, category, details, competitors from search results, search volumes, and your current rank per keyword (US only).
-- **Calculated by ListGlow:** health score, relevance, competition level, opportunity score, keyword types and placements, and the issue list.
+- **Calculated by SellerLens:** health score, relevance, competition level, opportunity score, keyword types and placements, and the issue list.
 - **Not available from this source:** backend search terms, monthly sales, conversion rate and A+ Content.
 - **Optimized listing:** a keyword-based template by default. With `ANTHROPIC_API_KEY` set, "Rewrite with AI" writes a full draft from the real product data. Always check every claim before publishing on Amazon.
 
@@ -103,4 +103,4 @@ The address and key are saved in that browser only. Do this once on each device.
 
 ## Note on the claude.ai preview
 
-The preview of ListGlow inside claude.ai can't make outside requests, so live data only works on the GitHub Pages site.
+The preview of SellerLens inside claude.ai can't make outside requests, so live data only works on the GitHub Pages site.

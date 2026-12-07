@@ -1,5 +1,5 @@
 /**
- * ListGlow API — Cloudflare Worker (single file, no build step).
+ * SellerLens API — Cloudflare Worker (single file, no build step).
  *
  * Paste this whole file into a Cloudflare Worker, then add these under
  * Settings → Variables and Secrets:
@@ -37,7 +37,7 @@ export default {
         return json({ ok: true, dataforseo: !!(env.DFS_LOGIN && env.DFS_PASSWORD), ai: !!env.ANTHROPIC_API_KEY, accessKeyRequired: !!env.ACCESS_KEY }, 200, cors);
       }
       if (cors['Access-Control-Allow-Origin'] === 'null') return json({ error: 'This site is not allowed to use the API (ALLOWED_ORIGINS).' }, 403, cors);
-      if (env.ACCESS_KEY && req.headers.get('x-listglow-key') !== env.ACCESS_KEY) return json({ error: 'Missing or wrong access key. Add it in ListGlow → Setup.' }, 401, cors);
+      if (env.ACCESS_KEY && req.headers.get('x-listglow-key') !== env.ACCESS_KEY) return json({ error: 'Missing or wrong access key. Add it in SellerLens → Setup.' }, 401, cors);
       if (!limit(req)) return json({ error: 'Too many requests. Try again in a few minutes.' }, 429, cors);
 
       if (url.pathname === '/analyze' && req.method === 'GET') return await analyze(url, env, ctx, cors);
