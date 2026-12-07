@@ -4,15 +4,17 @@ Private tool. Open https://akshaymohanhere.github.io/asteroidxplanv2/ and enter 
 
 SellerLens checks an Amazon seller from two sides, from one simple Home page:
 
-- **Listing:** paste an Amazon link or ASIN (US, UK, Canada) to see the health score, what's missing, how to fix it, and the seller report.
-- **Ads (STR):** upload a seller's Search Term Report to see wasted ad spend, the live audit to screen-share, the AsteroidX audit report to send, and the private sales view.
+- **Listing:** paste an Amazon link or ASIN (US, UK, Canada) to see the health score, what's missing and how to fix it.
+- **Ads (STR):** upload a seller's Search Term Report to see wasted ad spend, the live audit to screen-share, and the private sales view.
+- **Seller report:** the listing report and the Ads (STR) report, ready to send.
+- **Growth report:** organic growth from the listing and ads growth from the STR, in one plan.
 
-Extra tools (keywords, competitors, reviews, images, A+, rank tracker and more) are under **More tools** in the menu.
+Extra tools (keywords from Amazon's search suggestions, competitor comparison by link, rank tracker, images, A+ and more) are under **More tools** in the menu.
 
 The page is encrypted (AES-256-GCM, key derived from the password with PBKDF2-SHA256) and opens in your browser. Nothing is sent anywhere. Your products, drafts and settings stay in your own browser.
 
 - `index.html` is the whole locked tool.
-- `SETUP.md` explains the free SellerLens Clipper and the optional paid data setup.
+- `SETUP.md` explains the optional paid data setup (and the old Clipper bookmark, which still works).
 - `worker/worker.js` is the optional Cloudflare Worker for paid data.
 
 ## Change the password
