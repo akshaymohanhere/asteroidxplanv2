@@ -7,7 +7,7 @@ SellerLens checks an Amazon seller from two sides, from one simple Home page:
 - **Listing:** paste an Amazon link or ASIN (US, UK, Canada) to see the health score, what's missing and how to fix it.
 - **Ads (STR):** upload a seller's Search Term Report to see wasted ad spend, the live audit to screen-share, and the private sales view.
 - **Seller report:** the listing report (1 product), the full audit (up to 3 products with ranks, fixes and sales upside, plus the ads audit, total sales and TACoS, and your booking link) and the Ads (STR) report, ready to send as PDF.
-- **Business Report:** upload it in Ads (STR) to see total sales, TACoS, the share of sales from ads, conversion and Buy Box.
+- **Business Reports:** upload them in Ads (STR). *Detail Page Sales and Traffic by Child Item* gives total sales, TACoS, the share of sales from ads, conversion and Buy Box per product. *Sales and Traffic by Date* (last 12 months) gives sales month by month, with the trend, and TACoS per month when the STR has dates.
 - **Growth report:** organic growth from the listing and ads growth from the STR, in one plan.
 
 Extra tools (keywords from Amazon's search suggestions, competitor comparison by link, listing blueprint and rank tracker) are under **More tools** in the menu.
