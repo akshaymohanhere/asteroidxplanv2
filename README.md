@@ -14,7 +14,7 @@ Extra tools (keywords from Amazon's search suggestions, competitor comparison by
 
 The page is encrypted (AES-256-GCM, key derived from the password with PBKDF2-SHA256) and opens in your browser. Your products, drafts, settings and the last Search Term Report you uploaded stay in your own browser.
 
-- `index.html` is the whole locked tool.
+- `index.html` is the whole locked tool. The Ads (STR) report and the Full audit open with a "Search Term Report analysis": total sales, total spend, wasted ad spend (red), ACOS, what was really spent to get the sales, and a numbered list of findings with the critical ones in red.
 - `calls/` is the [Discovery call planner](https://akshaymohanhere.github.io/asteroidxplanv2/calls/): upload a call recording to get the key points, pain points and a discovery call plan. It is not behind the password and holds no call data.
 
 ## Change the password
